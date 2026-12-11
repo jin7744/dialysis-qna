@@ -1,0 +1,4 @@
+qa/
+shots/
+__pycache__/
+verify.json

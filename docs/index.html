@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko" data-size="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>투석 질문집</title>
+<meta name="description" content="투석하면서 자주 묻는 질문에 질병관리청 원문을 그대로 붙여 둔 무료 안내. 진료실에서 물어볼 질문도 함께.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="투석 질문집">
+<meta property="og:description" content="투석하면서 자주 묻는 질문에 질병관리청 원문을 그대로 붙여 두었습니다. 진료실에서 물어볼 질문도 함께.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F7F6; --sheet:#FCFDFC; --on-dark:#F4F7F5; --hint:#7C8783; --ink:#1F2523; --pat:#7A2F2A; --pat-soft:#F3E7E5;
+  --sage:#56645E; --line:#D3DAD7; --ours:#E4EBE8;
+  --serif:"Gowun Batang","Noto Serif KR","Nanum Myeongjo",serif;
+  --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+html[data-size="1"]{font-size:18px}
+html[data-size="2"]{font-size:21px}
+html[data-size="3"]{font-size:24px}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--pat);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--pat);outline-offset:3px;border-radius:4px}
+.wrap{max-width:40rem;margin:0 auto;padding:0 1.1rem}
+
+.safety{background:var(--ink);color:var(--on-dark);font-size:.88rem;margin:0}
+.safety p{margin:0;padding:.6rem 0}
+
+.masthead{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;padding:2.2rem 0 .4rem}
+h1{font-family:var(--serif);font-weight:700;font-size:2.6rem;line-height:1.15;margin:0;letter-spacing:-.01em}
+.size{flex:none;font:500 .85rem var(--sans);color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem;cursor:pointer;min-height:44px}
+.lede{font-size:1.02rem;color:var(--ink);margin:.9rem 0 1.8rem;max-width:34rem}
+
+.searchlabel{display:block;font-weight:600;font-size:1.05rem;margin-bottom:.45rem}
+#q{width:100%;font:1.1rem var(--sans);padding:.85rem 1rem;border:2px solid var(--ink);border-radius:10px;background:var(--sheet);color:var(--ink);min-height:52px}
+#q::placeholder{color:var(--hint)}
+.numnote{margin:.7rem 0 0;padding:.75rem .9rem;background:var(--pat-soft);border-radius:8px;font-size:.95rem}
+
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.3rem 0 .6rem}
+.tab{font:500 .95rem var(--sans);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;min-height:44px;cursor:pointer}
+.size:active,.tab:active{transform:translateY(1px)}
+.qa summary:active .qtext{color:var(--pat)}
+.tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--on-dark)}
+
+.empty{color:var(--sage);margin:1.2rem 0}
+.list{margin:.4rem 0 3rem;border-top:2px solid var(--ink)}
+.qa{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;align-items:start;padding:1.05rem 0;min-height:56px}
+.qa summary::-webkit-details-marker{display:none}
+.qtext{font-weight:600;font-size:1.12rem;line-height:1.45}
+.qa summary::after{content:"";grid-column:2;grid-row:1;width:1.6rem;height:1.6rem;margin-top:.05rem;border-radius:50%;border:1.5px solid var(--ink);
+  background:linear-gradient(var(--ink),var(--ink)) center/.7rem 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.5px .7rem no-repeat}
+.qa[open] summary::after{background:linear-gradient(var(--on-dark),var(--on-dark)) center/.7rem 1.5px no-repeat;background-color:var(--ink)}
+.tag{grid-column:1;font-size:.8rem;color:var(--sage)}
+.answer{padding:0 0 1.6rem}
+.voice{font-size:.82rem;color:var(--sage);margin:0 0 .4rem}
+blockquote{margin:0;background:var(--sheet);border-left:5px solid var(--pat);padding:1rem 1.1rem .2rem 1.1rem;font-family:var(--serif);font-size:1.12rem;line-height:1.75}
+blockquote p{margin:0 0 .85rem}
+.src{font-size:.84rem;color:var(--sage);margin:.6rem 0 0;line-height:1.55}
+.ask{margin-top:1.3rem;background:var(--ours);border-radius:12px;padding:1rem 1.1rem}
+.ask h3{font-size:1rem;margin:0 0 .4rem}
+.ask ul{margin:0;padding-left:1.15rem}
+.ask li{margin:.3rem 0}
+.mine{font-size:.8rem;color:var(--sage);margin:.6rem 0 0}
+
+footer{border-top:1px solid var(--line);padding:1.6rem 0 3rem;font-size:.88rem;color:var(--sage)}
+footer h2{font-size:.95rem;color:var(--ink);margin:1.2rem 0 .3rem}
+footer p{margin:.3rem 0}
+.draft{display:inline-block;background:var(--pat);color:var(--on-dark);border-radius:4px;padding:.05rem .45rem;font-size:.78rem;margin-left:.3rem;vertical-align:.15rem}
+
+@media (min-width:720px){
+  html[data-size="1"]{font-size:19px}
+  h1{font-size:3.1rem}
+  .qa summary{grid-template-columns:1fr auto auto}
+  .tag{grid-column:2;grid-row:1;padding-top:.25rem}
+  .qa summary::after{grid-column:3}
+}
+@media (prefers-reduced-motion:no-preference){
+  .qa[open] .answer{animation:open .22s ease-out}
+  @keyframes open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<div class="safety"><div class="wrap"><p>이 사이트는 진료를 대신하지 않습니다. 몸이 갑자기 안 좋으면 다니는 투석실이나 119에 바로 연락하세요.</p></div></div>
+<main class="wrap">
+  <div class="masthead">
+    <h1>투석 질문집</h1>
+    <button type="button" class="size" id="size" aria-label="글자 크기 바꾸기">글자 크기: 보통</button>
+  </div>
+  <p class="lede">투석하면서 자주 묻는 질문에 공공기관이 쓴 설명을 고치지 않고 그대로 붙여 두었습니다. 내 몸에 맞는 답은 진료실에서 확인하셔야 하니, 그때 물어볼 질문도 함께 적어 두었습니다.</p>
+
+  <label class="searchlabel" for="q">무엇이 궁금하세요?</label>
+  <input id="q" type="search" autocomplete="off" placeholder="예: 칼륨, 물, 여행">
+  <p class="numnote" id="numnote" hidden>검사 수치가 괜찮은지는 이 사이트에서 판단하지 않습니다. 그 수치를 담당 의사에게 보여 주고 물어보세요.</p>
+
+  <nav class="tabs" aria-label="주제"><button type="button" class="tab" aria-pressed="true" data-topic="all">전체</button><button type="button" class="tab" aria-pressed="false" data-topic="food">먹는 것과 물</button><button type="button" class="tab" aria-pressed="false" data-topic="access">투석 혈관</button><button type="button" class="tab" aria-pressed="false" data-topic="life">투석 생활</button></nav>
+  <p class="empty" id="empty" hidden>맞는 질문이 없습니다. 다른 낱말로 찾아보거나 '전체'를 눌러 목록을 보세요.</p>
+
+  <section class="list" aria-label="질문 목록">
+
+<details class="qa" id="water" data-topic="food" data-key="물을 많이 마시면 안 되나요? 물 수분 마시기 부종 체중 붓기 음료" data-search="물을 많이 마시면 안 되나요? 물 수분 마시기 부종 체중 붓기 음료 투석 환자에게는 수분 조절이 중요합니다. 신장 기능이 감소하면 섭취한 수분이 충분히 배출되지 못해 부종, 고혈압, 호흡곤란 등이 발생할 수 있으며, 투석 사이에 체중증가가 많은 경우 투석을 통해 많은 수분을 제거하게 되면서 투석중 혈압저하 등 문제가 발생할 위험이 높아집니다. 다만 수분 제한 정도는 소변량과 잔여 신기능에 따라 다르므로 의료진의 지시에 따르는 것이 중요합니다. 수분은 하루에 1 L 정도로 제한하며 투석과 투석 사이의 체중 증가는 환자 건체중의 5%를 넘지 않도록 합니다. 다만 투석 사이에 체중이 거의 늘지 않는 경우에는 영양 섭취가 불량한 것은 아닌지 확인해야 합니다.">
+  <summary><span class="qtext">물을 많이 마시면 안 되나요?</span><span class="tag">먹는 것과 물</span></summary>
+  <div class="answer">
+    <p class="voice">원문에서 그대로 옮긴 부분</p>
+    <blockquote lang="ko">
+<p>투석 환자에게는 수분 조절이 중요합니다. 신장 기능이 감소하면 섭취한 수분이 충분히 배출되지 못해 부종, 고혈압, 호흡곤란 등이 발생할 수 있으며, 투석 사이에 체중증가가 많은 경우 투석을 통해 많은 수분을 제거하게 되면서 투석중 혈압저하 등 문제가 발생할 위험이 높아집니다. 다만 수분 제한 정도는 소변량과 잔여 신기능에 따라 다르므로 의료진의 지시에 따르는 것이 중요합니다.</p>
+<p>수분은 하루에 1 L 정도로 제한하며 투석과 투석 사이의 체중 증가는 환자 건체중의 5%를 넘지 않도록 합니다. 다만 투석 사이에 체중이 거의 늘지 않는 경우에는 영양 섭취가 불량한 것은 아닌지 확인해야 합니다.</p>
+    </blockquote>
+    <p class="src">출처: 질병관리청 국가건강정보포털 「<a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6860" rel="noopener" target="_blank">투석환자의 식사요법</a>」<br>원문 수정일 2026-12-11, 저희가 확인한 날 2026-12-12</p>
+    <div class="ask">
+      <h3>진료실에서 이렇게 물어보세요</h3>
+      <ul><li>제가 하루에 마셔도 되는 물 양은 얼마로 정해져 있나요?</li><li>투석과 투석 사이에 몸무게가 몇 kg까지 늘어도 괜찮은가요?</li></ul>
+      <p class="mine">이 질문들은 저희가 만들었습니다. 원문이 아닙니다.</p>
+    </div>
+  </div>
+</details>
+
+<details class="qa" id="potassium" data-topic="food" data-key="칼륨이 높다는데 왜 위험한가요? 어떻게 줄이나요? 칼륨 포타슘 과일 채소 주스 부정맥 심장 데치기" data-search="칼륨이 높다는데 왜 위험한가요? 어떻게 줄이나요? 칼륨 포타슘 과일 채소 주스 부정맥 심장 데치기 칼륨은 근육과 신경 기능에 중요한 역할을 하지만, 혈중 칼륨 농도가 지나치게 높아지면 부정맥이나 심정지와 같은 심각한 합병증이 발생할 수 있습니다. 따라서 칼륨이 많은 과일, 채소, 주스 등을 과도하게 섭취하지 않도록 주의해야 하며, 정기적인 혈액검사를 통해 관리해야 합니다. 1) 1단계: 채소와 과일 섭취량을 제한합니다. ° 하루 채소 섭취량: 1일 6접시 이하(1접시 분량은 50~70 g 정도) ° 하루 과일 섭취량: 1일 1~2회 이하(1회 분량은 귤 1개 크기 정도) 2) 2단계: 가급적이면 칼륨 함량이 낮은 채소와 과일 종류를 선택합니다. 3) 3단계: 조리할 때 칼륨을 줄입니다. 칼륨은 물에 녹는 수용성 물질이므로 조리 방법에 따라 칼륨을 20~30% 줄일 수 있습니다. 채소를 조리할 때는 다음 방법을 이용하십시오. ° 야채의 껍질은 벗겨서 얇게 저민 후 채소 양의 10배 물에 2시간 이상 담가둔 후 헹구어 조리합니다. ° 채소는 끓는 물에 데친 후 여러 번 물에 헹궈서 조리합니다.">
+  <summary><span class="qtext">칼륨이 높다는데 왜 위험한가요? 어떻게 줄이나요?</span><span class="tag">먹는 것과 물</span></summary>
+  <div class="answer">
+    <p class="voice">원문에서 그대로 옮긴 부분</p>
+    <blockquote lang="ko">
+<p>칼륨은 근육과 신경 기능에 중요한 역할을 하지만, 혈중 칼륨 농도가 지나치게 높아지면 부정맥이나 심정지와 같은 심각한 합병증이 발생할 수 있습니다. 따라서 칼륨이 많은 과일, 채소, 주스 등을 과도하게 섭취하지 않도록 주의해야 하며, 정기적인 혈액검사를 통해 관리해야 합니다.</p>
+<p>1) 1단계: 채소와 과일 섭취량을 제한합니다.</p>
+<p>° 하루 채소 섭취량: 1일 6접시 이하(1접시 분량은 50~70 g 정도)</p>
+<p>° 하루 과일 섭취량: 1일 1~2회 이하(1회 분량은 귤 1개 크기 정도)</p>
+<p>2) 2단계: 가급적이면 칼륨 함량이 낮은 채소와 과일 종류를 선택합니다.</p>
+<p>3) 3단계: 조리할 때 칼륨을 줄입니다.</p>
+<p>칼륨은 물에 녹는 수용성 물질이므로 조리 방법에 따라 칼륨을 20~30% 줄일 수 있습니다. 채소를 조리할 때는 다음 방법을 이용하십시오.</p>
+<p>° 야채의 껍질은 벗겨서 얇게 저민 후 채소 양의 10배 물에 2시간 이상 담가둔 후 헹구어 조리합니다.</p>
+<p>° 채소는 끓는 물에 데친 후 여러 번 물에 헹궈서 조리합니다.</p>
+    </blockquote>
+    <p class="src">출처: 질병관리청 국가건강정보포털 「<a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6860" rel="noopener" target="_blank">투석환자의 식사요법</a>」<br>원문 수정일 2026-12-11, 저희가 확인한 날 2026-12-12</p>
+    <div class="ask">
+      <h3>진료실에서 이렇게 물어보세요</h3>
+      <ul><li>제 지난번 칼륨 수치는 어땠나요? 조심해야 하는 수준인가요?</li><li>제가 특히 조심해야 할 과일이나 채소가 있나요?</li></ul>
+      <p class="mine">이 질문들은 저희가 만들었습니다. 원문이 아닙니다.</p>
+    </div>
+  </div>
+</details>
+
+<details class="qa" id="grain" data-topic="food" data-key="잡곡밥이나 견과류는 몸에 좋다던데, 많이 먹어도 되나요? 잡곡 현미 견과류 콩 인 가려움 쌀밥 우유" data-search="잡곡밥이나 견과류는 몸에 좋다던데, 많이 먹어도 되나요? 잡곡 현미 견과류 콩 인 가려움 쌀밥 우유 반드시 그렇지는 않습니다. 잡곡, 견과류, 콩류 등은 건강에 좋은 식품이지만 인과 칼륨 함량이 높은 경우가 많습니다. 투석 환자에서는 혈중 인과 칼륨 수치에 영향을 줄 수 있으므로 일반인에게 좋은 음식이라고 해서 무조건 많이 섭취하는 것은 바람직하지 않습니다. 개인의 검사 결과와 영양 상태를 고려하여 섭취량을 조절해야 합니다. 1) 1단계: 잡곡, 감자, 옥수수 등 인 함량이 높은 식품 섭취를 줄입니다. ° 밥은 잡곡밥 대신 쌀밥으로 드십시오. 인은 칼슘과 함께 뼈를 구성하는 영양소입니다. 신장 기능이 감소되면 인이 잘 배설되지 못하고 몸에 쌓이게 되는데, 그 결과 몸이 가렵거나 뼈가 약해지게 됩니다.">
+  <summary><span class="qtext">잡곡밥이나 견과류는 몸에 좋다던데, 많이 먹어도 되나요?</span><span class="tag">먹는 것과 물</span></summary>
+  <div class="answer">
+    <p class="voice">원문에서 그대로 옮긴 부분</p>
+    <blockquote lang="ko">
+<p>반드시 그렇지는 않습니다. 잡곡, 견과류, 콩류 등은 건강에 좋은 식품이지만 인과 칼륨 함량이 높은 경우가 많습니다. 투석 환자에서는 혈중 인과 칼륨 수치에 영향을 줄 수 있으므로 일반인에게 좋은 음식이라고 해서 무조건 많이 섭취하는 것은 바람직하지 않습니다. 개인의 검사 결과와 영양 상태를 고려하여 섭취량을 조절해야 합니다.</p>
+<p>1) 1단계: 잡곡, 감자, 옥수수 등 인 함량이 높은 식품 섭취를 줄입니다.</p>
+<p>° 밥은 잡곡밥 대신 쌀밥으로 드십시오.</p>
+<p>인은 칼슘과 함께 뼈를 구성하는 영양소입니다. 신장 기능이 감소되면 인이 잘 배설되지 못하고 몸에 쌓이게 되는데, 그 결과 몸이 가렵거나 뼈가 약해지게 됩니다.</p>
+    </blockquote>
+    <p class="src">출처: 질병관리청 국가건강정보포털 「<a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6860" rel="noopener" target="_blank">투석환자의 식사요법</a>」<br>원문 수정일 2026-12-11, 저희가 확인한 날 2026-12-12</p>
+    <div class="ask">
+      <h3>진료실에서 이렇게 물어보세요</h3>
+      <ul><li>제 인 수치는 어떤가요? 밥을 쌀밥으로 바꾸는 게 좋을까요?</li><li>몸이 가려운데, 인 수치와 관계가 있나요?</li></ul>
+      <p class="mine">이 질문들은 저희가 만들었습니다. 원문이 아닙니다.</p>
+    </div>
+  </div>
+</details>
+
+<details class="qa" id="salt" data-topic="food" data-key="짜게 먹으면 왜 안 되나요? 국물이나 김치는요? 소금 염분 나트륨 국물 김치 라면 젓갈 외식 짠" data-search="짜게 먹으면 왜 안 되나요? 국물이나 김치는요? 소금 염분 나트륨 국물 김치 라면 젓갈 외식 짠 염분은 신장에 부담을 주고 혈압을 높이며 몸을 붓게 하므로 염분 섭취량을 줄여야 신장 기능을 최대한 보호할 수 있습니다. 신부전 환자는 하루 소금 5 g(나트륨 2 g)이하로 싱겁게 먹을 것을 권장합니다. 간을 전혀 하지 않아도 식품 자체가 함유하고 있는 염분을 하루에 2 g 섭취하게 됩니다. 따라서 한끼 식사 시 조리에 사용하는 염분은 1 g 정도면 충분합니다. 일상적인 한국인 식사는 이보다 몇 배 많은 염분을 함유하고 있습니다. ° 국물(찌개, 국, 물냉면, 우동 등) ° 김치: 대신 저염 무생채, 물김치의 건더기, 백김치를 소량 드십시오. ° 염장식품(장아찌, 젓갈, 자반생선), 인스턴트식품(라면), 가공식품(어묵, 햄 등) ° 식초, 레몬즙, 겨자, 와사비, 고춧가루, 후춧가루, 식물성 기름(참기름, 들기름, 식용유, 올리브유), 파, 양파, 마늘, 생강, 무즙, 설탕, 꿀, 녹말">
+  <summary><span class="qtext">짜게 먹으면 왜 안 되나요? 국물이나 김치는요?</span><span class="tag">먹는 것과 물</span></summary>
+  <div class="answer">
+    <p class="voice">원문에서 그대로 옮긴 부분</p>
+    <blockquote lang="ko">
+<p>염분은 신장에 부담을 주고 혈압을 높이며 몸을 붓게 하므로 염분 섭취량을 줄여야 신장 기능을 최대한 보호할 수 있습니다. 신부전 환자는 하루 소금 5 g(나트륨 2 g)이하로 싱겁게 먹을 것을 권장합니다. 간을 전혀 하지 않아도 식품 자체가 함유하고 있는 염분을 하루에 2 g 섭취하게 됩니다. 따라서 한끼 식사 시 조리에 사용하는 염분은 1 g 정도면 충분합니다. 일상적인 한국인 식사는 이보다 몇 배 많은 염분을 함유하고 있습니다.</p>
+<p>° 국물(찌개, 국, 물냉면, 우동 등)</p>
+<p>° 김치: 대신 저염 무생채, 물김치의 건더기, 백김치를 소량 드십시오.</p>
+<p>° 염장식품(장아찌, 젓갈, 자반생선), 인스턴트식품(라면), 가공식품(어묵, 햄 등)</p>
+<p>° 식초, 레몬즙, 겨자, 와사비, 고춧가루, 후춧가루, 식물성 기름(참기름, 들기름, 식용유, 올리브유), 파, 양파, 마늘, 생강, 무즙, 설탕, 꿀, 녹말</p>
+    </blockquote>
+    <p class="src">출처: 질병관리청 국가건강정보포털 「<a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6860" rel="noopener" target="_blank">투석환자의 식사요법</a>」<br>원문 수정일 2026-12-11, 저희가 확인한 날 2026-12-12</p>
+    <div class="ask">
+      <h3>진료실에서 이렇게 물어보세요</h3>
+      <ul><li>제 혈압과 몸무게 늘어나는 걸 보면, 소금을 더 줄여야 하나요?</li></ul>
+      <p class="mine">이 질문들은 저희가 만들었습니다. 원문이 아닙니다.</p>
+    </div>
+  </div>
+</details>
+
+<details class="qa" id="protein" data-topic="food" data-key="투석 중인데 고기나 단백질을 많이 먹어도 되나요? 단백질 고기 생선 달걀 계란 두부 근육 영양" data-search="투석 중인데 고기나 단백질을 많이 먹어도 되나요? 단백질 고기 생선 달걀 계란 두부 근육 영양 투석 환자는 투석 과정에서 일부 단백질이 손실되므로 적절한 단백질 섭취가 필요합니다. 그러나 무조건 많이 먹는 것이 좋은 것은 아니며, 개인의 체중과 건강 상태에 맞는 적정량을 섭취해야 합니다. 특히 살코기, 생선, 달걀 등 양질의 단백질을 선택하는 것이 중요합니다. ° 1일 1회(1회 분량은 손바닥 1/2 크기 정도) 매일 평균 체중 kg당 1.2 g의 단백질을 섭취하도록 권장하며, 섭취 단백의 절반 이상은 높은 생물학적 가치(필수아미노산이 포함된 단백질)를 가져야 합니다.">
+  <summary><span class="qtext">투석 중인데 고기나 단백질을 많이 먹어도 되나요?</span><span class="tag">먹는 것과 물</span></summary>
+  <div class="answer">
+    <p class="voice">원문에서 그대로 옮긴 부분</p>
+    <blockquote lang="ko">
+<p>투석 환자는 투석 과정에서 일부 단백질이 손실되므로 적절한 단백질 섭취가 필요합니다. 그러나 무조건 많이 먹는 것이 좋은 것은 아니며, 개인의 체중과 건강 상태에 맞는 적정량을 섭취해야 합니다. 특히 살코기, 생선, 달걀 등 양질의 단백질을 선택하는 것이 중요합니다.</p>
+<p>° 1일 1회(1회 분량은 손바닥 1/2 크기 정도)</p>
+<p>매일 평균 체중 kg당 1.2 g의 단백질을 섭취하도록 권장하며, 섭취 단백의 절반 이상은 높은 생물학적 가치(필수아미노산이 포함된 단백질)를 가져야 합니다.</p>
+    </blockquote>
+    <p class="src">출처: 질병관리청 국가건강정보포털 「<a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6860" rel="noopener" target="_blank">투석환자의 식사요법</a>」<br>원문 수정일 2026-12-11, 저희가 확인한 날 2026-12-12</p>
+    <div class="ask">
+      <h3>진료실에서 이렇게 물어보세요</h3>
+      <ul><li>제 영양 상태(알부민 등)는 괜찮은가요?</li><li>영양사 상담을 받아 볼 수 있나요?</li></ul>
+      <p class="mine">이 질문들은 저희가 만들었습니다. 원문이 아닙니다.</p>
+    </div>
+  </div>
+</details>
+
+<details class="qa" id="giveup" data-topic="food" data-key="투석을 시작하면 좋아하던 음식은 다 끊어야 하나요? 음식 포기 먹고 싶은 식사 영양사 식단" data-search="투석을 시작하면 좋아하던 음식은 다 끊어야 하나요? 음식 포기 먹고 싶은 식사 영양사 식단 그렇지 않습니다. 투석 환자의 식사요법은 특정 음식을 완전히 금지하기보다는 영양소의 종류와 양을 조절하는 것이 중요합니다. 환자의 상태에 따라 섭취 가능한 음식과 양이 다르므로 의료진이나 영양사와 상담하여 본인에게 맞는 식사 계획을 세우는 것이 좋습니다. 따라서 신부전증의 식사요법은 그 중요성에 따라 순위를 정하고 시행하는 것이 좋습니다. 무엇보다도 염분 섭취 제한과 단백질 섭취 조절이 가장 중요합니다. 그 다음이 칼륨, 인, 칼로리, 칼슘 등입니다.">
+  <summary><span class="qtext">투석을 시작하면 좋아하던 음식은 다 끊어야 하나요?</span><span class="tag">먹는 것과 물</span></summary>
+  <div class="answer">
+    <p class="voice">원문에서 그대로 옮긴 부분</p>
+    <blockquote lang="ko">
+<p>그렇지 않습니다. 투석 환자의 식사요법은 특정 음식을 완전히 금지하기보다는 영양소의 종류와 양을 조절하는 것이 중요합니다. 환자의 상태에 따라 섭취 가능한 음식과 양이 다르므로 의료진이나 영양사와 상담하여 본인에게 맞는 식사 계획을 세우는 것이 좋습니다.</p>
+<p>따라서 신부전증의 식사요법은 그 중요성에 따라 순위를 정하고 시행하는 것이 좋습니다. 무엇보다도 염분 섭취 제한과 단백질 섭취 조절이 가장 중요합니다. 그 다음이 칼륨, 인, 칼로리, 칼슘 등입니다.</p>
+    </blockquote>
+    <p class="src">출처: 질병관리청 국가건강정보포털 「<a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6860" rel="noopener" target="_blank">투석환자의 식사요법</a>」<br>원문 수정일 2026-12-11, 저희가 확인한 날 2026-12-12</p>
+    <div class="ask">
+      <h3>진료실에서 이렇게 물어보세요</h3>
+      <ul><li>제가 좋아하는 음식(예: ○○)은 얼마나 자주, 얼마만큼 먹어도 될까요?</li></ul>
+      <p class="mine">이 질문들은 저희가 만들었습니다. 원문이 아닙니다.</p>
+    </div>
+  </div>
+</details>
+
+<details class="qa" id="fistula" data-topic="access" data-key="동정맥루가 뭔가요? 잘 되었는지는 어떻게 아나요? 동정맥루 혈관 팔 쉬익 소리 고무공 수술 협착 좁아짐" data-search="동정맥루가 뭔가요? 잘 되었는지는 어떻게 아나요? 동정맥루 혈관 팔 쉬익 소리 고무공 수술 협착 좁아짐 가장 좋은 혈관접근로는 동정맥루입니다. 팔의 동맥과 정맥을 연결하면 정맥이 동맥의 압력을 바로 받으면서 혈관벽도 두꺼워지고 혈류도 빨라집니다. 동정맥루 수술 시에는 혈관수술 전문의가 국소 마취를 하고 피부를 절개하여 동맥과 정맥을 연결합니다. 의료기관에 따라 입원하지 않고 외래에서 바로 수술하거나, 1박 2일 입원하여 수술합니다. 동정맥루가 잘 만들어지면 연결 부위부터 정맥을 따라 &quot;쉬익 쉬익&quot; 하는 소리가 들립니다. 수술 후에 부기가 가라앉고 통증이 없어지면 바로 가벼운 고무공을 꽉 쥐었다 펴는 운동을 시작합니다. 운동을 하면 동정맥루 쪽으로 피가 많이 가서 혈관이 빨리 자랍니다. 혈관이 약한 환자는 수술 전부터 손운동을 하면 더 좋습니다. 동정맥루는 보통 2~3달 뒤에 사용할 수 있습니다. 수술 후 1달이 지나도 정맥이 잘 자라지 않으면 동정맥루가 잘 형성되지 않은 것입니다. 이때는 혈관 검사를 해서 좁아져 있는 혈관을 넓혀보기도 하고, 재수술을 하기도 합니다. 동정맥루 수술 후 동맥에서 정맥으로 전달되는 혈액양이 지나치게 많으면 손으로 가는 동맥피가 모자라서 손이 저릴 수 있습니다.">
+  <summary><span class="qtext">동정맥루가 뭔가요? 잘 되었는지는 어떻게 아나요?</span><span class="tag">투석 혈관</span></summary>
+  <div class="answer">
+    <p class="voice">원문에서 그대로 옮긴 부분</p>
+    <blockquote lang="ko">
+<p>가장 좋은 혈관접근로는 동정맥루입니다. 팔의 동맥과 정맥을 연결하면 정맥이 동맥의 압력을 바로 받으면서 혈관벽도 두꺼워지고 혈류도 빨라집니다. 동정맥루 수술 시에는 혈관수술 전문의가 국소 마취를 하고 피부를 절개하여 동맥과 정맥을 연결합니다. 의료기관에 따라 입원하지 않고 외래에서 바로 수술하거나, 1박 2일 입원하여 수술합니다.</p>
+<p>동정맥루가 잘 만들어지면 연결 부위부터 정맥을 따라 &quot;쉬익 쉬익&quot; 하는 소리가 들립니다.</p>
+<p>수술 후에 부기가 가라앉고 통증이 없어지면 바로 가벼운 고무공을 꽉 쥐었다 펴는 운동을 시작합니다. 운동을 하면 동정맥루 쪽으로 피가 많이 가서 혈관이 빨리 자랍니다. 혈관이 약한 환자는 수술 전부터 손운동을 하면 더 좋습니다. 동정맥루는 보통 2~3달 뒤에 사용할 수 있습니다.</p>
+<p>수술 후 1달이 지나도 정맥이 잘 자라지 않으면 동정맥루가 잘 형성되지 않은 것입니다. 이때는 혈관 검사를 해서 좁아져 있는 혈관을 넓혀보기도 하고, 재수술을 하기도 합니다. 동정맥루 수술 후 동맥에서 정맥으로 전달되는 혈액양이 지나치게 많으면 손으로 가는 동맥피가 모자라서 손이 저릴 수 있습니다.</p>
+    </blockquote>
+    <p class="src">출처: 질병관리청 국가건강정보포털 「<a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6465" rel="noopener" target="_blank">혈액투석</a>」<br>원문 수정일 2026-05-29, 저희가 확인한 날 2026-12-12</p>
+    <div class="ask">
+      <h3>진료실에서 이렇게 물어보세요</h3>
+      <ul><li>제 혈관에서 소리나 떨림이 평소와 다르면 어디로 연락해야 하나요?</li><li>혈관이 좁아졌는지 검사는 얼마마다 하나요?</li></ul>
+      <p class="mine">이 질문들은 저희가 만들었습니다. 원문이 아닙니다.</p>
+    </div>
+  </div>
+</details>
+
+<details class="qa" id="graft" data-topic="access" data-key="인조혈관은 동정맥루와 무엇이 다른가요? 인조혈관 그라프트 감염 막힘 혈관" data-search="인조혈관은 동정맥루와 무엇이 다른가요? 인조혈관 그라프트 감염 막힘 혈관 혈관이 너무 가늘거나 좁아져 있으면 동정맥루 수술을 해도 잘 자라지 않기 때문에 인조혈관을 적당한 동맥과 정맥에 연결한 후, 투석할 때마다 인조혈관을 찔러서 사용합니다. 수술은 동정맥루 수술과 거의 비슷합니다. 인조혈관이므로 수술한 부위의 부기가 빠지면 빠르면 3주 후부터 사용할 수 있습니다. 그러나 인조혈관은 일종의 이물질이기 때문에 균이 들어가서 감염될 확률, 혈관이 막힐 확률이 동정맥루보다 높은 단점이 있습니다.">
+  <summary><span class="qtext">인조혈관은 동정맥루와 무엇이 다른가요?</span><span class="tag">투석 혈관</span></summary>
+  <div class="answer">
+    <p class="voice">원문에서 그대로 옮긴 부분</p>
+    <blockquote lang="ko">
+<p>혈관이 너무 가늘거나 좁아져 있으면 동정맥루 수술을 해도 잘 자라지 않기 때문에 인조혈관을 적당한 동맥과 정맥에 연결한 후, 투석할 때마다 인조혈관을 찔러서 사용합니다. 수술은 동정맥루 수술과 거의 비슷합니다. 인조혈관이므로 수술한 부위의 부기가 빠지면 빠르면 3주 후부터 사용할 수 있습니다. 그러나 인조혈관은 일종의 이물질이기 때문에 균이 들어가서 감염될 확률, 혈관이 막힐 확률이 동정맥루보다 높은 단점이 있습니다.</p>
+    </blockquote>
+    <p class="src">출처: 질병관리청 국가건강정보포털 「<a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6465" rel="noopener" target="_blank">혈액투석</a>」<br>원문 수정일 2026-05-29, 저희가 확인한 날 2026-12-12</p>
+    <div class="ask">
+      <h3>진료실에서 이렇게 물어보세요</h3>
+      <ul><li>제 혈관은 동정맥루인가요, 인조혈관인가요?</li><li>감염이나 막힘을 알아챌 수 있는 증상이 있나요?</li></ul>
+      <p class="mine">이 질문들은 저희가 만들었습니다. 원문이 아닙니다.</p>
+    </div>
+  </div>
+</details>
+
+<details class="qa" id="armcare" data-topic="access" data-key="투석 혈관이 있는 팔은 어떻게 아껴야 하나요? 팔 주사 채혈 혈압 혈관 보호 왼팔 오른팔" data-search="투석 혈관이 있는 팔은 어떻게 아껴야 하나요? 팔 주사 채혈 혈압 혈관 보호 왼팔 오른팔 콩팥 기능이 30% 이하로 감소할 때부터는 혈액투석을 위해 혈관이 망가지지 않도록 다음과 같이 주의를 기울여야 합니다. 오른손잡이는 왼쪽 팔에 정맥주사를 맞거나, 채혈을 하지 않도록 합니다. 왼손잡이는 반대입니다. 동맥경화증을 예방하기 위해 금연, 혈압 조절, 콜레스테롤 조절에 최선을 다해야 합니다. 혈액투석 치료가 필요하리라 예상하는 시점보다 몇 달 전에 혈관 접근로를 준비하여 동정맥루가 튼튼하게 자랄 수 있도록 합니다.">
+  <summary><span class="qtext">투석 혈관이 있는 팔은 어떻게 아껴야 하나요?</span><span class="tag">투석 혈관</span></summary>
+  <div class="answer">
+    <p class="voice">원문에서 그대로 옮긴 부분</p>
+    <blockquote lang="ko">
+<p>콩팥 기능이 30% 이하로 감소할 때부터는 혈액투석을 위해 혈관이 망가지지 않도록 다음과 같이 주의를 기울여야 합니다. 오른손잡이는 왼쪽 팔에 정맥주사를 맞거나, 채혈을 하지 않도록 합니다. 왼손잡이는 반대입니다. 동맥경화증을 예방하기 위해 금연, 혈압 조절, 콜레스테롤 조절에 최선을 다해야 합니다. 혈액투석 치료가 필요하리라 예상하는 시점보다 몇 달 전에 혈관 접근로를 준비하여 동정맥루가 튼튼하게 자랄 수 있도록 합니다.</p>
+    </blockquote>
+    <p class="src">출처: 질병관리청 국가건강정보포털 「<a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6465" rel="noopener" target="_blank">혈액투석</a>」<br>원문 수정일 2026-05-29, 저희가 확인한 날 2026-12-12</p>
+    <div class="ask">
+      <h3>진료실에서 이렇게 물어보세요</h3>
+      <ul><li>투석하는 팔로 혈압을 재거나 무거운 걸 들어도 되나요?</li><li>다른 병원에 갈 때 이 팔에 대해 뭐라고 말하면 되나요?</li></ul>
+      <p class="mine">이 질문들은 저희가 만들었습니다. 원문이 아닙니다.</p>
+    </div>
+  </div>
+</details>
+
+<details class="qa" id="dryweight" data-topic="life" data-key="건체중이 뭔가요? 건체중 몸무게 체중 부기 혈압" data-search="건체중이 뭔가요? 건체중 몸무게 체중 부기 혈압 건체중이란 몸이 붓지 않고, 혈압이 정상으로 잘 유지되면서 기력이 최고인 때의 몸무게를 말합니다. 혈액투석을 받는 동안 건체중보다 늘어온 만큼 수분을 제거하기 때문에 투석을 받고 난 뒤 혈압도 가장 좋고, 부기도 없습니다. 다만 건체중이 항상 같지 않으며, 정확한 건체중을 알기 쉽지 않기 때문에 맞추기까지 조금씩 올렸다 내렸다 해봐야 합니다. 평소 몸무게는 건체중의 4% 이내(2~3 kg)에서 늘도록 유지하는 것이 건강을 유지하는 데 가장 좋습니다.">
+  <summary><span class="qtext">건체중이 뭔가요?</span><span class="tag">투석 생활</span></summary>
+  <div class="answer">
+    <p class="voice">원문에서 그대로 옮긴 부분</p>
+    <blockquote lang="ko">
+<p>건체중이란 몸이 붓지 않고, 혈압이 정상으로 잘 유지되면서 기력이 최고인 때의 몸무게를 말합니다. 혈액투석을 받는 동안 건체중보다 늘어온 만큼 수분을 제거하기 때문에 투석을 받고 난 뒤 혈압도 가장 좋고, 부기도 없습니다. 다만 건체중이 항상 같지 않으며, 정확한 건체중을 알기 쉽지 않기 때문에 맞추기까지 조금씩 올렸다 내렸다 해봐야 합니다. 평소 몸무게는 건체중의 4% 이내(2~3 kg)에서 늘도록 유지하는 것이 건강을 유지하는 데 가장 좋습니다.</p>
+    </blockquote>
+    <p class="src">출처: 질병관리청 국가건강정보포털 「<a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6465" rel="noopener" target="_blank">혈액투석</a>」<br>원문 수정일 2026-05-29, 저희가 확인한 날 2026-12-12</p>
+    <div class="ask">
+      <h3>진료실에서 이렇게 물어보세요</h3>
+      <ul><li>지금 제 건체중은 몇 kg인가요? 마지막으로 바뀐 게 언제인가요?</li></ul>
+      <p class="mine">이 질문들은 저희가 만들었습니다. 원문이 아닙니다.</p>
+    </div>
+  </div>
+</details>
+
+<details class="qa" id="forever" data-topic="life" data-key="혈액투석은 평생 받아야 하나요? 평생 죽을 때까지 이식 수명 오래" data-search="혈액투석은 평생 받아야 하나요? 평생 죽을 때까지 이식 수명 오래 많은 환자들이 &#x27;투석 치료를 해야 할 정도로 콩팥이 망가졌다&#x27;는 말을 들으면 말기암 판정을 받은 듯한 충격을 받습니다. 투석 치료가 널리 보급되고 기술이 발전하기 전까지는 많은 환자들이 요독증과 여러 합병증으로 사망했지만, 지금은 상황이 많이 달라졌습니다. 주 3회 반나절 동안 규칙적으로 혈액투석을 받아야 하는 큰 변화가 따르지만, 대신 투석을 받지 않는 시간(1주일 중 6일에 해당하는 시간) 동안 더 건강한 생활을 즐길 수 있습니다. 사랑하는 가족과 친구를 만나고, 직장과 학교를 다니며, 취미 생활도 가질 수 있습니다. 혈액투석을 받는 환자들의 반수 이상이 콩팥병/요독증으로 사망하기보다는 심혈관질환 같은 다른 장기의 이상으로 사망합니다. 따라서 콩팥 이외의 다른 장기가 나빠지지 않도록 예방을 한다면, 건강하게 오래 살 수 있습니다. 또한, 다른 장기가 건강하고 적당한 기증자를 만난다면 이식을 받아서 투석으로부터 벗어날 수 있습니다.">
+  <summary><span class="qtext">혈액투석은 평생 받아야 하나요?</span><span class="tag">투석 생활</span></summary>
+  <div class="answer">
+    <p class="voice">원문에서 그대로 옮긴 부분</p>
+    <blockquote lang="ko">
+<p>많은 환자들이 &#x27;투석 치료를 해야 할 정도로 콩팥이 망가졌다&#x27;는 말을 들으면 말기암 판정을 받은 듯한 충격을 받습니다. 투석 치료가 널리 보급되고 기술이 발전하기 전까지는 많은 환자들이 요독증과 여러 합병증으로 사망했지만, 지금은 상황이 많이 달라졌습니다.</p>
+<p>주 3회 반나절 동안 규칙적으로 혈액투석을 받아야 하는 큰 변화가 따르지만, 대신 투석을 받지 않는 시간(1주일 중 6일에 해당하는 시간) 동안 더 건강한 생활을 즐길 수 있습니다. 사랑하는 가족과 친구를 만나고, 직장과 학교를 다니며, 취미 생활도 가질 수 있습니다.</p>
+<p>혈액투석을 받는 환자들의 반수 이상이 콩팥병/요독증으로 사망하기보다는 심혈관질환 같은 다른 장기의 이상으로 사망합니다. 따라서 콩팥 이외의 다른 장기가 나빠지지 않도록 예방을 한다면, 건강하게 오래 살 수 있습니다. 또한, 다른 장기가 건강하고 적당한 기증자를 만난다면 이식을 받아서 투석으로부터 벗어날 수 있습니다.</p>
+    </blockquote>
+    <p class="src">출처: 질병관리청 국가건강정보포털 「<a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6465" rel="noopener" target="_blank">혈액투석</a>」<br>원문 수정일 2026-05-29, 저희가 확인한 날 2026-12-12</p>
+    <div class="ask">
+      <h3>진료실에서 이렇게 물어보세요</h3>
+      <ul><li>저도 콩팥 이식을 알아볼 수 있는 상태인가요?</li><li>심장이나 혈관 검사는 얼마마다 받는 게 좋을까요?</li></ul>
+      <p class="mine">이 질문들은 저희가 만들었습니다. 원문이 아닙니다.</p>
+    </div>
+  </div>
+</details>
+
+<details class="qa" id="travel" data-topic="life" data-key="투석하면서 여행을 갈 수 있나요? 여행 명절 고향 다른 병원 해외 외박" data-search="투석하면서 여행을 갈 수 있나요? 여행 명절 고향 다른 병원 해외 외박 투석환자도 여행을 다닐 수 있습니다. 다만 사전 준비가 필요합니다. 국내 여행을 위해서는 관광지 주변이나 오가는 경로에 투석 병원이 있는지 알아보고 일정을 조정하면 됩니다. 담당 의사를 통해서 여행지 주변 병원에 미리 투석 정보를 보내주는 게 필요합니다. 혈액투석을 받을 수 있는 병원은 국내뿐 아니라 전 세계의 대부분에서 찾을 수 있습니다. 여행을 계획하면서 미리 가고자 하는 지역에서 가까운 투석병원을 알아보고 예약을 할 수 있습니다. 해외여행의 경우 적어도 2개월 전부터 알아보는 것이 좋습니다. 담당 의사와 상의해서 환자의 건강 상태와 질병 정보, 복용하는 약물, 응급 상황에서의 연락처 등을 미리 준비해 놓으면 편안한 여행을 즐길 수 있습니다. 단, 외국에서 혈액투석을 받을 때는 보험이 적용되지 않기 때문에 비용 부담이 커지게 됩니다.">
+  <summary><span class="qtext">투석하면서 여행을 갈 수 있나요?</span><span class="tag">투석 생활</span></summary>
+  <div class="answer">
+    <p class="voice">원문에서 그대로 옮긴 부분</p>
+    <blockquote lang="ko">
+<p>투석환자도 여행을 다닐 수 있습니다. 다만 사전 준비가 필요합니다. 국내 여행을 위해서는 관광지 주변이나 오가는 경로에 투석 병원이 있는지 알아보고 일정을 조정하면 됩니다. 담당 의사를 통해서 여행지 주변 병원에 미리 투석 정보를 보내주는 게 필요합니다.</p>
+<p>혈액투석을 받을 수 있는 병원은 국내뿐 아니라 전 세계의 대부분에서 찾을 수 있습니다. 여행을 계획하면서 미리 가고자 하는 지역에서 가까운 투석병원을 알아보고 예약을 할 수 있습니다. 해외여행의 경우 적어도 2개월 전부터 알아보는 것이 좋습니다. 담당 의사와 상의해서 환자의 건강 상태와 질병 정보, 복용하는 약물, 응급 상황에서의 연락처 등을 미리 준비해 놓으면 편안한 여행을 즐길 수 있습니다. 단, 외국에서 혈액투석을 받을 때는 보험이 적용되지 않기 때문에 비용 부담이 커지게 됩니다.</p>
+    </blockquote>
+    <p class="src">출처: 질병관리청 국가건강정보포털 「<a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6465" rel="noopener" target="_blank">혈액투석</a>」<br>원문 수정일 2026-05-29, 저희가 확인한 날 2026-12-12</p>
+    <div class="ask">
+      <h3>진료실에서 이렇게 물어보세요</h3>
+      <ul><li>여행지 근처 투석실에 제 투석 정보를 보내 주실 수 있나요?</li><li>여행 날짜에 맞춰 투석 요일을 바꿀 수 있나요?</li></ul>
+      <p class="mine">이 질문들은 저희가 만들었습니다. 원문이 아닙니다.</p>
+    </div>
+  </div>
+</details>
+
+<details class="qa" id="hdvspd" data-topic="life" data-key="혈액투석과 복막투석, 어느 쪽이 더 좋나요? 복막투석 혈액투석 차이 비교 집" data-search="혈액투석과 복막투석, 어느 쪽이 더 좋나요? 복막투석 혈액투석 차이 비교 집 현재까지 어떤 투석 방법이 좋다고 말할 수 없습니다. 환자 상태에 따라서 좋고 나쁨이 달라질 수 있습니다. 환자의 상태가 두 가지 다 가능하다면, 생활 패턴이나 자립도 등의 상황을 고려하여 선택을 할 수 있습니다. 일반적으로 혈액투석은 주 3회 병원에 정기적으로 오기 때문에 의료진과 자주 접촉하게 되어 심리적으로 안심이 되며 문제점을 조기에 발견할 수 있습니다. 또한, 복막투석처럼 집에 도구를 둘 필요가 없고, 신체에 도관을 달고 다니지 않아도 되며, 투석하지 않는 날에는 목욕이나 수영을 자유롭게 할 수 있습니다. 하지만 고정된 스케줄에 맞추어 주 3회 병원에 와야 하는 번거로움이 따르고, 기계에 의존해야 하며, 치료 때마다 두 번 주사를 맞아야 하는 단점이 있습니다. 그리고 주 3회만 피를 거르기 때문에 식사나 수분의 제한이 많고, 투석과 투석 사이에 쌓인 노폐물을 몇 시간 동안에 제거하므로 피로와 허약감을 느끼기 쉽습니다.">
+  <summary><span class="qtext">혈액투석과 복막투석, 어느 쪽이 더 좋나요?</span><span class="tag">투석 생활</span></summary>
+  <div class="answer">
+    <p class="voice">원문에서 그대로 옮긴 부분</p>
+    <blockquote lang="ko">
+<p>현재까지 어떤 투석 방법이 좋다고 말할 수 없습니다. 환자 상태에 따라서 좋고 나쁨이 달라질 수 있습니다. 환자의 상태가 두 가지 다 가능하다면, 생활 패턴이나 자립도 등의 상황을 고려하여 선택을 할 수 있습니다.</p>
+<p>일반적으로 혈액투석은 주 3회 병원에 정기적으로 오기 때문에 의료진과 자주 접촉하게 되어 심리적으로 안심이 되며 문제점을 조기에 발견할 수 있습니다. 또한, 복막투석처럼 집에 도구를 둘 필요가 없고, 신체에 도관을 달고 다니지 않아도 되며, 투석하지 않는 날에는 목욕이나 수영을 자유롭게 할 수 있습니다.</p>
+<p>하지만 고정된 스케줄에 맞추어 주 3회 병원에 와야 하는 번거로움이 따르고, 기계에 의존해야 하며, 치료 때마다 두 번 주사를 맞아야 하는 단점이 있습니다. 그리고 주 3회만 피를 거르기 때문에 식사나 수분의 제한이 많고, 투석과 투석 사이에 쌓인 노폐물을 몇 시간 동안에 제거하므로 피로와 허약감을 느끼기 쉽습니다.</p>
+    </blockquote>
+    <p class="src">출처: 질병관리청 국가건강정보포털 「<a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6465" rel="noopener" target="_blank">혈액투석</a>」<br>원문 수정일 2026-05-29, 저희가 확인한 날 2026-12-12</p>
+    <div class="ask">
+      <h3>진료실에서 이렇게 물어보세요</h3>
+      <ul><li>제 상태에서 복막투석도 할 수 있나요? 바꾸면 무엇이 달라지나요?</li></ul>
+      <p class="mine">이 질문들은 저희가 만들었습니다. 원문이 아닙니다.</p>
+    </div>
+  </div>
+</details>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <h2>이 사이트에 대하여 <span class="draft">시안</span></h2>
+    <p>광고와 회원가입이 없고, 검색창에 적은 말은 저장하지 않습니다. 지금은 시안이라 질문이 13개뿐입니다.</p>
+    <h2>원문 출처와 이용 조건</h2>
+    <p>인용한 설명은 질병관리청 국가건강정보포털의 글입니다. 공공누리 제4유형(출처표시, 상업적 이용금지, 변경금지) 조건에 따라 바꾸지 않고 옮겼으며, 각 답 아래에 원문 주소와 원문 수정일을 적었습니다.</p>
+    <p><a href="https://www.kogl.or.kr/info/licenseType4.do" rel="noopener" target="_blank">공공누리 제4유형 안내</a></p>
+    <p>원문을 마지막으로 확인한 날: 2026-12-12</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('size'), names=['','보통','크게','아주 크게'];
+  function setSize(n){root.dataset.size=n;btn.textContent='글자 크기: '+names[n];try{localStorage.setItem('size',n)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('size')}catch(e){}
+  setSize(saved&&names[saved]?saved:1);
+  btn.addEventListener('click',function(){setSize(root.dataset.size%3+1)});
+
+  var cards=[].slice.call(document.querySelectorAll('.qa')), tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var q=document.getElementById('q'), empty=document.getElementById('empty'), numnote=document.getElementById('numnote'), topic='all';
+  function isNum(t){return /^[\d.,]+[a-z%/]*$/i.test(t)}
+  function hit(hay,t){return isNum(t)||hay.indexOf(t)>-1||(t.length>2&&hay.indexOf(t.slice(0,-1))>-1)}
+  function apply(){
+    var terms=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    numnote.hidden=!/\d/.test(q.value);
+    var pool=cards.filter(function(c){return topic==='all'||c.dataset.topic===topic});
+    var match=function(attr){return pool.filter(function(c){var h=c.dataset[attr].toLowerCase();return terms.every(function(t){return hit(h,t)})})};
+    var shown=match('key'); if(!shown.length) shown=match('search');
+    cards.forEach(function(c){c.hidden=shown.indexOf(c)<0});
+    empty.hidden=shown.length>0;
+    if(terms.length&&shown.length===1) shown[0].open=true;
+  }
+  q.addEventListener('input',apply);
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    topic=t.dataset.topic; tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t)}); apply();
+  })});
+  if(location.hash){var el=document.getElementById(location.hash.slice(1)); if(el&&el.tagName==='DETAILS'){el.open=true}}
+})();
+</script>
+</body>
+</html>

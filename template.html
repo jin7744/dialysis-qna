@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko" data-size="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>투석 질문집</title>
+<meta name="description" content="투석하면서 자주 묻는 질문에 질병관리청 원문을 그대로 붙여 둔 무료 안내. 진료실에서 물어볼 질문도 함께.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="투석 질문집">
+<meta property="og:description" content="투석하면서 자주 묻는 질문에 질병관리청 원문을 그대로 붙여 두었습니다. 진료실에서 물어볼 질문도 함께.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F7F6; --sheet:#FCFDFC; --on-dark:#F4F7F5; --hint:#7C8783; --ink:#1F2523; --pat:#7A2F2A; --pat-soft:#F3E7E5;
+  --sage:#56645E; --line:#D3DAD7; --ours:#E4EBE8;
+  --serif:"Gowun Batang","Noto Serif KR","Nanum Myeongjo",serif;
+  --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+html[data-size="1"]{font-size:18px}
+html[data-size="2"]{font-size:21px}
+html[data-size="3"]{font-size:24px}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--pat);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--pat);outline-offset:3px;border-radius:4px}
+.wrap{max-width:40rem;margin:0 auto;padding:0 1.1rem}
+
+.safety{background:var(--ink);color:var(--on-dark);font-size:.88rem;margin:0}
+.safety p{margin:0;padding:.6rem 0}
+
+.masthead{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;padding:2.2rem 0 .4rem}
+h1{font-family:var(--serif);font-weight:700;font-size:2.6rem;line-height:1.15;margin:0;letter-spacing:-.01em}
+.size{flex:none;font:500 .85rem var(--sans);color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem;cursor:pointer;min-height:44px}
+.lede{font-size:1.02rem;color:var(--ink);margin:.9rem 0 1.8rem;max-width:34rem}
+
+.searchlabel{display:block;font-weight:600;font-size:1.05rem;margin-bottom:.45rem}
+#q{width:100%;font:1.1rem var(--sans);padding:.85rem 1rem;border:2px solid var(--ink);border-radius:10px;background:var(--sheet);color:var(--ink);min-height:52px}
+#q::placeholder{color:var(--hint)}
+.numnote{margin:.7rem 0 0;padding:.75rem .9rem;background:var(--pat-soft);border-radius:8px;font-size:.95rem}
+
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.3rem 0 .6rem}
+.tab{font:500 .95rem var(--sans);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;min-height:44px;cursor:pointer}
+.size:active,.tab:active{transform:translateY(1px)}
+.qa summary:active .qtext{color:var(--pat)}
+.tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--on-dark)}
+
+.empty{color:var(--sage);margin:1.2rem 0}
+.list{margin:.4rem 0 3rem;border-top:2px solid var(--ink)}
+.qa{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;align-items:start;padding:1.05rem 0;min-height:56px}
+.qa summary::-webkit-details-marker{display:none}
+.qtext{font-weight:600;font-size:1.12rem;line-height:1.45}
+.qa summary::after{content:"";grid-column:2;grid-row:1;width:1.6rem;height:1.6rem;margin-top:.05rem;border-radius:50%;border:1.5px solid var(--ink);
+  background:linear-gradient(var(--ink),var(--ink)) center/.7rem 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.5px .7rem no-repeat}
+.qa[open] summary::after{background:linear-gradient(var(--on-dark),var(--on-dark)) center/.7rem 1.5px no-repeat;background-color:var(--ink)}
+.tag{grid-column:1;font-size:.8rem;color:var(--sage)}
+.answer{padding:0 0 1.6rem}
+.voice{font-size:.82rem;color:var(--sage);margin:0 0 .4rem}
+blockquote{margin:0;background:var(--sheet);border-left:5px solid var(--pat);padding:1rem 1.1rem .2rem 1.1rem;font-family:var(--serif);font-size:1.12rem;line-height:1.75}
+blockquote p{margin:0 0 .85rem}
+.src{font-size:.84rem;color:var(--sage);margin:.6rem 0 0;line-height:1.55}
+.ask{margin-top:1.3rem;background:var(--ours);border-radius:12px;padding:1rem 1.1rem}
+.ask h3{font-size:1rem;margin:0 0 .4rem}
+.ask ul{margin:0;padding-left:1.15rem}
+.ask li{margin:.3rem 0}
+.mine{font-size:.8rem;color:var(--sage);margin:.6rem 0 0}
+
+footer{border-top:1px solid var(--line);padding:1.6rem 0 3rem;font-size:.88rem;color:var(--sage)}
+footer h2{font-size:.95rem;color:var(--ink);margin:1.2rem 0 .3rem}
+footer p{margin:.3rem 0}
+.draft{display:inline-block;background:var(--pat);color:var(--on-dark);border-radius:4px;padding:.05rem .45rem;font-size:.78rem;margin-left:.3rem;vertical-align:.15rem}
+
+@media (min-width:720px){
+  html[data-size="1"]{font-size:19px}
+  h1{font-size:3.1rem}
+  .qa summary{grid-template-columns:1fr auto auto}
+  .tag{grid-column:2;grid-row:1;padding-top:.25rem}
+  .qa summary::after{grid-column:3}
+}
+@media (prefers-reduced-motion:no-preference){
+  .qa[open] .answer{animation:open .22s ease-out}
+  @keyframes open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<div class="safety"><div class="wrap"><p>이 사이트는 진료를 대신하지 않습니다. 몸이 갑자기 안 좋으면 다니는 투석실이나 119에 바로 연락하세요.</p></div></div>
+<main class="wrap">
+  <div class="masthead">
+    <h1>투석 질문집</h1>
+    <button type="button" class="size" id="size" aria-label="글자 크기 바꾸기">글자 크기: 보통</button>
+  </div>
+  <p class="lede">투석하면서 자주 묻는 질문에 공공기관이 쓴 설명을 고치지 않고 그대로 붙여 두었습니다. 내 몸에 맞는 답은 진료실에서 확인하셔야 하니, 그때 물어볼 질문도 함께 적어 두었습니다.</p>
+
+  <label class="searchlabel" for="q">무엇이 궁금하세요?</label>
+  <input id="q" type="search" autocomplete="off" placeholder="예: 칼륨, 물, 여행">
+  <p class="numnote" id="numnote" hidden>검사 수치가 괜찮은지는 이 사이트에서 판단하지 않습니다. 그 수치를 담당 의사에게 보여 주고 물어보세요.</p>
+
+  <nav class="tabs" aria-label="주제">{{TABS}}</nav>
+  <p class="empty" id="empty" hidden>맞는 질문이 없습니다. 다른 낱말로 찾아보거나 '전체'를 눌러 목록을 보세요.</p>
+
+  <section class="list" aria-label="질문 목록">
+{{CARDS}}
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <h2>이 사이트에 대하여 <span class="draft">시안</span></h2>
+    <p>광고와 회원가입이 없고, 검색창에 적은 말은 저장하지 않습니다. 지금은 시안이라 질문이 {{COUNT}}개뿐입니다.</p>
+    <h2>원문 출처와 이용 조건</h2>
+    <p>인용한 설명은 질병관리청 국가건강정보포털의 글입니다. 공공누리 제4유형(출처표시, 상업적 이용금지, 변경금지) 조건에 따라 바꾸지 않고 옮겼으며, 각 답 아래에 원문 주소와 원문 수정일을 적었습니다.</p>
+    <p><a href="https://www.kogl.or.kr/info/licenseType4.do" rel="noopener" target="_blank">공공누리 제4유형 안내</a></p>
+    <p>원문을 마지막으로 확인한 날: {{CHECKED}}</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('size'), names=['','보통','크게','아주 크게'];
+  function setSize(n){root.dataset.size=n;btn.textContent='글자 크기: '+names[n];try{localStorage.setItem('size',n)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('size')}catch(e){}
+  setSize(saved&&names[saved]?saved:1);
+  btn.addEventListener('click',function(){setSize(root.dataset.size%3+1)});
+
+  var cards=[].slice.call(document.querySelectorAll('.qa')), tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var q=document.getElementById('q'), empty=document.getElementById('empty'), numnote=document.getElementById('numnote'), topic='all';
+  function isNum(t){return /^[\d.,]+[a-z%/]*$/i.test(t)}
+  function hit(hay,t){return isNum(t)||hay.indexOf(t)>-1||(t.length>2&&hay.indexOf(t.slice(0,-1))>-1)}
+  function apply(){
+    var terms=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    numnote.hidden=!/\d/.test(q.value);
+    var pool=cards.filter(function(c){return topic==='all'||c.dataset.topic===topic});
+    var match=function(attr){return pool.filter(function(c){var h=c.dataset[attr].toLowerCase();return terms.every(function(t){return hit(h,t)})})};
+    var shown=match('key'); if(!shown.length) shown=match('search');
+    cards.forEach(function(c){c.hidden=shown.indexOf(c)<0});
+    empty.hidden=shown.length>0;
+    if(terms.length&&shown.length===1) shown[0].open=true;
+  }
+  q.addEventListener('input',apply);
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    topic=t.dataset.topic; tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t)}); apply();
+  })});
+  if(location.hash){var el=document.getElementById(location.hash.slice(1)); if(el&&el.tagName==='DETAILS'){el.open=true}}
+})();
+</script>
+</body>
+</html>
