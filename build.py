@@ -56,7 +56,10 @@ for c in CARDS:
     texts = [t for _, t in quotes]
     for k, (src, t) in enumerate(quotes):
         par = parent_of(src, t)
-        if par and par not in texts[:k]:
+        # 카드 안에서 이 줄 바로 앞에 나온 같은 단계 제목이 원문상 상위 제목과 같아야 한다
+        lvl = HEAD0 if par and HEAD0.match(par) else HEAD1
+        prev = next((x for x in reversed(texts[:k]) if lvl.match(x)), None)
+        if par and prev != par:
             CTX_FAIL.append(f"[실패] 카드 {c['id']}: '{t[:30]}' 의 상위 제목 '{par[:40]}' 이 앞에 없음")
     used = sorted({s for s, _ in quotes})
     paras = "\n".join(f'<p><b>{e(t)}</b></p>' if (HEAD0.match(t) or HEAD1.match(t)) else f'<p>{e(t)}</p>' for _, t in quotes)
@@ -90,17 +93,37 @@ tabs = '<button type="button" class="tab" aria-pressed="true" data-topic="all">�
 tpl = (ROOT / "template.html").read_text(encoding="utf-8")
 out = tpl.replace("{{TABS}}", tabs).replace("{{CARDS}}", "\n".join(blocks)).replace("{{CHECKED}}", CHECKED)
 out = out.replace("{{COUNT}}", str(len(CARDS)))
+# 검증: 완성된 HTML을 카드별로 다시 읽어, 인용 개수·순서·출처가 카드 정의와 같고
+# 각 단락이 그 카드의 출처 원문 한 줄(또는 지정한 문장 구간)과 정확히 같은지 대조한다.
+url2src = {v["url"]: k for k, v in SOURCES.items()}
+fails = []
+found_cards = re.findall(r'<details class="qa" id="([^"]+)"(.*?)</details>', out, re.S)
+if len(found_cards) != len(CARDS):
+    fails.append(f"카드 수 {len(found_cards)} != {len(CARDS)}")
+nq = 0
+for (cid, body), c in zip(found_cards, CARDS):
+    if cid != c["id"]:
+        fails.append(f"카드 순서 불일치 {cid} != {c['id']}"); continue
+    bq = re.findall(r"<blockquote[^>]*>(.*?)</blockquote>", body, re.S)
+    paras = [norm(html.unescape(re.sub(r"<[^>]+>", "", m))) for b in bq for m in re.findall(r"<p[^>]*>(.*?)</p>", b, re.S)]
+    srcs = {url2src.get(html.unescape(u)) for u in re.findall(r'<p class="src">.*?href="([^"]+)"', body, re.S)}
+    want_srcs = {q[0] for q in c["quote"]}
+    if srcs != want_srcs:
+        fails.append(f"{cid}: 출처 표시 {srcs} != {want_srcs}")
+    if len(paras) != len(c["quote"]) or not paras:
+        fails.append(f"{cid}: 인용 {len(paras)}개, 정의 {len(c['quote'])}개")
+    for para, q in zip(paras, c["quote"]):
+        nq += 1
+        lines = src_lines[q[0]]
+        ok = para in lines if q[1] == "line" else any(para in l for l in lines)
+        if not ok or para != c["_quotes"][c["quote"].index(q)][1]:
+            fails.append(f"{cid}: 원문({q[0]})과 다름: {para[:50]}")
+print(f"카드 {len(CARDS)}개, 인용 단락 {nq}개, 검증 실패 {len(fails)}개")
+for f in fails: print("  실패:", f)
+json.dump({"cards": len(CARDS), "quotes": nq, "fail": len(fails)},
+          open(ROOT / "verify.json", "w"), ensure_ascii=False)
+if fails or nq == 0:
+    sys.exit("검증 실패: docs/index.html 을 쓰지 않았습니다")
 (ROOT / "docs").mkdir(exist_ok=True)
 (ROOT / "docs/index.html").write_text(out, encoding="utf-8")
-
-# 검증: 완성된 HTML에서 인용문을 다시 꺼내 원문과 문자열 대조
-built = (ROOT / "docs/index.html").read_text(encoding="utf-8")
-got = [html.unescape(re.sub(r"<[^>]+>", "", m)) for bq in re.findall(r"<blockquote[^>]*>(.*?)</blockquote>", built, re.S)
-       for m in re.findall(r"<p>(.*?)</p>", bq, re.S)]
-full = {k: " ".join(v) for k, v in src_lines.items()}
-bad = [g for g in got if not any(norm(g) in f for f in full.values())]
-print(f"카드 {len(CARDS)}개, 인용 단락 {len(got)}개, 원문 불일치 {len(bad)}개")
-for b in bad: print("  불일치:", b[:60])
-json.dump({"cards": len(CARDS), "quotes": len(got), "mismatch": len(bad)},
-          open(ROOT / "verify.json", "w"), ensure_ascii=False)
-sys.exit(1 if bad else 0)
+print("docs/index.html 기록함")

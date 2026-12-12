@@ -85,6 +85,7 @@ footer p{margin:.3rem 0}
   .qa[open] .answer{animation:open .22s ease-out}
   @keyframes open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 }
+.clearq{font:inherit;color:var(--pat);background:none;border:0;border-bottom:1px solid currentColor;padding:0;min-height:44px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -94,14 +95,14 @@ footer p{margin:.3rem 0}
     <h1>투석 질문집</h1>
     <button type="button" class="size" id="size" aria-label="글자 크기 바꾸기">글자 크기: 보통</button>
   </div>
-  <p class="lede">투석하면서 자주 묻는 질문에 공공기관이 쓴 설명을 고치지 않고 그대로 붙여 두었습니다. 내 몸에 맞는 답은 진료실에서 확인하셔야 하니, 그때 물어볼 질문도 함께 적어 두었습니다.</p>
+  <p class="lede">투석하면서 자주 묻는 질문에 공공기관이 쓴 설명에서 필요한 부분을 글자 하나 고치지 않고 발췌해 두었습니다. 질문 제목은 저희가 적었습니다. 내 몸에 맞는 답은 진료실에서 확인하셔야 하니, 그때 물어볼 질문도 함께 적어 두었습니다.</p>
 
   <label class="searchlabel" for="q">무엇이 궁금하세요?</label>
   <input id="q" type="search" autocomplete="off" placeholder="예: 칼륨, 물, 여행">
   <p class="numnote" id="numnote" hidden>검사 수치가 괜찮은지는 이 사이트에서 판단하지 않습니다. 그 수치를 담당 의사에게 보여 주고 물어보세요.</p>
 
   <nav class="tabs" aria-label="주제"><button type="button" class="tab" aria-pressed="true" data-topic="all">전체</button><button type="button" class="tab" aria-pressed="false" data-topic="food">먹는 것과 물</button><button type="button" class="tab" aria-pressed="false" data-topic="access">투석 혈관</button><button type="button" class="tab" aria-pressed="false" data-topic="life">투석 생활</button></nav>
-  <p class="empty" id="empty" hidden>맞는 질문이 없습니다. 다른 낱말로 찾아보거나 '전체'를 눌러 목록을 보세요.</p>
+  <p class="empty" id="empty" role="status" hidden>맞는 질문이 없습니다. 다른 낱말로 찾아보거나 <button type="button" class="clearq" id="clearq">검색어 지우기</button></p>
 
   <section class="list" aria-label="질문 목록">
 
@@ -149,7 +150,7 @@ footer p{margin:.3rem 0}
   </div>
 </details>
 
-<details class="qa" id="grain" data-topic="food" data-key="잡곡밥이나 견과류는 몸에 좋다던데, 많이 먹어도 되나요? 잡곡 현미 견과류 콩 인 가려움 쌀밥 우유" data-search="잡곡밥이나 견과류는 몸에 좋다던데, 많이 먹어도 되나요? 잡곡 현미 견과류 콩 인 가려움 쌀밥 우유 반드시 그렇지는 않습니다. 잡곡, 견과류, 콩류 등은 건강에 좋은 식품이지만 인과 칼륨 함량이 높은 경우가 많습니다. 투석 환자에서는 혈중 인과 칼륨 수치에 영향을 줄 수 있으므로 일반인에게 좋은 음식이라고 해서 무조건 많이 섭취하는 것은 바람직하지 않습니다. 개인의 검사 결과와 영양 상태를 고려하여 섭취량을 조절해야 합니다. 10. 인 인은 칼슘과 함께 뼈를 구성하는 영양소입니다. 신장 기능이 감소되면 인이 잘 배설되지 못하고 몸에 쌓이게 되는데, 그 결과 몸이 가렵거나 뼈가 약해지게 됩니다. 1) 1단계: 잡곡, 감자, 옥수수 등 인 함량이 높은 식품 섭취를 줄입니다. ° 밥은 잡곡밥 대신 쌀밥으로 드십시오.">
+<details class="qa" id="grain" data-topic="food" data-key="잡곡밥이나 견과류는 몸에 좋다던데, 많이 먹어도 되나요? 잡곡 현미 견과류 콩 인 가려움 쌀밥 우유" data-search="잡곡밥이나 견과류는 몸에 좋다던데, 많이 먹어도 되나요? 잡곡 현미 견과류 콩 인 가려움 쌀밥 우유 반드시 그렇지는 않습니다. 잡곡, 견과류, 콩류 등은 건강에 좋은 식품이지만 인과 칼륨 함량이 높은 경우가 많습니다. 투석 환자에서는 혈중 인과 칼륨 수치에 영향을 줄 수 있으므로 일반인에게 좋은 음식이라고 해서 무조건 많이 섭취하는 것은 바람직하지 않습니다. 개인의 검사 결과와 영양 상태를 고려하여 섭취량을 조절해야 합니다. 10. 인 인은 칼슘과 함께 뼈를 구성하는 영양소입니다. 신장 기능이 감소되면 인이 잘 배설되지 못하고 몸에 쌓이게 되는데, 그 결과 몸이 가렵거나 뼈가 약해지게 됩니다. 인 수치가 높다면 다음과 같은 방법으로 인 섭취를 줄입니다. 1) 1단계: 잡곡, 감자, 옥수수 등 인 함량이 높은 식품 섭취를 줄입니다. ° 밥은 잡곡밥 대신 쌀밥으로 드십시오.">
   <summary><span class="qtext">잡곡밥이나 견과류는 몸에 좋다던데, 많이 먹어도 되나요?</span><span class="tag">먹는 것과 물</span></summary>
   <div class="answer">
     <p class="voice">원문에서 그대로 옮긴 부분</p>
@@ -157,6 +158,7 @@ footer p{margin:.3rem 0}
 <p>반드시 그렇지는 않습니다. 잡곡, 견과류, 콩류 등은 건강에 좋은 식품이지만 인과 칼륨 함량이 높은 경우가 많습니다. 투석 환자에서는 혈중 인과 칼륨 수치에 영향을 줄 수 있으므로 일반인에게 좋은 음식이라고 해서 무조건 많이 섭취하는 것은 바람직하지 않습니다. 개인의 검사 결과와 영양 상태를 고려하여 섭취량을 조절해야 합니다.</p>
 <p><b>10. 인</b></p>
 <p>인은 칼슘과 함께 뼈를 구성하는 영양소입니다. 신장 기능이 감소되면 인이 잘 배설되지 못하고 몸에 쌓이게 되는데, 그 결과 몸이 가렵거나 뼈가 약해지게 됩니다.</p>
+<p>인 수치가 높다면 다음과 같은 방법으로 인 섭취를 줄입니다.</p>
 <p><b>1) 1단계: 잡곡, 감자, 옥수수 등 인 함량이 높은 식품 섭취를 줄입니다.</b></p>
 <p>° 밥은 잡곡밥 대신 쌀밥으로 드십시오.</p>
     </blockquote>
@@ -169,7 +171,7 @@ footer p{margin:.3rem 0}
   </div>
 </details>
 
-<details class="qa" id="salt" data-topic="food" data-key="짜게 먹으면 왜 안 되나요? 국물이나 김치는요? 소금 염분 나트륨 국물 김치 라면 젓갈 외식 짠" data-search="짜게 먹으면 왜 안 되나요? 국물이나 김치는요? 소금 염분 나트륨 국물 김치 라면 젓갈 외식 짠 6. 염분 염분은 신장에 부담을 주고 혈압을 높이며 몸을 붓게 하므로 염분 섭취량을 줄여야 신장 기능을 최대한 보호할 수 있습니다. 신부전 환자는 하루 소금 5 g(나트륨 2 g)이하로 싱겁게 먹을 것을 권장합니다. 간을 전혀 하지 않아도 식품 자체가 함유하고 있는 염분을 하루에 2 g 섭취하게 됩니다. 따라서 한끼 식사 시 조리에 사용하는 염분은 1 g 정도면 충분합니다. 일상적인 한국인 식사는 이보다 몇 배 많은 염분을 함유하고 있습니다. 2) 염분이 적은 다음과 같은 양념을 사용하여 조리하십시오. ° 식초, 레몬즙, 겨자, 와사비, 고춧가루, 후춧가루, 식물성 기름(참기름, 들기름, 식용유, 올리브유), 파, 양파, 마늘, 생강, 무즙, 설탕, 꿀, 녹말 3) 염분이 높은 다음의 음식 섭취를 제한합니다. ° 국물(찌개, 국, 물냉면, 우동 등) ° 김치: 대신 저염 무생채, 물김치의 건더기, 백김치를 소량 드십시오. ° 염장식품(장아찌, 젓갈, 자반생선), 인스턴트식품(라면), 가공식품(어묵, 햄 등)">
+<details class="qa" id="salt" data-topic="food" data-key="짜게 먹으면 왜 안 되나요? 국물이나 김치는요? 소금 염분 나트륨 국물 김치 라면 젓갈 외식 짠" data-search="짜게 먹으면 왜 안 되나요? 국물이나 김치는요? 소금 염분 나트륨 국물 김치 라면 젓갈 외식 짠 6. 염분 염분은 신장에 부담을 주고 혈압을 높이며 몸을 붓게 하므로 염분 섭취량을 줄여야 신장 기능을 최대한 보호할 수 있습니다. 신부전 환자는 하루 소금 5 g(나트륨 2 g)이하로 싱겁게 먹을 것을 권장합니다. 간을 전혀 하지 않아도 식품 자체가 함유하고 있는 염분을 하루에 2 g 섭취하게 됩니다. 따라서 한끼 식사 시 조리에 사용하는 염분은 1 g 정도면 충분합니다. 일상적인 한국인 식사는 이보다 몇 배 많은 염분을 함유하고 있습니다. 2) 염분이 적은 다음과 같은 양념을 사용하여 조리하십시오. ° 식초, 레몬즙, 겨자, 와사비, 고춧가루, 후춧가루, 식물성 기름(참기름, 들기름, 식용유, 올리브유), 파, 양파, 마늘, 생강, 무즙, 설탕, 꿀, 녹말 ° 설탕, 꿀, 녹말의 경우 당뇨 환자라면 소량만 사용하십시오. 3) 염분이 높은 다음의 음식 섭취를 제한합니다. ° 국물(찌개, 국, 물냉면, 우동 등) ° 김치: 대신 저염 무생채, 물김치의 건더기, 백김치를 소량 드십시오. ° 염장식품(장아찌, 젓갈, 자반생선), 인스턴트식품(라면), 가공식품(어묵, 햄 등)">
   <summary><span class="qtext">짜게 먹으면 왜 안 되나요? 국물이나 김치는요?</span><span class="tag">먹는 것과 물</span></summary>
   <div class="answer">
     <p class="voice">원문에서 그대로 옮긴 부분</p>
@@ -178,6 +180,7 @@ footer p{margin:.3rem 0}
 <p>염분은 신장에 부담을 주고 혈압을 높이며 몸을 붓게 하므로 염분 섭취량을 줄여야 신장 기능을 최대한 보호할 수 있습니다. 신부전 환자는 하루 소금 5 g(나트륨 2 g)이하로 싱겁게 먹을 것을 권장합니다. 간을 전혀 하지 않아도 식품 자체가 함유하고 있는 염분을 하루에 2 g 섭취하게 됩니다. 따라서 한끼 식사 시 조리에 사용하는 염분은 1 g 정도면 충분합니다. 일상적인 한국인 식사는 이보다 몇 배 많은 염분을 함유하고 있습니다.</p>
 <p><b>2) 염분이 적은 다음과 같은 양념을 사용하여 조리하십시오.</b></p>
 <p>° 식초, 레몬즙, 겨자, 와사비, 고춧가루, 후춧가루, 식물성 기름(참기름, 들기름, 식용유, 올리브유), 파, 양파, 마늘, 생강, 무즙, 설탕, 꿀, 녹말</p>
+<p>° 설탕, 꿀, 녹말의 경우 당뇨 환자라면 소량만 사용하십시오.</p>
 <p><b>3) 염분이 높은 다음의 음식 섭취를 제한합니다.</b></p>
 <p>° 국물(찌개, 국, 물냉면, 우동 등)</p>
 <p>° 김치: 대신 저염 무생채, 물김치의 건더기, 백김치를 소량 드십시오.</p>
@@ -268,23 +271,6 @@ footer p{margin:.3rem 0}
   </div>
 </details>
 
-<details class="qa" id="armcare" data-topic="access" data-key="투석 혈관이 있는 팔은 어떻게 아껴야 하나요? 팔 주사 채혈 혈압 혈관 보호 왼팔 오른팔" data-search="투석 혈관이 있는 팔은 어떻게 아껴야 하나요? 팔 주사 채혈 혈압 혈관 보호 왼팔 오른팔 1. 수술 전 팔 관리 콩팥 기능이 30% 이하로 감소할 때부터는 혈액투석을 위해 혈관이 망가지지 않도록 다음과 같이 주의를 기울여야 합니다. 오른손잡이는 왼쪽 팔에 정맥주사를 맞거나, 채혈을 하지 않도록 합니다. 왼손잡이는 반대입니다. 동맥경화증을 예방하기 위해 금연, 혈압 조절, 콜레스테롤 조절에 최선을 다해야 합니다. 혈액투석 치료가 필요하리라 예상하는 시점보다 몇 달 전에 혈관 접근로를 준비하여 동정맥루가 튼튼하게 자랄 수 있도록 합니다.">
-  <summary><span class="qtext">투석 혈관이 있는 팔은 어떻게 아껴야 하나요?</span><span class="tag">투석 혈관</span></summary>
-  <div class="answer">
-    <p class="voice">원문에서 그대로 옮긴 부분</p>
-    <blockquote lang="ko">
-<p><b>1. 수술 전 팔 관리</b></p>
-<p>콩팥 기능이 30% 이하로 감소할 때부터는 혈액투석을 위해 혈관이 망가지지 않도록 다음과 같이 주의를 기울여야 합니다. 오른손잡이는 왼쪽 팔에 정맥주사를 맞거나, 채혈을 하지 않도록 합니다. 왼손잡이는 반대입니다. 동맥경화증을 예방하기 위해 금연, 혈압 조절, 콜레스테롤 조절에 최선을 다해야 합니다. 혈액투석 치료가 필요하리라 예상하는 시점보다 몇 달 전에 혈관 접근로를 준비하여 동정맥루가 튼튼하게 자랄 수 있도록 합니다.</p>
-    </blockquote>
-    <p class="src">출처: 질병관리청 국가건강정보포털 「<a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6465" rel="noopener" target="_blank">혈액투석</a>」<br>원문 수정일 2026-05-29, 저희가 확인한 날 2026-12-12</p>
-    <div class="ask">
-      <h3>진료실에서 이렇게 물어보세요</h3>
-      <ul><li>투석하는 팔로 혈압을 재거나 무거운 걸 들어도 되나요?</li><li>다른 병원에 갈 때 이 팔에 대해 뭐라고 말하면 되나요?</li></ul>
-      <p class="mine">이 질문들은 저희가 만들었습니다. 원문이 아닙니다.</p>
-    </div>
-  </div>
-</details>
-
 <details class="qa" id="dryweight" data-topic="life" data-key="건체중이 뭔가요? 건체중 몸무게 체중 부기 혈압" data-search="건체중이 뭔가요? 건체중 몸무게 체중 부기 혈압 건체중이란 몸이 붓지 않고, 혈압이 정상으로 잘 유지되면서 기력이 최고인 때의 몸무게를 말합니다. 혈액투석을 받는 동안 건체중보다 늘어온 만큼 수분을 제거하기 때문에 투석을 받고 난 뒤 혈압도 가장 좋고, 부기도 없습니다. 다만 건체중이 항상 같지 않으며, 정확한 건체중을 알기 쉽지 않기 때문에 맞추기까지 조금씩 올렸다 내렸다 해봐야 합니다. 평소 몸무게는 건체중의 4% 이내(2~3 kg)에서 늘도록 유지하는 것이 건강을 유지하는 데 가장 좋습니다.">
   <summary><span class="qtext">건체중이 뭔가요?</span><span class="tag">투석 생활</span></summary>
   <div class="answer">
@@ -335,32 +321,14 @@ footer p{margin:.3rem 0}
     </div>
   </div>
 </details>
-
-<details class="qa" id="hdvspd" data-topic="life" data-key="혈액투석과 복막투석, 어느 쪽이 더 좋나요? 복막투석 혈액투석 차이 비교 집" data-search="혈액투석과 복막투석, 어느 쪽이 더 좋나요? 복막투석 혈액투석 차이 비교 집 현재까지 어떤 투석 방법이 좋다고 말할 수 없습니다. 환자 상태에 따라서 좋고 나쁨이 달라질 수 있습니다. 환자의 상태가 두 가지 다 가능하다면, 생활 패턴이나 자립도 등의 상황을 고려하여 선택을 할 수 있습니다. 일반적으로 혈액투석은 주 3회 병원에 정기적으로 오기 때문에 의료진과 자주 접촉하게 되어 심리적으로 안심이 되며 문제점을 조기에 발견할 수 있습니다. 또한, 복막투석처럼 집에 도구를 둘 필요가 없고, 신체에 도관을 달고 다니지 않아도 되며, 투석하지 않는 날에는 목욕이나 수영을 자유롭게 할 수 있습니다. 하지만 고정된 스케줄에 맞추어 주 3회 병원에 와야 하는 번거로움이 따르고, 기계에 의존해야 하며, 치료 때마다 두 번 주사를 맞아야 하는 단점이 있습니다. 그리고 주 3회만 피를 거르기 때문에 식사나 수분의 제한이 많고, 투석과 투석 사이에 쌓인 노폐물을 몇 시간 동안에 제거하므로 피로와 허약감을 느끼기 쉽습니다.">
-  <summary><span class="qtext">혈액투석과 복막투석, 어느 쪽이 더 좋나요?</span><span class="tag">투석 생활</span></summary>
-  <div class="answer">
-    <p class="voice">원문에서 그대로 옮긴 부분</p>
-    <blockquote lang="ko">
-<p>현재까지 어떤 투석 방법이 좋다고 말할 수 없습니다. 환자 상태에 따라서 좋고 나쁨이 달라질 수 있습니다. 환자의 상태가 두 가지 다 가능하다면, 생활 패턴이나 자립도 등의 상황을 고려하여 선택을 할 수 있습니다.</p>
-<p>일반적으로 혈액투석은 주 3회 병원에 정기적으로 오기 때문에 의료진과 자주 접촉하게 되어 심리적으로 안심이 되며 문제점을 조기에 발견할 수 있습니다. 또한, 복막투석처럼 집에 도구를 둘 필요가 없고, 신체에 도관을 달고 다니지 않아도 되며, 투석하지 않는 날에는 목욕이나 수영을 자유롭게 할 수 있습니다.</p>
-<p>하지만 고정된 스케줄에 맞추어 주 3회 병원에 와야 하는 번거로움이 따르고, 기계에 의존해야 하며, 치료 때마다 두 번 주사를 맞아야 하는 단점이 있습니다. 그리고 주 3회만 피를 거르기 때문에 식사나 수분의 제한이 많고, 투석과 투석 사이에 쌓인 노폐물을 몇 시간 동안에 제거하므로 피로와 허약감을 느끼기 쉽습니다.</p>
-    </blockquote>
-    <p class="src">출처: 질병관리청 국가건강정보포털 「<a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6465" rel="noopener" target="_blank">혈액투석</a>」<br>원문 수정일 2026-05-29, 저희가 확인한 날 2026-12-12</p>
-    <div class="ask">
-      <h3>진료실에서 이렇게 물어보세요</h3>
-      <ul><li>제 상태에서 복막투석도 할 수 있나요? 바꾸면 무엇이 달라지나요?</li></ul>
-      <p class="mine">이 질문들은 저희가 만들었습니다. 원문이 아닙니다.</p>
-    </div>
-  </div>
-</details>
   </section>
 </main>
 <footer>
   <div class="wrap">
     <h2>이 사이트에 대하여 <span class="draft">시안</span></h2>
-    <p>광고와 회원가입이 없고, 검색창에 적은 말은 저장하지 않습니다. 지금은 시안이라 질문이 13개뿐입니다.</p>
+    <p>광고와 회원가입이 없고, 검색창에 적은 말은 저장하지 않습니다. 지금은 시안이라 질문이 11개뿐입니다.</p>
     <h2>원문 출처와 이용 조건</h2>
-    <p>인용한 설명은 질병관리청 국가건강정보포털의 글입니다. 공공누리 제4유형(출처표시, 상업적 이용금지, 변경금지) 조건에 따라 바꾸지 않고 옮겼으며, 각 답 아래에 원문 주소와 원문 수정일을 적었습니다.</p>
+    <p>인용한 설명은 질병관리청 국가건강정보포털의 글입니다. 공공누리 제4유형(출처표시, 상업적 이용금지, 변경금지) 조건에 따라 글자는 바꾸지 않고 필요한 부분만 발췌했으며, 각 답 아래에 원문 주소와 원문 수정일을 적었습니다. 발췌이므로 원문 전체를 함께 읽어 주세요. 이 사이트는 질병관리청이 운영하거나 감수한 곳이 아닙니다.</p>
     <p><a href="https://www.kogl.or.kr/info/licenseType4.do" rel="noopener" target="_blank">공공누리 제4유형 안내</a></p>
     <p>원문을 마지막으로 확인한 날: 2026-12-12</p>
   </div>
@@ -375,19 +343,20 @@ footer p{margin:.3rem 0}
 
   var cards=[].slice.call(document.querySelectorAll('.qa')), tabs=[].slice.call(document.querySelectorAll('.tab'));
   var q=document.getElementById('q'), empty=document.getElementById('empty'), numnote=document.getElementById('numnote'), topic='all';
-  function isNum(t){return /^[\d.,]+[a-z%/]*$/i.test(t)}
-  function hit(hay,t){return isNum(t)||hay.indexOf(t)>-1||(t.length>2&&hay.indexOf(t.slice(0,-1))>-1)}
+  function isNum(t){return /\d/.test(t)}
+  var JOSA=['에서','으로','은','는','이','가','을','를','도','요','에','의','로'];
+  function hit(hay,t){if(hay.indexOf(t)>-1)return true;for(var i=0;i<JOSA.length;i++){var j=JOSA[i];if(t.length>j.length&&t.slice(-j.length)===j&&hay.indexOf(t.slice(0,-j.length))>-1)return true}return false}
   function apply(){
-    var terms=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    var terms=q.value.trim().toLowerCase().split(/\s+/).filter(function(t){return t&&!isNum(t)});
     numnote.hidden=!/\d/.test(q.value);
     var pool=cards.filter(function(c){return topic==='all'||c.dataset.topic===topic});
     var match=function(attr){return pool.filter(function(c){var h=c.dataset[attr].toLowerCase();return terms.every(function(t){return hit(h,t)})})};
     var shown=match('key'); if(!shown.length) shown=match('search');
     cards.forEach(function(c){c.hidden=shown.indexOf(c)<0});
     empty.hidden=shown.length>0;
-    if(terms.length&&shown.length===1) shown[0].open=true;
   }
   q.addEventListener('input',apply);
+  document.getElementById('clearq').addEventListener('click',function(){q.value='';apply();q.focus()});
   tabs.forEach(function(t){t.addEventListener('click',function(){
     topic=t.dataset.topic; tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t)}); apply();
   })});
