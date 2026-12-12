@@ -1,0 +1,55 @@
+{
+ "source": {
+  "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+  "dataset": "Dialysis Facility - Listing by Facility",
+  "dataset_id": "23ew-n7w9",
+  "landing_page": "https://data.cms.gov/provider-data/dataset/23ew-n7w9",
+  "modified": "2026-10-22"
+ },
+ "state": "MP",
+ "count": 2,
+ "facilities": [
+  {
+   "ccn": "662300",
+   "name": "COMMONWEALTH HEALTH CENTER",
+   "address1": "PO BOX 500409 CK HEMO UNIT",
+   "address2": null,
+   "city": "SAIPAN",
+   "state": "MP",
+   "zip": "96950",
+   "county": "Saipan",
+   "phone": "(670) 234-8950",
+   "ownership_type": "Non-profit",
+   "chain": "Independent",
+   "stations": 27,
+   "in_center_hd": true,
+   "pd": true,
+   "home_hd_training": false,
+   "shift_after_5pm": true,
+   "certification_date": "2005-01-01",
+   "phone_e164": "+16702348950",
+   "care_compare_url": "https://www.medicare.gov/care-compare/details/dialysis-facility/662300"
+  },
+  {
+   "ccn": "662502",
+   "name": "Saipan Renal Care",
+   "address1": "7014 Ilamefisch Place",
+   "address2": "Chalan Laulau Beach Road",
+   "city": "Saipan",
+   "state": "MP",
+   "zip": "96950",
+   "county": "Saipan",
+   "phone": "(670) 234-4747",
+   "ownership_type": "Profit",
+   "chain": "Independent",
+   "stations": 13,
+   "in_center_hd": true,
+   "pd": false,
+   "home_hd_training": false,
+   "shift_after_5pm": false,
+   "certification_date": "2021-12-08",
+   "phone_e164": "+16702344747",
+   "care_compare_url": "https://www.medicare.gov/care-compare/details/dialysis-facility/662502"
+  }
+ ]
+}

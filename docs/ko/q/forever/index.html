@@ -57,7 +57,7 @@ a:hover{color:var(--brand-dark);text-decoration-thickness:2px}
 .safety{background:var(--ink);color:var(--on-dark);font-size:.92rem;margin:0}
 .safety p{margin:0;padding:.65rem 0}
 .safety strong{color:var(--red-soft)}
-.safety .draftbar{padding:0 0 .65rem;color:var(--line);font-weight:500;font-size:.85rem}
+.safety .draftbar{padding:0 0 .65rem;color:var(--line);font-weight:500;font-size:1rem}
 
 /* 첫 화면: 검색 */
 .hero{background:var(--tint);border-bottom:1px solid var(--line);padding:1.8rem 0 1.6rem}
@@ -85,7 +85,7 @@ html{scroll-padding-bottom:6rem}
 .qk{font:600 .92rem var(--sans);color:var(--brand-dark);background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:.35rem .85rem;min-height:44px;cursor:pointer}
 .qk:hover{border-color:var(--brand)}
 .hero .lede{margin:1rem 0 0;font-size:.95rem}
-.waitnot:target{display:block;margin-top:1.2rem}
+.waitnot.open{display:block;margin-top:1.2rem}
 .waitnot{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem;font-size:1rem}
 .waitnot h2{font-size:1.05rem;margin:0 0 .7rem}
 .waitnot p{margin:0 0 .8rem;padding-left:.8rem;border-left:6px solid var(--line)}
@@ -125,13 +125,13 @@ html{scroll-padding-bottom:6rem}
 .qa summary::after{content:"";grid-column:2;grid-row:1 / span 2;align-self:center;width:.7rem;height:.7rem;margin:0 .35rem;border-right:2.5px solid var(--brand);border-bottom:2.5px solid var(--brand);transform:rotate(45deg) translate(-2px,-2px)}
 .qa[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
 .qa[open] summary{background:var(--tint)}
-.tag{grid-column:1;font-size:.95rem;color:var(--muted)}
+.tag{grid-column:1;font-size:1rem;color:var(--muted)}
 .who{display:inline-block;background:var(--tint2);color:var(--ink);border-radius:4px;padding:.05rem .45rem;margin-right:.35rem;font-weight:600}
 .answer{padding:.4rem 0 1.6rem}
 .permalink{margin:1rem 0 0;font-size:.92rem}
 
 /* 답: 원문 상자 */
-.voice{display:inline-block;font-size:.92rem;font-weight:700;color:var(--on-dark);background:var(--brand);border-radius:6px 6px 0 0;padding:.25rem .75rem;margin:.6rem 0 0}
+.voice{display:inline-block;font-size:1rem;font-weight:700;color:var(--on-dark);background:var(--brand);border-radius:6px 6px 0 0;padding:.25rem .75rem;margin:.6rem 0 0}
 .unit{margin:0 0 1.1rem;border:1.5px solid var(--brand);border-radius:0 10px 10px 10px;background:var(--paper);overflow:hidden}
 .unit + .unit{border-radius:10px}
 blockquote{margin:0;padding:1rem 1.1rem .3rem;font-size:1.06rem;line-height:1.8}
@@ -140,9 +140,9 @@ blockquote ul,blockquote ol{margin:0 0 .85rem;padding-left:1.3rem}
 blockquote li{margin:.2rem 0}
 blockquote .fig{font-style:italic;color:var(--muted)}
 .oq b::before{content:"원문 질문  ";font-weight:600;font-size:.78rem;color:var(--muted)}
-.src{font-size:.95rem;color:var(--muted);margin:0;padding:.65rem 1.1rem;line-height:1.55;background:var(--tint);border-top:1px solid var(--line)}
+.src{font-size:1rem;color:var(--muted);margin:0;padding:.65rem 1.1rem;line-height:1.55;background:var(--tint);border-top:1px solid var(--line)}
 .note{background:var(--amber-soft);border-left:6px solid var(--amber-line);border-radius:8px;padding:.8rem 1rem;margin:.6rem 0 1rem;font-size:1rem;font-weight:500}
-.notelabel{display:block;font-size:.92rem;color:var(--amber-text);font-weight:700;margin-bottom:.15rem}
+.notelabel{display:block;font-size:1rem;color:var(--amber-text);font-weight:700;margin-bottom:.15rem}
 .ask{margin-top:1.2rem;border:1.5px dashed var(--muted);border-radius:10px;padding:1rem 1.1rem}
 .ask h3{font-size:1.02rem;margin:0 0 .4rem}
 .ask ul{margin:0;padding-left:0;list-style:none}
@@ -168,6 +168,7 @@ h1.qh{font-size:1.65rem;line-height:1.35;margin:.5rem 0 .6rem}
 .callbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:3.3rem;font-weight:700;text-decoration:none;font-size:.95rem;padding:.4rem .5rem;text-align:center;line-height:1.3}
 .callbar .cnow{background:var(--red);color:var(--on-dark)}
 .callbar .cwarn{color:var(--ink)}
+.callbar small{font-size:.85rem;font-weight:600}
 body.hasbar{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}
 
 footer{background:var(--tint);border-top:1px solid var(--line);padding:1.6rem 0 3rem;font-size:.9rem;color:var(--muted)}
@@ -197,7 +198,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 @media (min-width:1000px){
   .herogrid{display:grid;grid-template-columns:minmax(0,1fr) 21rem;gap:2.5rem;align-items:start}
   .waitnot{display:block}
-  .waitnot:target{margin-top:0}
+  .waitnot.open{margin-top:0}
 }
 @media (prefers-reduced-motion:no-preference){
   .qa summary::after{transition:transform .2s ease}

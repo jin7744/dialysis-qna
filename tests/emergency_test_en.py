@@ -32,8 +32,8 @@ CASES += [  # added after Codex review 2026-12-12
     ("redness around my catheter", "contact"), ("red and swollen fistula", "contact"), ("my catheter dressing is wet", "contact"),
     ("my catheter came out", "contact"), ("cloudiness in used dialysis solution", "contact"), ("pain in the abdomen", "contact"),
     ("my belly is hurting", "contact"),
-    ("what is a thrill", None), ("faint buzz in fistula", "contact"), ("emergency dialysis kit", None),
-    ("I\u2019m confused about my dry weight", None), ("stroke prevention", None), ("cloudy weather", None), ("2 eggs", None),
+    ("what is a thrill", None), ("faint buzz in fistula", "contact"), ("emergency dialysis kit", "911"),
+    ("I\u2019m confused about my dry weight", "911"), ("stroke prevention", "911"), ("cloudy weather", None), ("2 eggs", None),
     ("3 times a week", None),
 ]
 CASES += [  # Codex round 2 (2026-12-12): regressions and misses
@@ -43,8 +43,28 @@ CASES += [  # Codex round 2 (2026-12-12): regressions and misses
     ("my left arm is numb and my speech is slurring", "911"), ("potassium 6.2 irregular heartbeats", "911"),
     ("a bulge with severe pain and vomiting", "911"), ("chest tightness and fever", "911"), ("new confusion and fever", "911"),
     ("heavy chest", "911"), ("I think I'm having a stroke", "911"),
-    ("how to lower my stroke risk", None), ("stroke prevention diet", None), ("the diet is confusing", None),
-    ("emergency meal plan", None), ("a small bulge near my catheter", None), ("faint buzz", "contact"),
+    ("how to lower my stroke risk", "911"), ("stroke prevention diet", "911"), ("the diet is confusing", None),
+    ("emergency meal plan", "911"), ("a small bulge near my catheter", None), ("faint buzz", "contact"),
+]
+# 2026-12-13 (Codex round 3): recall first. Harmless questions that mention a warning sign get the
+# conditional 911 box ("if you have any of these now"); that trade-off is intended and tested above.
+CASES += [
+    ("sudden confusion with fever", "911"), ("new confusion on dialysis", "911"), ("sudden confusion, with trouble speaking", "911"),
+    ("sudden confusion about where I am", "911"), ("my husband is very confused on dialysis", "911"),
+    ("my father is confused by everything and has chills", "911"), ("I feel faint. Pulse is very fast", "911"),
+    ("I feel faint, pulse 40", "911"), ("I feel faint. Buzz is gone", "911"), ("I think I'm having a stroke. Risk factors?", "911"),
+    ("I am having a heart attack. Risk of death?", "911"), ("medical emergency dialysis patient not waking up", "911"),
+    ("sudden confusion", "911"), ("sudden confusion with", "911"),
+    ("she suddenly cannot speak", "911"), ("I suddenly can't lift my left arm", "911"), ("sudden left arm weakness", "911"),
+    ("sudden numbness in my left hand", "911"), ("my speech is suddenly garbled and I have a fever", "911"),
+    ("I am having a hard time breathing", "911"), ("I can't get any air and I have a fever", "911"),
+    ("burning pain in the middle of my chest", "911"), ("my fistula is gushing blood", "911"),
+    ("I cannot stop my fistula from bleeding", "911"), ("blood won't stop coming out of my fistula and I have chills", "911"),
+    ("potassium 6.2 my heartbeat is irregular", "911"), ("my pulse is irregular and potassium is 6.2", "911"),
+    ("a bulge near my peritoneal dialysis catheter and I keep vomiting", "911"), ("I have a new bulge and I threw up", "911"),
+    ("a new bulge in my belly", "contact"), ("my husband won't wake up", "911"),
+    ("can I drink a Slurpee on dialysis", None), ("is it OK to slurp soup on dialysis", None), ("the diet is confusing", None),
+    ("a small bulge near my catheter", None), ("faint buzz", "contact"), ("chestnut stuffing", None), ("is a lump normal", None),
 ]
 SEARCH = [("potassium", "potassium"), ("fistula", "access"), ("salt", "salt"), ("hernia", "pd_hernia"),
           ("dry weight", "dryweight"), ("bananas", "potassium"), ("PD potassium", None), ("HD", "water"), ("PD", "exitsite")]
@@ -84,11 +104,23 @@ def main():
             pg.fill("#q", q); pg.wait_for_timeout(60); total += 1
             if pg.locator("#numnote").is_visible() != want:
                 bad += 1; print(f"[WRONG] number note for {q!r}: expected {want}")
-        # topic tab with a query left in the box must show that topic
+        # 2026-12-13: a topic tab keeps the search words and narrows the results to that topic
         pg.set_viewport_size({"width": 1280, "height": 900})  # on phones the topic list is hidden while searching
-        pg.fill("#q", "salt"); pg.click("button.tab[data-topic='warn']"); pg.wait_for_timeout(60); total += 1
-        if pg.locator("#peritonitis").is_visible() is False or pg.input_value("#q") != "":
-            bad += 1; print("[WRONG] topic tab does not clear the search")
+        pg.fill("#q", "potassium"); pg.click("button.tab[data-topic='warn']"); pg.wait_for_timeout(60); total += 1
+        if pg.input_value("#q") != "potassium" or pg.locator("#potassium").is_visible() or "Call" not in (pg.text_content("#count") or ""):
+            bad += 1; print("[WRONG] topic tab should keep the search and narrow it:", pg.text_content("#count"))
+        pg.fill("#q", "salt"); pg.wait_for_timeout(60); total += 1
+        if not pg.locator("#salt").is_visible():
+            bad += 1; print("[WRONG] typing again should search every topic")
+        pg.fill("#q", "911"); pg.wait_for_timeout(60); total += 1
+        if not pg.locator("#clearall").is_visible():
+            bad += 1; print("[WRONG] clear button missing for a number-only search")
+        pg.fill("#q", ""); pg.click("a.cwarn") if pg.locator("a.cwarn").is_visible() else pg.evaluate("location.hash='#warn'")
+        pg.set_viewport_size({"width": 390, "height": 844}); pg.wait_for_timeout(60)
+        pg.evaluate("document.getElementById('warn').classList.add('open')")
+        pg.fill("#q", "potassium"); pg.wait_for_timeout(60); total += 1
+        if pg.locator("#warn").is_visible():
+            bad += 1; print("[WRONG] the warning panel stays open during a new search on a phone")
         b.close()
     print(f"English checks: {total - bad} of {total} right" + (f", page errors {errs}" if errs else ""))
     sys.exit(1 if bad or errs else 0)

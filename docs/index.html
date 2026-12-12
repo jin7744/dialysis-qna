@@ -58,7 +58,7 @@ a:hover{color:var(--brand-dark);text-decoration-thickness:2px}
 .safety{background:var(--ink);color:var(--on-dark);font-size:.92rem;margin:0}
 .safety p{margin:0;padding:.65rem 0}
 .safety strong{color:var(--red-soft)}
-.safety .draftbar{padding:0 0 .65rem;color:var(--line);font-weight:500;font-size:.85rem}
+.safety .draftbar{padding:0 0 .65rem;color:var(--line);font-weight:500;font-size:1rem}
 
 /* 첫 화면: 검색 */
 .hero{background:var(--tint);border-bottom:1px solid var(--line);padding:1.8rem 0 1.6rem}
@@ -86,7 +86,7 @@ html{scroll-padding-bottom:6rem}
 .qk{font:600 .92rem var(--sans);color:var(--brand-dark);background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:.35rem .85rem;min-height:44px;cursor:pointer}
 .qk:hover{border-color:var(--brand)}
 .hero .lede{margin:1rem 0 0;font-size:.95rem}
-.waitnot:target{display:block;margin-top:1.2rem}
+.waitnot.open{display:block;margin-top:1.2rem}
 .waitnot{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem;font-size:1rem}
 .waitnot h2{font-size:1.05rem;margin:0 0 .7rem}
 .waitnot p{margin:0 0 .8rem;padding-left:.8rem;border-left:6px solid var(--line)}
@@ -126,13 +126,13 @@ html{scroll-padding-bottom:6rem}
 .qa summary::after{content:"";grid-column:2;grid-row:1 / span 2;align-self:center;width:.7rem;height:.7rem;margin:0 .35rem;border-right:2.5px solid var(--brand);border-bottom:2.5px solid var(--brand);transform:rotate(45deg) translate(-2px,-2px)}
 .qa[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
 .qa[open] summary{background:var(--tint)}
-.tag{grid-column:1;font-size:.95rem;color:var(--muted)}
+.tag{grid-column:1;font-size:1rem;color:var(--muted)}
 .who{display:inline-block;background:var(--tint2);color:var(--ink);border-radius:4px;padding:.05rem .45rem;margin-right:.35rem;font-weight:600}
 .answer{padding:.4rem 0 1.6rem}
 .permalink{margin:1rem 0 0;font-size:.92rem}
 
 /* 답: 원문 상자 */
-.voice{display:inline-block;font-size:.92rem;font-weight:700;color:var(--on-dark);background:var(--brand);border-radius:6px 6px 0 0;padding:.25rem .75rem;margin:.6rem 0 0}
+.voice{display:inline-block;font-size:1rem;font-weight:700;color:var(--on-dark);background:var(--brand);border-radius:6px 6px 0 0;padding:.25rem .75rem;margin:.6rem 0 0}
 .unit{margin:0 0 1.1rem;border:1.5px solid var(--brand);border-radius:0 10px 10px 10px;background:var(--paper);overflow:hidden}
 .unit + .unit{border-radius:10px}
 blockquote{margin:0;padding:1rem 1.1rem .3rem;font-size:1.06rem;line-height:1.8}
@@ -141,9 +141,9 @@ blockquote ul,blockquote ol{margin:0 0 .85rem;padding-left:1.3rem}
 blockquote li{margin:.2rem 0}
 blockquote .fig{font-style:italic;color:var(--muted)}
 .oq b::before{content:"원문 질문  ";font-weight:600;font-size:.78rem;color:var(--muted)}
-.src{font-size:.95rem;color:var(--muted);margin:0;padding:.65rem 1.1rem;line-height:1.55;background:var(--tint);border-top:1px solid var(--line)}
+.src{font-size:1rem;color:var(--muted);margin:0;padding:.65rem 1.1rem;line-height:1.55;background:var(--tint);border-top:1px solid var(--line)}
 .note{background:var(--amber-soft);border-left:6px solid var(--amber-line);border-radius:8px;padding:.8rem 1rem;margin:.6rem 0 1rem;font-size:1rem;font-weight:500}
-.notelabel{display:block;font-size:.92rem;color:var(--amber-text);font-weight:700;margin-bottom:.15rem}
+.notelabel{display:block;font-size:1rem;color:var(--amber-text);font-weight:700;margin-bottom:.15rem}
 .ask{margin-top:1.2rem;border:1.5px dashed var(--muted);border-radius:10px;padding:1rem 1.1rem}
 .ask h3{font-size:1.02rem;margin:0 0 .4rem}
 .ask ul{margin:0;padding-left:0;list-style:none}
@@ -169,6 +169,7 @@ h1.qh{font-size:1.65rem;line-height:1.35;margin:.5rem 0 .6rem}
 .callbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:3.3rem;font-weight:700;text-decoration:none;font-size:.95rem;padding:.4rem .5rem;text-align:center;line-height:1.3}
 .callbar .cnow{background:var(--red);color:var(--on-dark)}
 .callbar .cwarn{color:var(--ink)}
+.callbar small{font-size:.85rem;font-weight:600}
 body.hasbar{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}
 
 footer{background:var(--tint);border-top:1px solid var(--line);padding:1.6rem 0 3rem;font-size:.9rem;color:var(--muted)}
@@ -198,7 +199,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 @media (min-width:1000px){
   .herogrid{display:grid;grid-template-columns:minmax(0,1fr) 21rem;gap:2.5rem;align-items:start}
   .waitnot{display:block}
-  .waitnot:target{margin-top:0}
+  .waitnot.open{margin-top:0}
 }
 @media (prefers-reduced-motion:no-preference){
   .qa summary::after{transition:transform .2s ease}
@@ -859,6 +860,8 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 <nav class="callbar" aria-label="응급 연락"><a class="cnow" href="tel:119">응급이면 119 전화<small>한국 응급전화</small></a><a class="cwarn" href="#warn">바로 연락해야 하는 증상</a></nav>
 <footer>
   <div class="wrap wide">
+    <h2>더 보기</h2>
+    <ul class="wlist"><li><a href="/ko/research/">최근 투석 연구 목록 (PubMed 제목만, 치료 지침 아님)</a></li></ul>
     <h2>이 사이트에 대하여 <span class="draft">시안</span></h2>
     <p>광고와 회원가입이 없습니다. 지금은 시안이라 질문이 26개뿐이고, 아직 의료진 검토를 받지 않았습니다. <a href="#privacy">개인정보 처리방침</a></p>
     <h2 id="privacy">개인정보 처리방침</h2>
@@ -886,7 +889,8 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
   var C_START=['떨림','진동','스릴','뿌옇','뿌연','탁해','탁한','탁하','혼탁','복막염','복통','발열','고열','열이','열나','오한'];
   var C_PHRASE=['배가 아','배 아파','배아파','소리가 안','소리가 없','소리 안','혈관 소리'];
   function starts(list,text){var toks=text.split(/\s+/);for(var i=0;i<toks.length;i++){for(var j=0;j<list.length;j++){if(toks[i].indexOf(list[j].trim())===0&&!(list[j]==='가슴 '&&toks[i]!=='가슴'))return true}}return false}
-  function isUrgent(v){v=' '+v.replace(/\s+/g,' ').replace(/숨(이|은|도)? ?(안 ?차|괜찮|편해|편안)[가-힣]*/g,' ')+' ';if(/(피|출혈|지혈)/.test(v)&&/(안 ?멈|안 ?멎|멈추지 ?않|멎지 ?않|멈춰지지|안 ?그쳐|계속 ?나)/.test(v))return true;if(/(^|\s)119(?![0-9a-z])/i.test(v))return true;if(starts(U_START,v.trim()))return true;for(var i=0;i<U_PHRASE.length;i++)if(v.indexOf(U_PHRASE[i])>-1)return true;return false}
+  // 2026-12-13 코덱스 3차: 문장에서 아무것도 지우지 않는다. 놓치는 것보다 조건부 119 안내가 한 번 더 뜨는 편이 낫다.
+  function isUrgent(v){v=' '+v.replace(/\s+/g,' ')+' ';if(/(^|\s)(피|출혈|지혈|코피)/.test(v)&&/(안 ?멈|안 ?멎|멈추지 ?않|멈추질|멈추지를|멎지 ?않|멎질|멎지를|멈춰지지|안 ?그쳐|계속 ?나|쏟아|철철|콸콸)/.test(v))return true;if(/숨 ?(이|을|도)? ?(안 ?쉬|못 ?쉬|멎|멈|막혀|막히)/.test(v))return true;if(/(^|\s)119(?![0-9a-z])/i.test(v))return true;if(starts(U_START,v.trim()))return true;for(var i=0;i<U_PHRASE.length;i++)if(v.indexOf(U_PHRASE[i])>-1)return true;return false}
   function isNum(t){return /\d/.test(t)}
   var JOSA=['에서','으로','은','는','이','가','을','를','도','요','에','의','로'];
   function hit(hay,t){if(hay.indexOf(t)>-1)return true;for(var i=0;i<JOSA.length;i++){var j=JOSA[i];if(t.length>j.length&&t.slice(-j.length)===j&&hay.indexOf(t.slice(0,-j.length))>-1)return true}return false}
@@ -897,24 +901,29 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
     contact.hidden=!urgent.hidden||!(starts(C_START,qv.trim())||C_PHRASE.some(function(p){return qv.indexOf(p)>-1}));
     numnote.hidden=!/\d/.test(q.value)||!urgent.hidden;
     // 검색할 때는 고른 주제와 상관없이 전체에서 찾는다 (응급 카드가 다른 탭에 있어도 보이게)
-    if(terms.length&&topic!=='all'){topic='all';tabs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.topic==='all')})}
     var pool=cards.filter(function(c){return topic==='all'||c.dataset.topic===topic});
     var match=function(attr){return pool.filter(function(c){var h=c.dataset[attr].toLowerCase();if(attr==='key')h=' '+h.replace(/[,.?()]/g,' ');return terms.every(function(t){return hit(h,attr==='key'?' '+t:t)})})};
     var shown=match('key'); if(!shown.length) shown=match('search');
     cards.forEach(function(c){c.hidden=shown.indexOf(c)<0});
     empty.hidden=shown.length>0||!urgent.hidden||!contact.hidden;
-    document.getElementById('clearall').hidden=!terms.length;
-    if(terms.length&&location.hash==='#warn'&&history.replaceState)history.replaceState(null,'',location.pathname+location.search);
-    document.body.classList.toggle('searching',terms.length>0);
+    var typed=q.value.trim().length>0;
+    document.getElementById('clearall').hidden=!typed;
+    if(typed)closeWarn();
+    document.body.classList.toggle('searching',typed);
     var tn=tabs.filter(function(x){return x.dataset.topic===topic})[0];
-    count.textContent=terms.length?'‘'+q.value.trim()+'’ 검색 결과 '+shown.length+'개':(topic==='all'?'':'‘'+tn.textContent+'’ 질문 '+shown.length+'개');
+    count.textContent=terms.length?'‘'+q.value.trim()+'’ 검색 결과 '+(topic==='all'?'':'(‘'+tn.textContent+'’ 안에서) ')+shown.length+'개':(topic==='all'?'':'‘'+tn.textContent+'’ 질문 '+shown.length+'개');
   }
-  q.addEventListener('input',apply);
-  function clearSearch(){q.value='';topic='all';tabs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.topic==='all')});apply();var t=document.querySelector('.tabs');if(t&&t.scrollIntoView)t.scrollIntoView({block:'start'})}
+  q.addEventListener('input',function(){topic='all';tabs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.topic==='all')});apply()});
+  function closeWarn(){var w=document.getElementById('warn');if(w)w.classList.remove('open');if(location.hash==='#warn'&&history.replaceState)history.replaceState(null,'',location.pathname+location.search)}
+  function openWarn(){var w=document.getElementById('warn');if(w){w.classList.add('open');w.focus({preventScroll:true});w.scrollIntoView({block:'start'})}}
+  window.addEventListener('hashchange',function(){if(location.hash==='#warn')openWarn()});
+  if(location.hash==='#warn')openWarn();
+  [].forEach.call(document.querySelectorAll('a[href="#warn"]'),function(l){l.addEventListener('click',function(ev){ev.preventDefault();if(history.pushState&&location.hash!=='#warn')history.pushState(null,'','#warn');openWarn()})});
+  function clearSearch(){closeWarn();q.value='';topic='all';tabs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.topic==='all')});apply();var t=document.querySelector('.tabs');if(t&&t.scrollIntoView)t.scrollIntoView({block:'start'})}
   document.getElementById('clearq').addEventListener('click',clearSearch);
   document.getElementById('clearall').addEventListener('click',clearSearch);
   tabs.forEach(function(t){t.addEventListener('click',function(){
-    q.value=''; topic=t.dataset.topic; tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t)}); apply();
+    topic=t.dataset.topic; tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t)}); apply();
   })});
   [].forEach.call(document.querySelectorAll('.qk'),function(b){b.addEventListener('click',function(){q.value=b.textContent;apply()})});
   [].forEach.call(document.querySelectorAll('[data-topic-link]'),function(l){l.addEventListener('click',function(ev){

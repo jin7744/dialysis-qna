@@ -1,0 +1,1625 @@
+{
+ "generated_at": "2026-12-12T10:02:04+00:00",
+ "window_days": 365,
+ "datetype": "edat",
+ "notice": {
+  "ko": "이 목록은 PubMed에 새로 실린 연구의 제목과 서지 정보일 뿐이며 치료 지침이나 의학적 조언이 아닙니다. 논문 유형은 미국 국립의학도서관(NLM)이 붙인 분류이고 연구의 질이나 나에게 맞는지를 뜻하지 않습니다. 치료·식이 변경은 반드시 담당 의료진과 상의하세요.",
+  "en": "This is a list of recently published research titles from PubMed, not medical advice or treatment guidance. Article types are assigned by the U.S. National Library of Medicine and do not indicate quality or whether a study applies to you. Talk to your care team before changing any treatment or diet.",
+  "source": "Courtesy of the U.S. National Library of Medicine (PubMed).",
+  "ncbi_disclaimer_url": "https://www.ncbi.nlm.nih.gov/About/disclaimer.html"
+ },
+ "topics": {
+  "all_dialysis": {
+   "query": "((hemodialysis[ti] OR haemodialysis[ti] OR dialysis[ti] OR dialysed[ti] OR dialyzed[ti] OR hemodiafiltration[ti] OR haemodiafiltration[ti] OR \"Renal Dialysis\"[majr]) NOT (non-dialysis[ti] OR nondialysis[ti])) AND (\"Randomized Controlled Trial\"[pt] OR \"Systematic Review\"[pt] OR \"Meta-Analysis\"[pt] OR \"Practice Guideline\"[pt] OR \"Guideline\"[pt]) AND english[la] NOT (\"Retracted Publication\"[pt] OR \"Retraction of Publication\"[pt] OR \"Expression of Concern\"[pt] OR \"Preprint\"[pt] OR \"Case Reports\"[pt]) NOT (animals[mh] NOT humans[mh])",
+   "count_total": 249,
+   "pmids": [
+    "43161772",
+    "43149221",
+    "43144846",
+    "43137049",
+    "43131398",
+    "43116904",
+    "43109375",
+    "43079319",
+    "43074690",
+    "43058738",
+    "43052800",
+    "43047418",
+    "43043490",
+    "42983853",
+    "42982076",
+    "42974671",
+    "42963345",
+    "42948020",
+    "42929381",
+    "42921780"
+   ]
+  },
+  "hemodialysis": {
+   "query": "((hemodialysis[ti] OR haemodialysis[ti] OR hemodiafiltration[ti] OR haemodiafiltration[ti] OR \"Renal Dialysis\"[majr]) NOT \"peritoneal dialysis\"[ti]) AND (\"Randomized Controlled Trial\"[pt] OR \"Systematic Review\"[pt] OR \"Meta-Analysis\"[pt] OR \"Practice Guideline\"[pt] OR \"Guideline\"[pt]) AND english[la] NOT (\"Retracted Publication\"[pt] OR \"Retraction of Publication\"[pt] OR \"Expression of Concern\"[pt] OR \"Preprint\"[pt] OR \"Case Reports\"[pt]) NOT (animals[mh] NOT humans[mh])",
+   "count_total": 225,
+   "pmids": [
+    "43161772",
+    "43149221",
+    "43144846",
+    "43137049",
+    "43131398",
+    "43116904",
+    "43109375",
+    "43079319",
+    "43058738",
+    "43052800",
+    "43047418",
+    "43043490",
+    "42983853",
+    "42982076",
+    "42974671",
+    "42963345",
+    "42948020",
+    "42929381",
+    "42921780",
+    "42906218"
+   ]
+  },
+  "peritoneal_dialysis": {
+   "query": "((\"peritoneal dialysis\"[ti] OR \"Peritoneal Dialysis\"[majr])) AND (\"Randomized Controlled Trial\"[pt] OR \"Systematic Review\"[pt] OR \"Meta-Analysis\"[pt] OR \"Practice Guideline\"[pt] OR \"Guideline\"[pt]) AND english[la] NOT (\"Retracted Publication\"[pt] OR \"Retraction of Publication\"[pt] OR \"Expression of Concern\"[pt] OR \"Preprint\"[pt] OR \"Case Reports\"[pt]) NOT (animals[mh] NOT humans[mh])",
+   "count_total": 26,
+   "pmids": [
+    "43074690",
+    "42888640",
+    "42838123",
+    "42790999",
+    "42786897",
+    "42783465",
+    "42694356",
+    "42656751",
+    "42538540",
+    "42329129",
+    "42301906",
+    "42240452",
+    "42187214",
+    "42185813",
+    "42118472",
+    "42117602",
+    "42096518",
+    "42004711",
+    "41987330",
+    "41936406"
+   ]
+  },
+  "vascular_access": {
+   "query": "(((hemodialysis[ti] OR haemodialysis[ti] OR dialysis[ti] OR dialysed[ti] OR dialyzed[ti] OR hemodiafiltration[ti] OR haemodiafiltration[ti] OR \"Renal Dialysis\"[majr]) NOT (non-dialysis[ti] OR nondialysis[ti])) AND (fistula[ti] OR fistulas[ti] OR fistulae[ti] OR graft[ti] OR grafts[ti] OR \"vascular access\"[ti] OR \"arteriovenous access\"[ti] OR catheter[ti] OR catheters[ti] OR cannulation[ti] OR \"Arteriovenous Shunt, Surgical\"[majr] OR \"Vascular Access Devices\"[majr])) AND (\"Randomized Controlled Trial\"[pt] OR \"Systematic Review\"[pt] OR \"Meta-Analysis\"[pt] OR \"Practice Guideline\"[pt] OR \"Guideline\"[pt]) AND english[la] NOT (\"Retracted Publication\"[pt] OR \"Retraction of Publication\"[pt] OR \"Expression of Concern\"[pt] OR \"Preprint\"[pt] OR \"Case Reports\"[pt]) NOT (animals[mh] NOT humans[mh])",
+   "count_total": 44,
+   "pmids": [
+    "43161772",
+    "43149221",
+    "43043490",
+    "42888640",
+    "42686219",
+    "42648469",
+    "42613284",
+    "42598780",
+    "42496255",
+    "42488544",
+    "42421516",
+    "42420874",
+    "42415707",
+    "42319856",
+    "42302109",
+    "42285853",
+    "42284099",
+    "42262992",
+    "42159100",
+    "42140589"
+   ]
+  },
+  "diet_potassium_phosphorus": {
+   "query": "(((hemodialysis[ti] OR haemodialysis[ti] OR dialysis[ti] OR dialysed[ti] OR dialyzed[ti] OR hemodiafiltration[ti] OR haemodiafiltration[ti] OR \"Renal Dialysis\"[majr]) NOT (non-dialysis[ti] OR nondialysis[ti])) AND (diet[ti] OR diets[ti] OR dietary[ti] OR nutrition[ti] OR nutritional[ti] OR potassium[ti] OR hyperkalemia[ti] OR hyperkalaemia[ti] OR phosphorus[ti] OR phosphate[ti] OR hyperphosphatemia[ti] OR hyperphosphataemia[ti] OR sodium[ti] OR salt[ti] OR fluid[ti] OR protein[ti] OR \"Diet\"[majr] OR \"Nutritional Status\"[majr])) AND (\"Randomized Controlled Trial\"[pt] OR \"Systematic Review\"[pt] OR \"Meta-Analysis\"[pt] OR \"Practice Guideline\"[pt] OR \"Guideline\"[pt]) AND english[la] NOT (\"Retracted Publication\"[pt] OR \"Retraction of Publication\"[pt] OR \"Expression of Concern\"[pt] OR \"Preprint\"[pt] OR \"Case Reports\"[pt]) NOT (animals[mh] NOT humans[mh])",
+   "count_total": 28,
+   "pmids": [
+    "43047418",
+    "42875751",
+    "42790999",
+    "42786897",
+    "42726135",
+    "42701857",
+    "42675918",
+    "42664364",
+    "42663991",
+    "42662400",
+    "42597327",
+    "42467426",
+    "42423056",
+    "42374864",
+    "42293210",
+    "42285222",
+    "42240452",
+    "42234878",
+    "42117602",
+    "42015790"
+   ]
+  },
+  "home_dialysis": {
+   "query": "((\"Hemodialysis, Home\"[mh] OR \"home dialysis\"[tiab] OR \"home hemodialysis\"[tiab] OR \"home haemodialysis\"[tiab] OR ((\"Peritoneal Dialysis\"[mh] OR \"peritoneal dialysis\"[ti]) AND home[tiab]))) AND (\"Randomized Controlled Trial\"[pt] OR \"Systematic Review\"[pt] OR \"Meta-Analysis\"[pt] OR \"Practice Guideline\"[pt] OR \"Guideline\"[pt]) AND english[la] NOT (\"Retracted Publication\"[pt] OR \"Retraction of Publication\"[pt] OR \"Expression of Concern\"[pt] OR \"Preprint\"[pt] OR \"Case Reports\"[pt]) NOT (animals[mh] NOT humans[mh])",
+   "count_total": 7,
+   "pmids": [
+    "42329129",
+    "42301906",
+    "42240452",
+    "42096518",
+    "41849287",
+    "41774604",
+    "41739586"
+   ]
+  }
+ },
+ "records": {
+  "43161772": {
+   "pmid": "43161772",
+   "title": "An updated systematic review and meta-analysis of citrate versus heparin lock solutions in hemodialysis catheters.",
+   "journal": "BMC nephrology",
+   "journal_abbr": "BMC Nephrol",
+   "pub_date": "2026 Dec 7",
+   "epub_date": "2026 Dec 7",
+   "sort_date": "2026/12/07",
+   "types": [
+    "Journal Article",
+    "Systematic Review",
+    "Meta-Analysis",
+    "Comparative Study"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1186/s12882-026-05478-9",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43161772/",
+   "doi_url": "https://doi.org/10.1186/s12882-026-05478-9"
+  },
+  "43149221": {
+   "pmid": "43149221",
+   "title": "Buttonhole versus rope-ladder cannulation techniques for arteriovenous fistula access in adult patients undergoing hemodialysis: An updated systematic review and meta-analysis of infectious, vascular, pain, and quality-of-life outcomes.",
+   "journal": "Journal of vascular nursing : official publication of the Society for Peripheral Vascular Nursing",
+   "journal_abbr": "J Vasc Nurs",
+   "pub_date": "2026 Dec",
+   "epub_date": "2026 Sep 28",
+   "sort_date": "2026/12/01",
+   "types": [
+    "Journal Article",
+    "Systematic Review",
+    "Meta-Analysis",
+    "Review"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1016/j.jvn.2026.09.004",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43149221/",
+   "doi_url": "https://doi.org/10.1016/j.jvn.2026.09.004"
+  },
+  "43144846": {
+   "pmid": "43144846",
+   "title": "Effects of Virtual Reality and Breathing Exercises on Symptoms and Quality of Life in Patients Receiving Hemodialysis: A Randomized Controlled Trial.",
+   "journal": "Nursing & health sciences",
+   "journal_abbr": "Nurs Health Sci",
+   "pub_date": "2026 Dec",
+   "epub_date": null,
+   "sort_date": "2026/12/01",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1111/nhs.70461",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43144846/",
+   "doi_url": "https://doi.org/10.1111/nhs.70461"
+  },
+  "43137049": {
+   "pmid": "43137049",
+   "title": "The translation of interventional study findings for adults requiring maintenance dialysis into clinical practice guidelines: a systematic review.",
+   "journal": "Journal of nephrology",
+   "journal_abbr": "J Nephrol",
+   "pub_date": "2026 Dec 4",
+   "epub_date": null,
+   "sort_date": "2026/12/04",
+   "types": [
+    "Journal Article",
+    "Systematic Review"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1093/joneph/aajag093",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43137049/",
+   "doi_url": "https://doi.org/10.1093/joneph/aajag093"
+  },
+  "43131398": {
+   "pmid": "43131398",
+   "title": "Intermittent Hemodialysis with Regional Citrate Anticoagulation versus Priming Heparin and Pre-Dilution HDF in Patients at Risk of Bleeding in Nephrology (The ROBIN Randomized Control Trial).",
+   "journal": "Blood purification",
+   "journal_abbr": "Blood Purif",
+   "pub_date": "2026 Dec 3",
+   "epub_date": null,
+   "sort_date": "2026/12/03",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial",
+    "Comparative Study"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1159/000552412",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43131398/",
+   "doi_url": "https://doi.org/10.1159/000552412"
+  },
+  "43116904": {
+   "pmid": "43116904",
+   "title": "Associated Factors and Prediction Models for Frailty in Maintenance Hemodialysis Patients: A Systematic Review and Meta-Analysis.",
+   "journal": "Geriatrics & gerontology international",
+   "journal_abbr": "Geriatr Gerontol Int",
+   "pub_date": "2026 Dec",
+   "epub_date": null,
+   "sort_date": "2026/12/01",
+   "types": [
+    "Journal Article",
+    "Systematic Review",
+    "Meta-Analysis"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1111/ggi.70939",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43116904/",
+   "doi_url": "https://doi.org/10.1111/ggi.70939"
+  },
+  "43109375": {
+   "pmid": "43109375",
+   "title": "Efficacy and Safety of Melatonin in Patients With Chronic Kidney Disease on Hemodialysis: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+   "journal": "BioMed research international",
+   "journal_abbr": "Biomed Res Int",
+   "pub_date": "2026",
+   "epub_date": null,
+   "sort_date": "2026/01/01",
+   "types": [
+    "Journal Article",
+    "Systematic Review",
+    "Meta-Analysis"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1155/bmri/1895152",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43109375/",
+   "doi_url": "https://doi.org/10.1155/bmri/1895152"
+  },
+  "43079319": {
+   "pmid": "43079319",
+   "title": "Living on a lifeline: lived experiences of hemodialysis patients in sub-Saharan Africa. A systematic review and qualitative meta-synthesis.",
+   "journal": "BMC nephrology",
+   "journal_abbr": "BMC Nephrol",
+   "pub_date": "2026 Aug 31",
+   "epub_date": "2026 Aug 31",
+   "sort_date": "2026/08/31",
+   "types": [
+    "Journal Article",
+    "Systematic Review"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1186/s12882-026-05333-x",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43079319/",
+   "doi_url": "https://doi.org/10.1186/s12882-026-05333-x"
+  },
+  "43074690": {
+   "pmid": "43074690",
+   "title": "Digital health interventions for hospitalization, serum albumin, and peritonitis in patients undergoing peritoneal dialysis: a systematic review and meta-analysis.",
+   "journal": "Renal failure",
+   "journal_abbr": "Ren Fail",
+   "pub_date": "2026 Dec",
+   "epub_date": "2026 Nov 24",
+   "sort_date": "2026/12/01",
+   "types": [
+    "Journal Article",
+    "Systematic Review",
+    "Meta-Analysis",
+    "Review"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1080/0886022X.2026.2763887",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43074690/",
+   "doi_url": "https://doi.org/10.1080/0886022X.2026.2763887"
+  },
+  "43058738": {
+   "pmid": "43058738",
+   "title": "Mindfulness-based intervention on treatment adherence in hemodialysis patients: a randomized controlled trial.",
+   "journal": "BMC complementary medicine and therapies",
+   "journal_abbr": "BMC Complement Med Ther",
+   "pub_date": "2026 Aug 26",
+   "epub_date": "2026 Aug 26",
+   "sort_date": "2026/08/26",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1186/s12906-026-05546-5",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43058738/",
+   "doi_url": "https://doi.org/10.1186/s12906-026-05546-5"
+  },
+  "43052800": {
+   "pmid": "43052800",
+   "title": "Effect of probiotic, prebiotic, and synbiotic supplementation on anemia in hemodialysis patients: a systematic review and meta-analysis of randomized controlled trials.",
+   "journal": "BMC nephrology",
+   "journal_abbr": "BMC Nephrol",
+   "pub_date": "2026 Aug 24",
+   "epub_date": "2026 Aug 24",
+   "sort_date": "2026/08/24",
+   "types": [
+    "Journal Article",
+    "Systematic Review",
+    "Meta-Analysis"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1186/s12882-026-05310-4",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43052800/",
+   "doi_url": "https://doi.org/10.1186/s12882-026-05310-4"
+  },
+  "43047418": {
+   "pmid": "43047418",
+   "title": "Nutritional literacy among patients on maintenance hemodialysis: a scoping review.",
+   "journal": "Frontiers in nutrition",
+   "journal_abbr": "Front Nutr",
+   "pub_date": "2026",
+   "epub_date": "2026 Nov 3",
+   "sort_date": "2026/11/03",
+   "types": [
+    "Journal Article",
+    "Systematic Review"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.3389/fnut.2026.1983663",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43047418/",
+   "doi_url": "https://doi.org/10.3389/fnut.2026.1983663"
+  },
+  "43043490": {
+   "pmid": "43043490",
+   "title": "Pharmacological strategies for hemodialysis arteriovenous fistula and graft patency: an access-stratified systematic review and network meta-analysis.",
+   "journal": "European journal of clinical pharmacology",
+   "journal_abbr": "Eur J Clin Pharmacol",
+   "pub_date": "2026 Nov 17",
+   "epub_date": "2026 Nov 17",
+   "sort_date": "2026/11/17",
+   "types": [
+    "Journal Article",
+    "Network Meta-Analysis",
+    "Systematic Review",
+    "Review"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1007/s00228-026-04228-y",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/43043490/",
+   "doi_url": "https://doi.org/10.1007/s00228-026-04228-y"
+  },
+  "42983853": {
+   "pmid": "42983853",
+   "title": "Comparative effectiveness of cognitive behavioral therapy versus group-based optimism training on psychological outcomes in hemodialysis patients: a randomized controlled trial.",
+   "journal": "BMC psychology",
+   "journal_abbr": "BMC Psychol",
+   "pub_date": "2026 Aug 8",
+   "epub_date": "2026 Aug 8",
+   "sort_date": "2026/08/08",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial",
+    "Comparative Study"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1186/s40359-026-05334-3",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42983853/",
+   "doi_url": "https://doi.org/10.1186/s40359-026-05334-3"
+  },
+  "42982076": {
+   "pmid": "42982076",
+   "title": "Preparing for responsive management versus renal dialysis in older people living with kidney failure and frailty or multimorbidity in the UK (Prepare for Kidney Care): a two-arm, superiority, parallel-group, open-label, pragmatic, phase 3, individually randomised controlled trial.",
+   "journal": "Lancet (London, England)",
+   "journal_abbr": "Lancet",
+   "pub_date": "2026 Dec 12",
+   "epub_date": "2026 Nov 4",
+   "sort_date": "2026/12/12",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial",
+    "Pragmatic Clinical Trial",
+    "Clinical Trial, Phase III",
+    "Equivalence Trial",
+    "Multicenter Study"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1016/S0140-6736(26)01818-0",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42982076/",
+   "doi_url": "https://doi.org/10.1016/S0140-6736(26)01818-0"
+  },
+  "42974671": {
+   "pmid": "42974671",
+   "title": "Risk factors for cognitive impairment in patients undergoing hemodialysis: an umbrella review and meta-analysis.",
+   "journal": "Renal failure",
+   "journal_abbr": "Ren Fail",
+   "pub_date": "2026 Dec",
+   "epub_date": "2026 Nov 3",
+   "sort_date": "2026/12/01",
+   "types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Systematic Review"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1080/0886022X.2026.2741985",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42974671/",
+   "doi_url": "https://doi.org/10.1080/0886022X.2026.2741985"
+  },
+  "42963345": {
+   "pmid": "42963345",
+   "title": "Effects of a Nurse-Led Multicomponent Exercise Intervention for Haemodialysis Patients With Possible or Confirmed Sarcopenia: A Cluster Randomised Trial.",
+   "journal": "Nursing open",
+   "journal_abbr": "Nurs Open",
+   "pub_date": "2026 Nov",
+   "epub_date": null,
+   "sort_date": "2026/11/01",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1002/nop2.70651",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42963345/",
+   "doi_url": "https://doi.org/10.1002/nop2.70651"
+  },
+  "42948020": {
+   "pmid": "42948020",
+   "title": "Baseline gut microbiota and short-term response to acupressure combined with thermal stimulation in maintenance hemodialysis patients with functional constipation: an exploratory responder analysis.",
+   "journal": "Frontiers in cellular and infection microbiology",
+   "journal_abbr": "Front Cell Infect Microbiol",
+   "pub_date": "2026",
+   "epub_date": "2026 Oct 13",
+   "sort_date": "2026/10/13",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.3389/fcimb.2026.1803544",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42948020/",
+   "doi_url": "https://doi.org/10.3389/fcimb.2026.1803544"
+  },
+  "42929381": {
+   "pmid": "42929381",
+   "title": "Music-based interventions for people with kidney failure undergoing haemodialysis.",
+   "journal": "The Cochrane database of systematic reviews",
+   "journal_abbr": "Cochrane Database Syst Rev",
+   "pub_date": "2026 Oct 26",
+   "epub_date": "2026 Oct 26",
+   "sort_date": "2026/10/26",
+   "types": [
+    "Journal Article",
+    "Systematic Review",
+    "Meta-Analysis"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1002/14651858.CD016139.pub2",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42929381/",
+   "doi_url": "https://doi.org/10.1002/14651858.CD016139.pub2"
+  },
+  "42921780": {
+   "pmid": "42921780",
+   "title": "Effects of E-Coach-Based Chronic Disease Management on Self-Management, Quality of Life, and Mental Health in Maintenance Hemodialysis Patients.",
+   "journal": "Journal of visualized experiments : JoVE",
+   "journal_abbr": "J Vis Exp",
+   "pub_date": "2026 Oct 23",
+   "epub_date": "2026 Oct 23",
+   "sort_date": "2026/10/23",
+   "types": [
+    "Journal Article",
+    "Video-Audio Media",
+    "Randomized Controlled Trial"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.3791/74457",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42921780/",
+   "doi_url": "https://doi.org/10.3791/74457"
+  },
+  "42906218": {
+   "pmid": "42906218",
+   "title": "Comparing the effects of interactive and conventional video education on activation, treatment adherence, and weight changes in dialysis patients: A randomized clinical trial.",
+   "journal": "Patient education and counseling",
+   "journal_abbr": "Patient Educ Couns",
+   "pub_date": "2027 Jan",
+   "epub_date": "2026 Oct 17",
+   "sort_date": "2027/01/01",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial",
+    "Comparative Study"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1016/j.pec.2026.110353",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42906218/",
+   "doi_url": "https://doi.org/10.1016/j.pec.2026.110353"
+  },
+  "42888640": {
+   "pmid": "42888640",
+   "title": "Peritoneal catheter fixation versus nonfixation in open surgery: A meta-analysis.",
+   "journal": "Medicine",
+   "journal_abbr": "Medicine (Baltimore)",
+   "pub_date": "2026 Oct 16",
+   "epub_date": null,
+   "sort_date": "2026/10/16",
+   "types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Comparative Study"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1097/MD.0000000000051202",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42888640/",
+   "doi_url": "https://doi.org/10.1097/MD.0000000000051202"
+  },
+  "42838123": {
+   "pmid": "42838123",
+   "title": "Efficacy and safety of roxadustat for the treatment of renal anemia in patients undergoing peritoneal dialysis: a systematic review and meta-analysis.",
+   "journal": "Renal failure",
+   "journal_abbr": "Ren Fail",
+   "pub_date": "2026 Dec",
+   "epub_date": "2026 Oct 6",
+   "sort_date": "2026/12/01",
+   "types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Systematic Review"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1080/0886022X.2026.2717490",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42838123/",
+   "doi_url": "https://doi.org/10.1080/0886022X.2026.2717490"
+  },
+  "42790999": {
+   "pmid": "42790999",
+   "title": "Joint International Society of Renal Nutrition and Metabolism (ISRNM) and International Society for Peritoneal Dialysis (ISPD) Practice Recommendation on Nutrition Management in Peritoneal Dialysis.",
+   "journal": "Journal of renal nutrition : the official journal of the Council on Renal Nutrition of the National Kidney Foundation",
+   "journal_abbr": "J Ren Nutr",
+   "pub_date": "2026 Sep",
+   "epub_date": null,
+   "sort_date": "2026/09/01",
+   "types": [
+    "Journal Article",
+    "Practice Guideline"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1053/j.jrn.2026.08.002",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42790999/",
+   "doi_url": "https://doi.org/10.1053/j.jrn.2026.08.002"
+  },
+  "42786897": {
+   "pmid": "42786897",
+   "title": "Joint International Society of Renal Nutrition and Metabolism (ISRNM) and International Society for Peritoneal Dialysis (ISPD) practice recommendation on nutrition management in peritoneal dialysis.",
+   "journal": "Peritoneal dialysis international : journal of the International Society for Peritoneal Dialysis",
+   "journal_abbr": "Perit Dial Int",
+   "pub_date": "2026 Sep",
+   "epub_date": "2026 Sep 25",
+   "sort_date": "2026/09/01",
+   "types": [
+    "Journal Article",
+    "Practice Guideline"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1177/08968608261458140",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42786897/",
+   "doi_url": "https://doi.org/10.1177/08968608261458140"
+  },
+  "42783465": {
+   "pmid": "42783465",
+   "title": "Global, Regional, and Country Incidence of Peritoneal Dialysis-Associated Peritonitis in the Contemporary Peritoneal Dialysis Practice: A Systematic Review and Meta-Analysis.",
+   "journal": "Medical sciences (Basel, Switzerland)",
+   "journal_abbr": "Med Sci (Basel)",
+   "pub_date": "2026 Sep 20",
+   "epub_date": "2026 Sep 20",
+   "sort_date": "2026/09/20",
+   "types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Systematic Review"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.3390/medsci14050592",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42783465/",
+   "doi_url": "https://doi.org/10.3390/medsci14050592"
+  },
+  "42694356": {
+   "pmid": "42694356",
+   "title": "Frailty in peritoneal dialysis patients: a scoping review.",
+   "journal": "Frontiers in medicine",
+   "journal_abbr": "Front Med (Lausanne)",
+   "pub_date": "2026",
+   "epub_date": "2026 Aug 20",
+   "sort_date": "2026/08/20",
+   "types": [
+    "Journal Article",
+    "Systematic Review"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.3389/fmed.2026.1906681",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42694356/",
+   "doi_url": "https://doi.org/10.3389/fmed.2026.1906681"
+  },
+  "42656751": {
+   "pmid": "42656751",
+   "title": "Exit-site infection and subsequent incident risk of peritoneal dialysis-associated peritonitis: a retrospective cohort study with meta-analysis.",
+   "journal": "Frontiers in public health",
+   "journal_abbr": "Front Public Health",
+   "pub_date": "2026",
+   "epub_date": "2026 Aug 12",
+   "sort_date": "2026/08/12",
+   "types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Multicenter Study"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.3389/fpubh.2026.1893696",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42656751/",
+   "doi_url": "https://doi.org/10.3389/fpubh.2026.1893696"
+  },
+  "42538540": {
+   "pmid": "42538540",
+   "title": "Therapeutic potential of amino acid-based peritoneal dialysis solutions: a systematic review.",
+   "journal": "BMC nephrology",
+   "journal_abbr": "BMC Nephrol",
+   "pub_date": "2026 Jul 30",
+   "epub_date": "2026 Jul 30",
+   "sort_date": "2026/07/30",
+   "types": [
+    "Systematic Review",
+    "Journal Article"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1186/s12882-026-05222-3",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42538540/",
+   "doi_url": "https://doi.org/10.1186/s12882-026-05222-3"
+  },
+  "42329129": {
+   "pmid": "42329129",
+   "title": "Implementation of Personalised Peritoneal Dialysis Strategies and Their Associations With Dialysis Adequacy, Complication Control, and Quality of Life Improvement.",
+   "journal": "Journal of renal care",
+   "journal_abbr": "J Ren Care",
+   "pub_date": "2026 Jun",
+   "epub_date": null,
+   "sort_date": "2026/06/01",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1111/jorc.70067",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42329129/",
+   "doi_url": "https://doi.org/10.1111/jorc.70067"
+  },
+  "42301906": {
+   "pmid": "42301906",
+   "title": "The effectiveness of educational intervention on knowledge and health outcomes among patients undergoing peritoneal dialysis: a systematic review and meta-analysis.",
+   "journal": "Journal of nephrology",
+   "journal_abbr": "J Nephrol",
+   "pub_date": "2026 Aug 20",
+   "epub_date": null,
+   "sort_date": "2026/08/20",
+   "types": [
+    "Systematic Review",
+    "Journal Article",
+    "Meta-Analysis"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1093/joneph/aajaf064",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42301906/",
+   "doi_url": "https://doi.org/10.1093/joneph/aajaf064"
+  },
+  "42240452": {
+   "pmid": "42240452",
+   "title": "Ultrafiltration and Sodium Removal in Steady Concentration Peritoneal Dialysis: A Prospective, Multicenter, Randomized, Crossover Study.",
+   "journal": "Journal of the American Society of Nephrology : JASN",
+   "journal_abbr": "J Am Soc Nephrol",
+   "pub_date": "2026 Dec 1",
+   "epub_date": "2026 Jun 4",
+   "sort_date": "2026/12/01",
+   "types": [
+    "Journal Article",
+    "Multicenter Study",
+    "Randomized Controlled Trial"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1681/ASN.0000001152",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42240452/",
+   "doi_url": "https://doi.org/10.1681/ASN.0000001152"
+  },
+  "42187214": {
+   "pmid": "42187214",
+   "title": "Pilot randomised controlled trial evaluating feasibility, safety and adherence to psyllium husk in peritoneal dialysis: The FIBRE-PD trial.",
+   "journal": "Peritoneal dialysis international : journal of the International Society for Peritoneal Dialysis",
+   "journal_abbr": "Perit Dial Int",
+   "pub_date": "2026 Sep",
+   "epub_date": "2026 May 26",
+   "sort_date": "2026/09/01",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1177/08968608261429654",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42187214/",
+   "doi_url": "https://doi.org/10.1177/08968608261429654"
+  },
+  "42185813": {
+   "pmid": "42185813",
+   "title": "Roxadustat for CKD-related anemia in patients undergoing peritoneal dialysis: a systematic review and meta-analysis.",
+   "journal": "BMC nephrology",
+   "journal_abbr": "BMC Nephrol",
+   "pub_date": "2026 May 25",
+   "epub_date": "2026 May 25",
+   "sort_date": "2026/05/25",
+   "types": [
+    "Journal Article",
+    "Systematic Review",
+    "Meta-Analysis"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1186/s12882-025-04723-x",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42185813/",
+   "doi_url": "https://doi.org/10.1186/s12882-025-04723-x"
+  },
+  "42118472": {
+   "pmid": "42118472",
+   "title": "Early-start vs. conventional-start peritoneal dialysis in AKI from cardiorenal syndrome type 1: a randomized controlled trial (STARRT-PD).",
+   "journal": "International urology and nephrology",
+   "journal_abbr": "Int Urol Nephrol",
+   "pub_date": "2026 Nov",
+   "epub_date": "2026 May 12",
+   "sort_date": "2026/11/01",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial",
+    "Comparative Study"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1007/s11255-026-05185-2",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42118472/",
+   "doi_url": "https://doi.org/10.1007/s11255-026-05185-2"
+  },
+  "42117602": {
+   "pmid": "42117602",
+   "title": "Effects of a Plant-Focused Diet on the Nutritional Status of Malnourished Patients Undergoing Peritoneal Dialysis in a Selected Hospital Care Setting: Protocol for an Open-Label, Parallel-Group, Randomized Controlled Trial.",
+   "journal": "JMIR research protocols",
+   "journal_abbr": "JMIR Res Protoc",
+   "pub_date": "2026 May 12",
+   "epub_date": "2026 May 12",
+   "sort_date": "2026/05/12",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.2196/93558",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42117602/",
+   "doi_url": "https://doi.org/10.2196/93558"
+  },
+  "42096518": {
+   "pmid": "42096518",
+   "title": "Preemptive assessment of self-care ability increases choice for peritoneal dialysis in patients with kidney failure.",
+   "journal": "Nephrology, dialysis, transplantation : official publication of the European Dialysis and Transplant Association - European Renal Association",
+   "journal_abbr": "Nephrol Dial Transplant",
+   "pub_date": "2026 Nov 25",
+   "epub_date": null,
+   "sort_date": "2026/11/25",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1093/ndt/gfag105",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42096518/",
+   "doi_url": "https://doi.org/10.1093/ndt/gfag105"
+  },
+  "42004711": {
+   "pmid": "42004711",
+   "title": "Difference in the risk of gastrointestinal manifestations between peritoneal and hemodialysis patients: a systematic review and meta-analysis.",
+   "journal": "PeerJ",
+   "journal_abbr": "PeerJ",
+   "pub_date": "2026",
+   "epub_date": "2026 Apr 14",
+   "sort_date": "2026/04/14",
+   "types": [
+    "Journal Article",
+    "Systematic Review",
+    "Meta-Analysis"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.7717/peerj.21090",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42004711/",
+   "doi_url": "https://doi.org/10.7717/peerj.21090"
+  },
+  "41987330": {
+   "pmid": "41987330",
+   "title": "Efficacy and safety of remimazolam for sedation of patients with end-stage renal disease: a prospective, randomized controlled clinical trial.",
+   "journal": "Trials",
+   "journal_abbr": "Trials",
+   "pub_date": "2026 Apr 16",
+   "epub_date": "2026 Apr 16",
+   "sort_date": "2026/04/16",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1186/s13063-026-09700-9",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/41987330/",
+   "doi_url": "https://doi.org/10.1186/s13063-026-09700-9"
+  },
+  "41936406": {
+   "pmid": "41936406",
+   "title": "Efficacy of Nordic Walking in Improving Walking Ability in Patients on Peritoneal Dialysis: A Randomized Controlled Trial.",
+   "journal": "Therapeutic apheresis and dialysis : official peer-reviewed journal of the International Society for Apheresis, the Japanese Society for Apheresis, the Japanese Society for Dialysis Therapy",
+   "journal_abbr": "Ther Apher Dial",
+   "pub_date": "2026 Aug",
+   "epub_date": "2026 Apr 5",
+   "sort_date": "2026/08/01",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1002/1744-9987.70141",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/41936406/",
+   "doi_url": "https://doi.org/10.1002/1744-9987.70141"
+  },
+  "42686219": {
+   "pmid": "42686219",
+   "title": "Efficacy of Antimicrobial Lock Solutions on Central Line-Associated Bloodstream Infection and Catheter Survival in Hemodialysis Patients: A Systematic Review and Meta-Analysis.",
+   "journal": "Seminars in dialysis",
+   "journal_abbr": "Semin Dial",
+   "pub_date": "2026 Sep-Oct",
+   "epub_date": "2026 Sep 2",
+   "sort_date": "2026/09/01",
+   "types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Systematic Review"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1111/sdi.70046",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42686219/",
+   "doi_url": "https://doi.org/10.1111/sdi.70046"
+  },
+  "42648469": {
+   "pmid": "42648469",
+   "title": "Ultrasound-Guided Noninvasive Repair of Arteriovenous Fistula Stenosis Using Xilang Loubao Combined with Standardized Traditional Chinese Medicine Nursing Massage: A Randomized Controlled Trial.",
+   "journal": "Annals of vascular surgery",
+   "journal_abbr": "Ann Vasc Surg",
+   "pub_date": "2026 Dec",
+   "epub_date": "2026 Aug 26",
+   "sort_date": "2026/12/01",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1016/j.avsg.2026.08.023",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42648469/",
+   "doi_url": "https://doi.org/10.1016/j.avsg.2026.08.023"
+  },
+  "42613284": {
+   "pmid": "42613284",
+   "title": "Bioengineered acellular tissue engineered vessels versus autogenous fistulae for haemodialysis access: a multicentre, randomised, controlled, phase 3 trial.",
+   "journal": "The Lancet. Digital health",
+   "journal_abbr": "Lancet Digit Health",
+   "pub_date": "2026 Aug",
+   "epub_date": "2026 Aug 18",
+   "sort_date": "2026/08/01",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial",
+    "Multicenter Study",
+    "Clinical Trial, Phase III",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1016/j.landig.2026.101036",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42613284/",
+   "doi_url": "https://doi.org/10.1016/j.landig.2026.101036"
+  },
+  "42598780": {
+   "pmid": "42598780",
+   "title": "Structured exercise improves vascular access and functional outcomes in hemodialysis patients: a randomized controlled trial.",
+   "journal": "Journal of nephrology",
+   "journal_abbr": "J Nephrol",
+   "pub_date": "2026 Aug 28",
+   "epub_date": null,
+   "sort_date": "2026/08/28",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1093/joneph/aajaf070",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42598780/",
+   "doi_url": "https://doi.org/10.1093/joneph/aajaf070"
+  },
+  "42496255": {
+   "pmid": "42496255",
+   "title": "Prevalence and Impact of Pulmonary Hypertension Associated with Arteriovenous Fistulas and Grafts in End-Stage Renal Disease: A Systematic Review and Meta-Analysis.",
+   "journal": "Advances in respiratory medicine",
+   "journal_abbr": "Adv Respir Med",
+   "pub_date": "2026 Jul 6",
+   "epub_date": "2026 Jul 6",
+   "sort_date": "2026/07/06",
+   "types": [
+    "Journal Article",
+    "Systematic Review",
+    "Meta-Analysis"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.3390/arm94040046",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42496255/",
+   "doi_url": "https://doi.org/10.3390/arm94040046"
+  },
+  "42488544": {
+   "pmid": "42488544",
+   "title": "Summary of the best evidence for preventing the failure of autologous arteriovenous fistulas in maintenance hemodialysis patients.",
+   "journal": "Frontiers in cardiovascular medicine",
+   "journal_abbr": "Front Cardiovasc Med",
+   "pub_date": "2026",
+   "epub_date": "2026 Jul 8",
+   "sort_date": "2026/07/08",
+   "types": [
+    "Journal Article",
+    "Systematic Review"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.3389/fcvm.2026.1872613",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42488544/",
+   "doi_url": "https://doi.org/10.3389/fcvm.2026.1872613"
+  },
+  "42421516": {
+   "pmid": "42421516",
+   "title": "Regional vs. Local Anesthesia for Arteriovenous Fistula Creation in Adults With End-Stage Kidney Disease: A Grade Assessed Systematic Review and Meta-Analysis.",
+   "journal": "Seminars in dialysis",
+   "journal_abbr": "Semin Dial",
+   "pub_date": "2026 Jul-Aug",
+   "epub_date": "2026 Jul 9",
+   "sort_date": "2026/07/01",
+   "types": [
+    "Journal Article",
+    "Systematic Review",
+    "Meta-Analysis",
+    "Comparative Study"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1111/sdi.70038",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42421516/",
+   "doi_url": "https://doi.org/10.1111/sdi.70038"
+  },
+  "42420874": {
+   "pmid": "42420874",
+   "title": "Efficacy of ultrasound guidance for arteriovenous access cannulation in haemodialysis patients: a systematic review with quantitative synthesis.",
+   "journal": "BMC nephrology",
+   "journal_abbr": "BMC Nephrol",
+   "pub_date": "2026 Jul 8",
+   "epub_date": "2026 Jul 8",
+   "sort_date": "2026/07/08",
+   "types": [
+    "Journal Article",
+    "Systematic Review"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1186/s12882-026-05193-5",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42420874/",
+   "doi_url": "https://doi.org/10.1186/s12882-026-05193-5"
+  },
+  "42415707": {
+   "pmid": "42415707",
+   "title": "Systematic review of risk prediction models for autogenous arteriovenous fistula dysfunction in maintenance hemodialysis patients.",
+   "journal": "Clinical nephrology",
+   "journal_abbr": "Clin Nephrol",
+   "pub_date": "2026 Sep",
+   "epub_date": null,
+   "sort_date": "2026/09/01",
+   "types": [
+    "Journal Article",
+    "Systematic Review"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.5414/CN111980",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42415707/",
+   "doi_url": "https://doi.org/10.5414/CN111980"
+  },
+  "42319856": {
+   "pmid": "42319856",
+   "title": "Comparing Catheters with Fistulas in Older Patients Starting Hemodialysis: A Pilot Randomized Controlled Trial.",
+   "journal": "Journal of the American Society of Nephrology : JASN",
+   "journal_abbr": "J Am Soc Nephrol",
+   "pub_date": "2026 Dec 1",
+   "epub_date": "2026 Jun 22",
+   "sort_date": "2026/12/01",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial",
+    "Comparative Study",
+    "Multicenter Study"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1681/ASN.0000001160",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42319856/",
+   "doi_url": "https://doi.org/10.1681/ASN.0000001160"
+  },
+  "42302109": {
+   "pmid": "42302109",
+   "title": "Is Distal Revascularization with Interval Ligation Still the Gold Standard?: A Comparative Meta-Analysis and Meta-Regression of Surgical Treatments of Dialysis Access-Associated Steal Syndrome.",
+   "journal": "Kidney360",
+   "journal_abbr": "Kidney360",
+   "pub_date": "2026 Sep 1",
+   "epub_date": "2026 Jun 16",
+   "sort_date": "2026/09/01",
+   "types": [
+    "Journal Article",
+    "Meta-Analysis",
+    "Systematic Review",
+    "Comparative Study"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.34067/KID.0000001252",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42302109/",
+   "doi_url": "https://doi.org/10.34067/KID.0000001252"
+  },
+  "42285853": {
+   "pmid": "42285853",
+   "title": "Mirror Versus Music for Fistula Cannulation Pain in Hemodialysis: A Randomized Trial.",
+   "journal": "Pain management nursing : official journal of the American Society of Pain Management Nurses",
+   "journal_abbr": "Pain Manag Nurs",
+   "pub_date": "2026 Oct",
+   "epub_date": "2026 Jun 12",
+   "sort_date": "2026/10/01",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1016/j.pmn.2026.05.019",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42285853/",
+   "doi_url": "https://doi.org/10.1016/j.pmn.2026.05.019"
+  },
+  "42284099": {
+   "pmid": "42284099",
+   "title": "Effect of Far Infrared Radiation on the Proportion of Interventions in Arteriovenous Fistulas in Patients on Hemodialysis: A Randomized Trial.",
+   "journal": "Clinical journal of the American Society of Nephrology : CJASN",
+   "journal_abbr": "Clin J Am Soc Nephrol",
+   "pub_date": "2026 Aug 1",
+   "epub_date": "2026 Jun 12",
+   "sort_date": "2026/08/01",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial",
+    "Multicenter Study"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.2215/CJN.0000001079",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42284099/",
+   "doi_url": "https://doi.org/10.2215/CJN.0000001079"
+  },
+  "42262992": {
+   "pmid": "42262992",
+   "title": "Catheter-related bloodstream infections in hemodialysis: a systematic review and meta-analysis of prevalence and risk.",
+   "journal": "Journal of infection in developing countries",
+   "journal_abbr": "J Infect Dev Ctries",
+   "pub_date": "2026 May 31",
+   "epub_date": "2026 May 31",
+   "sort_date": "2026/05/31",
+   "types": [
+    "Journal Article",
+    "Systematic Review",
+    "Meta-Analysis"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.3855/jidc.21850",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42262992/",
+   "doi_url": "https://doi.org/10.3855/jidc.21850"
+  },
+  "42159100": {
+   "pmid": "42159100",
+   "title": "A summary of the best evidence on ultrasound-guided autologous arteriovenous fistula cannulation in maintenance hemodialysis patients: A systematic review.",
+   "journal": "The journal of vascular access",
+   "journal_abbr": "J Vasc Access",
+   "pub_date": "2026 Sep",
+   "epub_date": "2026 May 20",
+   "sort_date": "2026/09/01",
+   "types": [
+    "Journal Article",
+    "Systematic Review"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1177/11297298261430543",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42159100/",
+   "doi_url": "https://doi.org/10.1177/11297298261430543"
+  },
+  "42140589": {
+   "pmid": "42140589",
+   "title": "Risk prediction models for central venous catheter-related bloodstream infections in continuous blood purification: a systematic review and meta-analysis.",
+   "journal": "The Journal of hospital infection",
+   "journal_abbr": "J Hosp Infect",
+   "pub_date": "2026 Dec",
+   "epub_date": "2026 May 14",
+   "sort_date": "2026/12/01",
+   "types": [
+    "Journal Article",
+    "Systematic Review",
+    "Meta-Analysis",
+    "Review"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1016/j.jhin.2026.05.007",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42140589/",
+   "doi_url": "https://doi.org/10.1016/j.jhin.2026.05.007"
+  },
+  "42875751": {
+   "pmid": "42875751",
+   "title": "Sustained potassium control and recurrent hyperkalemia during individualized potassium-guided sodium zirconium cyclosilicate titration in maintenance hemodialysis: a post hoc analysis of a randomized trial.",
+   "journal": "BMC nephrology",
+   "journal_abbr": "BMC Nephrol",
+   "pub_date": "2026 Oct 12",
+   "epub_date": "2026 Oct 12",
+   "sort_date": "2026/10/12",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1186/s12882-026-05446-3",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42875751/",
+   "doi_url": "https://doi.org/10.1186/s12882-026-05446-3"
+  },
+  "42726135": {
+   "pmid": "42726135",
+   "title": "Effects of intradialytic nutrition on dialysis adequacy and fatigue in hemodialysis patients: a randomized crossover study.",
+   "journal": "Revista da Escola de Enfermagem da U S P",
+   "journal_abbr": "Rev Esc Enferm USP",
+   "pub_date": "2026",
+   "epub_date": "2026 Sep 11",
+   "sort_date": "2026/09/11",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial",
+    "Multicenter Study"
+   ],
+   "lang": [
+    "eng",
+    "spa"
+   ],
+   "doi": "10.1590/1980-220X-REEUSP-2026-0010en",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42726135/",
+   "doi_url": "https://doi.org/10.1590/1980-220X-REEUSP-2026-0010en"
+  },
+  "42701857": {
+   "pmid": "42701857",
+   "title": "Renal Rehabilitation and Its Relationship with Anemia, Nutritional Status, and Activities of Daily Living in Patients Undergoing Maintenance Hemodialysis: A Systematic Review.",
+   "journal": "Giornale italiano di nefrologia : organo ufficiale della Societa italiana di nefrologia",
+   "journal_abbr": "G Ital Nefrol",
+   "pub_date": "2026 Aug 31",
+   "epub_date": "2026 Aug 31",
+   "sort_date": "2026/08/31",
+   "types": [
+    "Journal Article",
+    "Systematic Review"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.69097/43-04-2026-09",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42701857/",
+   "doi_url": "https://doi.org/10.69097/43-04-2026-09"
+  },
+  "42675918": {
+   "pmid": "42675918",
+   "title": "Efficacy and safety of ferric citrate tablets in Chinese patients with hyperphosphatemia undergoing maintenance hemodialysis: a multicenter, randomized, open-label, active-controlled, phase III trial.",
+   "journal": "Renal failure",
+   "journal_abbr": "Ren Fail",
+   "pub_date": "2026 Dec",
+   "epub_date": "2026 Aug 31",
+   "sort_date": "2026/12/01",
+   "types": [
+    "Journal Article",
+    "Multicenter Study",
+    "Randomized Controlled Trial",
+    "Clinical Trial, Phase III",
+    "Equivalence Trial"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1080/0886022X.2025.2534019",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42675918/",
+   "doi_url": "https://doi.org/10.1080/0886022X.2025.2534019"
+  },
+  "42664364": {
+   "pmid": "42664364",
+   "title": "Patient characteristics associated with the need for high doses of tenapanor hydrochloride in dialysis patients with hyperphosphatemia: A pooled analysis of three clinical trials.",
+   "journal": "PloS one",
+   "journal_abbr": "PLoS One",
+   "pub_date": "2026",
+   "epub_date": "2026 Aug 28",
+   "sort_date": "2026/08/28",
+   "types": [
+    "Clinical Trial, Phase III",
+    "Journal Article",
+    "Multicenter Study",
+    "Randomized Controlled Trial",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1371/journal.pone.0356873",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42664364/",
+   "doi_url": "https://doi.org/10.1371/journal.pone.0356873"
+  },
+  "42663991": {
+   "pmid": "42663991",
+   "title": "Nutrition Supplements and Serum Albumin in Hemodialysis: A Meta-Analysis.",
+   "journal": "The American journal of managed care",
+   "journal_abbr": "Am J Manag Care",
+   "pub_date": "2026 Aug 1",
+   "epub_date": "2026 Aug 1",
+   "sort_date": "2026/08/01",
+   "types": [
+    "Journal Article",
+    "Meta-Analysis"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.37765/ajmc.2026.89998",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42663991/",
+   "doi_url": "https://doi.org/10.37765/ajmc.2026.89998"
+  },
+  "42662400": {
+   "pmid": "42662400",
+   "title": "Efficacy of traditional Chinese medicine in improving nutritional status among Chinese maintenance hemodialysis patients: a meta-analysis of the last decade.",
+   "journal": "Frontiers in nutrition",
+   "journal_abbr": "Front Nutr",
+   "pub_date": "2026",
+   "epub_date": "2026 Aug 13",
+   "sort_date": "2026/08/13",
+   "types": [
+    "Journal Article",
+    "Systematic Review"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.3389/fnut.2026.1852062",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42662400/",
+   "doi_url": "https://doi.org/10.3389/fnut.2026.1852062"
+  },
+  "42597327": {
+   "pmid": "42597327",
+   "title": "Impact of Angiotensin Receptor-Neprilysin Inhibition Combined with Enteral Nutritional Therapy on Cardiac Performance and Inflammatory Burden in Hemodialysis-Associated Heart Failure: Clinical and Experimental Evidence.",
+   "journal": "Malawi medical journal : the journal of Medical Association of Malawi",
+   "journal_abbr": "Malawi Med J",
+   "pub_date": "2026 Jun",
+   "epub_date": "2026 Jul 22",
+   "sort_date": "2026/07/22",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.4314/mmj.v38i2.6",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42597327/",
+   "doi_url": "https://doi.org/10.4314/mmj.v38i2.6"
+  },
+  "42467426": {
+   "pmid": "42467426",
+   "title": "Prevalence of protein-energy wasting among non-dialytic and dialytic chronic kidney disease patients in Africa: a systematic review and meta-analysis.",
+   "journal": "Journal of nephrology",
+   "journal_abbr": "J Nephrol",
+   "pub_date": "2026 Aug 28",
+   "epub_date": null,
+   "sort_date": "2026/08/28",
+   "types": [
+    "Journal Article",
+    "Systematic Review",
+    "Meta-Analysis"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1093/joneph/aajaf084",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42467426/",
+   "doi_url": "https://doi.org/10.1093/joneph/aajaf084"
+  },
+  "42423056": {
+   "pmid": "42423056",
+   "title": "Impact of Blood Flow Rate and Duration of Dialysis Session on Nutritional Status in Hemodialysis Patients.",
+   "journal": "Giornale italiano di nefrologia : organo ufficiale della Societa italiana di nefrologia",
+   "journal_abbr": "G Ital Nefrol",
+   "pub_date": "2026 Jun 30",
+   "epub_date": "2026 Jun 30",
+   "sort_date": "2026/06/30",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.69097/43-03-2026-04",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42423056/",
+   "doi_url": "https://doi.org/10.69097/43-03-2026-04"
+  },
+  "42374864": {
+   "pmid": "42374864",
+   "title": "Clinical pharmacokinetics of colistimethate sodium and formed colistin in patients with renal impairment or on dialysis modalities: a systematic review and implications for precision dosing.",
+   "journal": "Postgraduate medicine",
+   "journal_abbr": "Postgrad Med",
+   "pub_date": "2026 Aug",
+   "epub_date": "2026 Jun 30",
+   "sort_date": "2026/08/01",
+   "types": [
+    "Journal Article",
+    "Systematic Review"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1080/00325481.2026.2692127",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42374864/",
+   "doi_url": "https://doi.org/10.1080/00325481.2026.2692127"
+  },
+  "42293210": {
+   "pmid": "42293210",
+   "title": "The role of nutritional vitamin D on microinflammation and nutritional status in maintenance hemodialysis patients: a meta-analysis of randomized controlled trials.",
+   "journal": "Frontiers in nutrition",
+   "journal_abbr": "Front Nutr",
+   "pub_date": "2026",
+   "epub_date": "2026 May 29",
+   "sort_date": "2026/05/29",
+   "types": [
+    "Journal Article",
+    "Systematic Review"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.3389/fnut.2026.1767616",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42293210/",
+   "doi_url": "https://doi.org/10.3389/fnut.2026.1767616"
+  },
+  "42285222": {
+   "pmid": "42285222",
+   "title": "Combination effect of nutrition and exercise intervention in patients with maintenance dialysis: A systematic review and meta-analysis.",
+   "journal": "Clinical nutrition ESPEN",
+   "journal_abbr": "Clin Nutr ESPEN",
+   "pub_date": "2026 Aug",
+   "epub_date": "2026 Jun 12",
+   "sort_date": "2026/08/01",
+   "types": [
+    "Systematic Review",
+    "Journal Article",
+    "Meta-Analysis"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1016/j.clnesp.2026.103389",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42285222/",
+   "doi_url": "https://doi.org/10.1016/j.clnesp.2026.103389"
+  },
+  "42234878": {
+   "pmid": "42234878",
+   "title": "Clinical Efficacy of High-flux Hemodialysis for Treating Uremia and its Effect on Microinflammation and Nutritional Status.",
+   "journal": "Iranian journal of kidney diseases",
+   "journal_abbr": "Iran J Kidney Dis",
+   "pub_date": "2025 Aug 15",
+   "epub_date": "2025 Aug 15",
+   "sort_date": "2025/08/15",
+   "types": [
+    "Journal Article",
+    "Randomized Controlled Trial"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": null,
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42234878/",
+   "doi_url": null
+  },
+  "42015790": {
+   "pmid": "42015790",
+   "title": "The effect of nutrition education interventions on dialysis patients' outcomes: a systematic review and meta-analysis.",
+   "journal": "Annals of medicine",
+   "journal_abbr": "Ann Med",
+   "pub_date": "2026 Dec",
+   "epub_date": "2026 Apr 22",
+   "sort_date": "2026/12/01",
+   "types": [
+    "Journal Article",
+    "Systematic Review",
+    "Meta-Analysis",
+    "Research Support, Non-U.S. Gov't"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1080/07853890.2026.2660389",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/42015790/",
+   "doi_url": "https://doi.org/10.1080/07853890.2026.2660389"
+  },
+  "41849287": {
+   "pmid": "41849287",
+   "title": "The experiences of adults with end-stage renal disease who dialyse at home: a systematic review.",
+   "journal": "British journal of nursing (Mark Allen Publishing)",
+   "journal_abbr": "Br J Nurs",
+   "pub_date": "2026 Mar 19",
+   "epub_date": "2026 Mar 18",
+   "sort_date": "2026/03/19",
+   "types": [
+    "Journal Article",
+    "Systematic Review"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.12968/bjon.2025.0534",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/41849287/",
+   "doi_url": "https://doi.org/10.12968/bjon.2025.0534"
+  },
+  "41774604": {
+   "pmid": "41774604",
+   "title": "Transforming chronic kidney disease care with telemedicine: expert consensus recommendations from the Italian Society of Nephrology.",
+   "journal": "Journal of nephrology",
+   "journal_abbr": "J Nephrol",
+   "pub_date": "2026 Jun 4",
+   "epub_date": null,
+   "sort_date": "2026/06/04",
+   "types": [
+    "Journal Article",
+    "Consensus Statement",
+    "Practice Guideline",
+    "Review"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.1093/joneph/aajaf007",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/41774604/",
+   "doi_url": "https://doi.org/10.1093/joneph/aajaf007"
+  },
+  "41739586": {
+   "pmid": "41739586",
+   "title": "Perspectives of Indigenous Peoples on Home Dialysis: A Systematic Review and Meta-Synthesis of Qualitative Studies.",
+   "journal": "Clinical journal of the American Society of Nephrology : CJASN",
+   "journal_abbr": "Clin J Am Soc Nephrol",
+   "pub_date": "2026 Jun 1",
+   "epub_date": "2026 Feb 25",
+   "sort_date": "2026/06/01",
+   "types": [
+    "Journal Article",
+    "Systematic Review"
+   ],
+   "lang": [
+    "eng"
+   ],
+   "doi": "10.2215/CJN.0000001005",
+   "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/41739586/",
+   "doi_url": "https://doi.org/10.2215/CJN.0000001005"
+  }
+ },
+ "removed": []
+}

@@ -212,7 +212,8 @@ def q_jsonld(c):
     used = list(dict.fromkeys(s for s, _ in c["_units"]))
     return {"@context": "https://schema.org", "@graph": [
         {"@type": "MedicalWebPage", "@id": url, "url": url, "name": c["q"], "inLanguage": "en-US",
-         "isPartOf": {"@id": SITE + BASE + "#site"}, "dateModified": CHECKED, "description": DESC,
+         "isPartOf": {"@id": SITE + BASE + "#site"}, "dateModified": CHECKED, "description": q_desc(c),
+         "audience": {"@type": "PeopleAudience", "audienceType": WHO[c["who"]]},
          "isBasedOn": [{"@type": "WebPage", "name": SOURCES[k]["title"], "url": SOURCES[k]["url"], "publisher": PUB} for k in used],
          "mainEntity": {"@type": "Question", "name": c["q"], "acceptedAnswer": faq_by_id[c["id"]]["acceptedAnswer"]}},
         {"@type": "BreadcrumbList", "itemListElement": [
@@ -313,8 +314,9 @@ for name, text in [("index", out), ("llms.txt", LLMS)] + [("question page " + k,
         fails.append(f"{name}: Korean text in the English edition")
 
 # ── check 2b: nothing that should be seen can be hidden; robots per page; no stale pages ──
-def css_rules(css, media=""):
-    """Yield (media, selector, body) for every rule, walking into @media blocks."""
+# 2026-12-13 (Codex round 3): every <style> on every finished page, every @-block, normalised values.
+def css_rules(css, at=""):
+    """Yield (at-rule chain, selector, body) for every rule, walking into @media / @supports / any @-block."""
     k = 0
     while k < len(css):
         o = css.find("{", k)
@@ -326,34 +328,74 @@ def css_rules(css, media=""):
             depth += {"{": 1, "}": -1}.get(css[m], 0)
             m += 1
         body = css[o + 1:m - 1]
-        if head.startswith("@media"):
-            yield from css_rules(body, head)
+        if head.startswith("@"):
+            yield from css_rules(body, (at + " " + head).strip())
         else:
-            yield media, head, body
+            yield at, head, body
         k = m
 
 
-PROTECT = ("note", "notelabel", "answer", "unit", "voice", "ask", "safety", "src", "urgent", "callbar", "list", "cnow", "qh", "who", "srcline")
-for media, sel, body in css_rules(STYLE):
-    if "print" in media:
-        continue
-    if not re.search(r"display:\s*none|visibility:\s*hidden|opacity:\s*0(?![.\d])|font-size:\s*0|clip-path|height:\s*0|max-height:\s*0|left:\s*-\d{3,}", body):
-        continue
-    for cls in PROTECT:
-        if re.search(r"\." + cls + r"(?![\w-])", sel) and not (cls in ("callbar", "cnow") and "min-width" in media):
-            fails.append(f"CSS hides .{cls} ({media or 'all screens'}): {sel[:60]}")
+def hides(body):
+    """True if one declaration can make text invisible. Values are normalised first (spaces, case, !important)."""
+    for decl in body.split(";"):
+        if ":" not in decl:
+            continue
+        prop, val = (x.strip().lower() for x in decl.split(":", 1))
+        val = re.sub(r"\s*!\s*important", "", val).strip()
+        num = re.fullmatch(r"(-?[\d.]+)(px|rem|em|%|vh|vw|pt)?", val)
+        zero = bool(num) and float(num.group(1) or 0) == 0
+        if (prop == "display" and val == "none") or (prop == "visibility" and val in ("hidden", "collapse")) \
+                or (prop in ("opacity", "font-size", "height", "max-height", "width", "max-width") and zero) \
+                or (prop == "color" and val in ("transparent", "rgba(0,0,0,0)")) or (prop == "clip-path" and val != "none") \
+                or (prop == "clip" and val != "auto") or (prop == "content-visibility" and val == "hidden") \
+                or (prop in ("left", "top", "text-indent", "margin-left", "margin-top") and num and float(num.group(1)) <= -100) \
+                or (prop == "transform" and re.search(r"scale\w*\(\s*0(\.0*)?\s*[,)]", val)):
+            return True
+    return False
+
+
+PROTECT_CLS = ("note", "notelabel", "answer", "unit", "voice", "ask", "safety", "src", "urgent", "callbar", "list", "cnow", "qh",
+               "who", "srcline", "draftbar", "contact", "numnote", "tag", "qa", "wnow", "wunit")
+PROTECT_ID = ("urgent", "contact", "numnote", "q", "count")
+DESKTOP = "@media (min-width:1000px)"       # the only place the phone call bar may be hidden (desktop shows the panel instead)
 for name, text in [("index", out)] + [("question page " + k, v) for k, v in qpages.items()]:
-    if re.search(r'<(?:div|p|figure|blockquote|details|summary|section|article)[^>]*\shidden\b', re.sub(r'<p class="(?:urgent|urgent contact|numnote|empty)" id="\w+"(?: role="\w+")? hidden>', "", text)):
-        fails.append(f"{name}: a content block has the hidden attribute")
-    if re.search(r'\sstyle="', text):
+    for css in re.findall(r"<style\b[^>]*>(.*?)</style>", text, re.S | re.I):
+        for at, sel, body in css_rules(re.sub(r"/\*.*?\*/", "", css, flags=re.S)):
+            if at.replace(" ", "") == "@mediaprint" or not hides(body):
+                continue
+            if all(re.search(r"::(-webkit-details-marker|marker|before|after)\s*$", x) for x in sel.split(",")):
+                continue   # decorations only (disclosure triangle, drawn arrows), never text
+            for cls in PROTECT_CLS:
+                if re.search(r"\." + cls + r"(?![\w-])", sel) and not (cls in ("callbar", "cnow") and at == DESKTOP):
+                    fails.append(f"{name}: CSS hides .{cls} ({at or 'all screens'}): {sel[:60]}")
+            for id_ in PROTECT_ID:
+                if re.search(r"#" + id_ + r"(?![\w-])", sel):
+                    fails.append(f"{name}: CSS hides #{id_} ({at or 'all screens'}): {sel[:60]}")
+            if re.fullmatch(r"\s*(html|body|main|\*)\s*", sel):
+                fails.append(f"{name}: CSS hides the whole page: {sel}")
+    # attributes in any spelling
+    if re.search(r"<[a-zA-Z][^>]*\sstyle\s*=", text, re.I):
         fails.append(f"{name}: inline style attribute (could hide safety text)")
-    if re.search(r"(?<!\d)119(?!\d)", html.unescape(text)) or re.search(r"&#x?[0-9a-fA-F]+;", re.sub(r"&#x27;|&#39;", "", text)):
-        fails.append(f"{name}: numeric character reference or hidden 119")
+    for m in re.finditer(r"<([a-zA-Z]+)\b([^>]*)>", text):
+        attrs = m.group(2)
+        if re.search(r"(?i)(^|\s)(hidden|inert)(\s*=|\s|$)|aria-hidden\s*=\s*[\"']?true", attrs):
+            ident = re.search(r'\sid="([^"]+)"', attrs)
+            if not (ident and ident.group(1) in ("urgent", "contact", "numnote", "empty", "clearall")):
+                fails.append(f"{name}: <{m.group(1)}> carries hidden/inert/aria-hidden")
+    visible = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<(script|style)\b.*?</\1>", "", text, flags=re.S | re.I)))
+    if re.search(r"(?<!\d)119(?!\d)", visible) or re.search(r"(?<!\d)119(?!\d)", html.unescape(text)):
+        fails.append(f"{name}: contains 119")
+    if re.search(r"&#x?[0-9a-fA-F]+;", re.sub(r"&#x27;|&#39;", "", text)):
+        fails.append(f"{name}: numeric character reference (hidden 119)")
+    if set(re.findall(r'href\s*=\s*["\']?tel:([^"\'\s>]+)', text, re.I)) != {EMERGENCY}:
+        fails.append(f"{name}: a phone link other than tel:{EMERGENCY}")
     if text.count(f'<a class="cnow" href="tel:{EMERGENCY}">Emergency: call {EMERGENCY}<small>U.S. emergency number</small></a>') != 1:
         fails.append(f"{name}: 911 call button text differs")
     rb = re.findall(r'<meta name="robots" content="([^"]+)">', text)
     if rb != [ROBOTS]:
         fails.append(f"{name}: robots meta is {rb}, expected [{ROBOTS!r}]")
+    if text.count('<div class="safety">') != 1 or (name == "index" and 'id="urgent"' not in text):
+        fails.append(f"{name}: safety bar or search alert missing")
 for c in CARDS:
     pg = qpages[c["id"]]
     if c.get("note") and pg.count(f'</span> {e(c["note"])}</p>') != 1:
@@ -363,7 +405,9 @@ for c in CARDS:
     art = re.findall(r'<article class="answer">(.*?)</article>', pg, re.S)
     if len(art) != 1 or art[0].strip() != c["_answer"].strip():
         fails.append(f"question page {c['id']}: answer area holds something besides the approved answer")
-    if f'<div class="answer">{c["_answer"]}\n    <p class="permalink">' not in out:
+    blk = re.search(r'<details class="qa" id="' + c["id"] + r'"[^>]*>\s*<summary>.*?</summary>\s*<div class="answer">(.*?)</div>\s*</details>', out, re.S)
+    want = c["_answer"].strip() + f' <p class="permalink"><a href="{qpath(c)}">Open this question on its own page</a> <a class="printlink" href="{qpath(c)}?print=1">Print this question</a></p>'
+    if not blk or re.sub(r"\s+", " ", blk.group(1)).strip() != re.sub(r"\s+", " ", want):
         fails.append(f"index {c['id']}: answer area holds something besides the approved answer")
     if f'<h1 class="qh">{e(c["q"])}</h1>' not in pg or f'<span class="who">{e(WHO[c["who"]])}</span>' not in pg:
         fails.append(f"question page {c['id']}: title or audience label differs")
@@ -384,12 +428,20 @@ def fingerprint(c):
 
 
 current = {c["id"]: fingerprint(c) for c in CARDS}
-# The emergency-detection script is safety logic: any change needs review (run tests/emergency_test_en.py) and --approve.
-for name, text in [("_script_index", out), ("_script_question", next(iter(qpages.values())))]:
-    scripts = [x for x in re.findall(r"<script>(.*?)</script>", text, re.S)]
-    current[name] = hashlib.sha256("\n".join(scripts).encode()).hexdigest()[:16]
-if len({hashlib.sha256("".join(re.findall(r"<script>(.*?)</script>", v, re.S)).encode()).hexdigest() for v in qpages.values()}) != 1:
+# Safety logic and page frame: any change needs review (run tests/emergency_test_en.py) and --approve.
+H16 = lambda t: hashlib.sha256(t.encode()).hexdigest()[:16]
+SCRIPT_RE = re.compile(r"<script\b(?![^>]*application/ld\+json)[^>]*>.*?</script>", re.S | re.I)
+SAFE_RE = [r'<div class="safety">.*?</div></div>', r'<nav class="callbar".*?</nav>', r'<p class="urgent"[^>]*>.*?</p>',
+           r'<p class="urgent contact"[^>]*>.*?</p>', r'<p class="numnote"[^>]*>.*?</p>', r'<aside class="waitnot".*?</aside>']
+for name, text in [("index", out), ("question", next(iter(qpages.values())))]:
+    current["_script_" + name] = H16("\n".join(SCRIPT_RE.findall(text)))
+    current["_safety_" + name] = H16("\n".join(m for r_ in SAFE_RE for m in re.findall(r_, text, re.S)))
+if len({H16("\n".join(SCRIPT_RE.findall(v))) for v in qpages.values()}) != 1:
     fails.append("question pages do not all carry the same script")
+for t_ in ("template.html", "template_en.html", "template_q_en.html"):
+    current["_file_" + t_] = H16((ROOT / t_).read_text(encoding="utf-8"))
+import inspect
+current["_code_render"] = H16("".join(inspect.getsource(f) for f in (answer_html, fig_html, summary_html, srcline, q_desc, q_jsonld)))
 ap = ROOT / "approved_en.json"
 approved = json.loads(ap.read_text(encoding="utf-8")) if ap.exists() else {}
 diff = sorted(set(current) ^ set(approved)) + sorted(k for k in set(current) & set(approved) if current[k] != approved[k])
@@ -411,8 +463,8 @@ for cid, pg in qpages.items():
     (d / "q" / cid).mkdir(parents=True, exist_ok=True)
     (d / "q" / cid / "index.html").write_text(pg, encoding="utf-8")
 (d / "llms.txt").write_text(LLMS, encoding="utf-8")
-(d / "sitemap.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
+# no URLs in the sitemap while the English edition is kept out of search (INDEX = False)
+(d / "sitemap.xml").write_text("""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>{SITE}{BASE}</loc><lastmod>{CHECKED}</lastmod></url>
-""" + "".join(f"  <url><loc>{SITE}{qpath(c)}</loc><lastmod>{CHECKED}</lastmod></url>\n" for c in CARDS) + "</urlset>\n", encoding="utf-8")
+""" + ("".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{CHECKED}</lastmod></url>\n" for u in [BASE] + [qpath(c) for c in CARDS]) if INDEX else "") + "</urlset>\n", encoding="utf-8")
 print("docs/en/ written")

@@ -1,0 +1,55 @@
+{
+ "source": {
+  "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+  "dataset": "Dialysis Facility - Listing by Facility",
+  "dataset_id": "23ew-n7w9",
+  "landing_page": "https://data.cms.gov/provider-data/dataset/23ew-n7w9",
+  "modified": "2026-10-22"
+ },
+ "state": "AS",
+ "count": 2,
+ "facilities": [
+  {
+   "ccn": "642500",
+   "name": "HOPE DIALYSIS CENTER",
+   "address1": "997838 ILI ILI ROAD VAITOGI",
+   "address2": null,
+   "city": "PAGO PAGO",
+   "state": "AS",
+   "zip": "96799",
+   "county": "American Samoa",
+   "phone": "(684) 699-5557",
+   "ownership_type": "Profit",
+   "chain": "Independent",
+   "stations": 12,
+   "in_center_hd": true,
+   "pd": false,
+   "home_hd_training": false,
+   "shift_after_5pm": false,
+   "certification_date": "2020-01-29",
+   "phone_e164": "+16846995557",
+   "care_compare_url": "https://www.medicare.gov/care-compare/details/dialysis-facility/642500"
+  },
+  {
+   "ccn": "642300",
+   "name": "LBJ MEDICAL CENTER",
+   "address1": "DIALYSIS UNIT",
+   "address2": "PO BOX LBJ",
+   "city": "PAGO PAGO",
+   "state": "AS",
+   "zip": "96799",
+   "county": "American Samoa",
+   "phone": "(684) 633-1222",
+   "ownership_type": "Non-profit",
+   "chain": "Independent",
+   "stations": 32,
+   "in_center_hd": true,
+   "pd": false,
+   "home_hd_training": false,
+   "shift_after_5pm": false,
+   "certification_date": "1982-06-24",
+   "phone_e164": "+16846331222",
+   "care_compare_url": "https://www.medicare.gov/care-compare/details/dialysis-facility/642300"
+  }
+ ]
+}

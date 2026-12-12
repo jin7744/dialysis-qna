@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-US" data-size="1">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="{{ROBOTS}}">
+<title>{{TITLE}} | Dialysis Questions</title>
+<link rel="canonical" href="{{URL}}">
+<meta name="description" content="{{DESC}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:site_name" content="Dialysis Questions">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+{{STYLE}}
+.fhead{margin:.4rem 0 0}
+.fnote{background:var(--tint);border-left:4px solid var(--brand);padding:.8rem 1rem;margin:1rem 0;border-radius:0 6px 6px 0}
+.fnote p{margin:.2rem 0}
+.states{list-style:none;padding:0;margin:1rem 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.4rem 1rem}
+.states a{display:flex;justify-content:space-between;gap:.6rem;padding:.55rem .2rem;border-bottom:1px solid var(--line);min-height:44px;align-items:center}
+.states small{color:var(--muted)}
+.ffind{margin:1rem 0 .4rem}
+.ffind label{display:block;font-weight:700;margin-bottom:.3rem}
+.ffind input{font:inherit;width:100%;max-width:26rem;padding:.6rem .8rem;border:2px solid var(--ink);border-radius:8px;min-height:48px}
+.fcount{margin:.3rem 0 1rem;font-weight:600;color:var(--brand-dark);min-height:1.2em}
+.city{margin:1.6rem 0 .3rem;font-size:1.05rem;border-bottom:2px solid var(--line);padding-bottom:.2rem}
+.fac{list-style:none;padding:0;margin:0}
+.fac li{padding:.8rem 0;border-bottom:1px solid var(--line)}
+.fac h3{font-size:1rem;margin:0 0 .2rem}
+.fac p{margin:.1rem 0}
+.fac .svc{color:var(--muted)}
+.fac a.tel{font-weight:700}
+</style>
+</head>
+<body class="hasbar">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/en/"><b>Dialysis Questions</b><span>For people on hemodialysis or peritoneal dialysis, and their families</span></a>
+  <div class="tools"><button type="button" class="size" id="size" aria-label="Change text size">Text size: normal</button></div>
+</div></header>
+<div class="safety"><div class="wrap"><p><strong>In an emergency, close this site and call 911.</strong> If you suddenly feel very sick, call your dialysis center right away. This site does not replace medical care.</p><p class="draftbar">This is a draft. It has not been reviewed by a doctor or nurse yet.</p></div></div>
+<main class="wrap single">
+  <nav class="crumb" aria-label="Breadcrumb">{{CRUMB}}</nav>
+  <h1 class="qh">{{H1}}</h1>
+{{BODY}}
+  <p class="back"><a href="/en/">See and search all dialysis questions</a></p>
+</main>
+<nav class="callbar" aria-label="Emergency contact"><a class="cnow" href="tel:911">Emergency: call 911<small>U.S. emergency number</small></a><a class="cwarn" href="/en/#warn">When to call now</a></nav>
+<footer>
+  <div class="wrap">
+    <h2>Source of this list</h2>
+    <p>{{SOURCE}}</p>
+    <p>This list is not a recommendation or a ranking, and it is not run, reviewed, or endorsed by CMS, Medicare, or any facility. Facilities are listed by city, then name.</p>
+    <p>No ads and no sign-up. GitHub Pages, which serves this site, and jsDelivr, which serves the font, may log visits (such as IP addresses).</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('size'), names=['','normal','large','extra large'];
+  function setSize(n){root.dataset.size=n;btn.textContent='Text size: '+names[n];btn.setAttribute('aria-label','Change text size, now '+names[n]);try{localStorage.setItem('size',n)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('size')}catch(e){}
+  setSize(saved&&names[saved]?saved:1);
+  btn.addEventListener('click',function(){setSize(root.dataset.size%3+1)});
+  var f=document.getElementById('ffind'); if(!f)return;
+  var items=[].slice.call(document.querySelectorAll('.fac li')), heads=[].slice.call(document.querySelectorAll('.city')), out=document.getElementById('fcount');
+  f.addEventListener('input',function(){
+    var v=f.value.toLowerCase().replace(/\s+/g,' ').trim(), n=0;
+    items.forEach(function(li){var ok=!v||li.dataset.k.indexOf(v)>-1;li.hidden=!ok;if(ok)n++});
+    heads.forEach(function(h){var ul=h.nextElementSibling;h.hidden=ul.hidden=!ul.querySelector('li:not([hidden])')});
+    out.textContent=v?n+(n===1?' facility':' facilities')+' match “'+f.value.trim()+'”':'';
+  });
+})();
+</script>
+</body>
+</html>

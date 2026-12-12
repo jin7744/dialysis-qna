@@ -38,14 +38,14 @@
   <label class="searchlabel" for="q">Type a word you want to know about</label>
   <div class="searchbox"><input id="q" type="search" autocomplete="off" placeholder="e.g. potassium, fistula" aria-describedby="count"></div>
   <p class="countline"><span class="count" id="count" role="status"></span> <button type="button" class="clearq" id="clearall" hidden>Clear search and browse topics</button></p>
-  <p class="urgent" id="urgent" role="alert" hidden>If you have chest pain, trouble breathing, confusion, fainting, or bleeding that will not stop, stop reading and call 911 now.</p>
-  <p class="urgent contact" id="contact" role="alert" hidden>If your fistula or graft has lost its buzz, your access or exit site looks infected, your used peritoneal dialysis fluid is cloudy, your belly hurts, or you have a fever, do not wait for your next visit. Call your dialysis center now. If you cannot reach them, call your on-call kidney care team. In an emergency, call 911.</p>
+  <p class="urgent" id="urgent" role="alert" hidden>If you have any of these now, stop reading and call 911: chest pain or tightness, trouble breathing, sudden confusion, signs of a stroke (face drooping, arm or leg weakness or numbness, trouble speaking), fainting, a racing or irregular heartbeat, bleeding that will not stop, or a bulge with severe pain or vomiting.</p>
+  <p class="urgent contact" id="contact" role="alert" hidden>If your fistula or graft has lost its buzz, your access or exit site looks infected, your used peritoneal dialysis fluid is cloudy, your belly hurts, you have a fever, or you notice a new bulge, do not wait for your next visit. Call your dialysis center now. If you cannot reach them, call your on-call kidney care team. In an emergency, call 911.</p>
   <p class="numnote" id="numnote" hidden>This site does not judge whether a lab number is OK. Show the number to your care team and ask them.</p>
   <p class="quick"><span>Common searches</span> <button type="button" class="qk">potassium</button> <button type="button" class="qk">fluid</button> <button type="button" class="qk">fistula</button> <button type="button" class="qk">peritonitis</button> <button type="button" class="qk">salt</button></p>
   </div>
   <aside class="waitnot" id="warn" aria-label="When not to wait" tabindex="-1">
     <h2>Do not wait if</h2>
-    <p class="wnow"><b>Call 911 now (U.S. emergency number)</b>You have chest pain, trouble breathing, confusion, fainting, or bleeding that will not stop.</p>
+    <p class="wnow"><b>Call 911 now (U.S. emergency number)</b>You have chest pain or tightness, trouble breathing, sudden confusion, signs of a stroke (face drooping, arm or leg weakness, trouble speaking), fainting, a racing or irregular heartbeat, bleeding that will not stop, or a bulge with severe pain or vomiting.</p>
     <p class="wunit"><b>Call your dialysis center now</b>Your fistula or graft has lost its buzz, your access or exit site looks infected, your used peritoneal dialysis fluid is cloudy, your belly hurts, or you have a fever.</p>
     <p class="wlinks">Related</p>
     <ul class="wlist"><li><a href="/en/q/peritonitis/">Peritonitis signs</a></li><li><a href="/en/q/access_care/">Fistula or graft care</a></li><li><a href="/en/q/pd_hernia/">A new bulge</a></li><li><a href="/en/q/potassium/">Potassium</a></li></ul>
@@ -64,6 +64,8 @@
 <nav class="callbar" aria-label="Emergency contact"><a class="cnow" href="tel:911">Emergency: call 911<small>U.S. emergency number</small></a><a class="cwarn" href="#warn">When to call now</a></nav>
 <footer>
   <div class="wrap wide">
+    <h2>More from this site</h2>
+    <ul class="wlist"><li><a href="/en/facilities/">Find a dialysis facility in the U.S. (list from CMS, not a ranking)</a></li><li><a href="/en/research/">Recent dialysis research (titles from PubMed, not advice)</a></li></ul>
     <h2>About this site <span class="draft">draft</span></h2>
     <p>No ads and no sign-up. This draft has only {{COUNT}} questions and has not been reviewed by a doctor or nurse yet. <a href="#privacy">Privacy policy</a></p>
     <h2 id="privacy">Privacy policy</h2>
@@ -85,26 +87,31 @@
 
   var cards=[].slice.call(document.querySelectorAll('.qa')), tabs=[].slice.call(document.querySelectorAll('.tab'));
   var q=document.getElementById('q'), count=document.getElementById('count'), empty=document.getElementById('empty'), numnote=document.getElementById('numnote'), urgent=document.getElementById('urgent'), contact=document.getElementById('contact'), topic='all';
-  // Emergency detection: patterns, not single words, so "faint buzz", "emergency kit", "confused about" or "cloudy weather" do not trigger.
-  // Harmless phrases are removed first, so "stroke prevention", "confused about my dry weight" or "emergency kit" do not trigger.
-  var U_BENIGN=[/\b(stroke|heart attack) (prevention|risk|risks)\b/g, /\b(prevent|preventing|prevention of|risk of|lower|lowering|reduce|reducing)( my| the| a)? (stroke|heart attack)s?\b/g,
-    /\bconfus(ed|ing|ion) (about|by|with|over|on|regarding)\b/g, /\b(is|it's|its|so|very|a bit|little) confusing\b/g,
-    /\bemergency (kit|kits|plan|plans|supplies|supply|bag|food|meal|meals|diet|dialysis|preparedness)\b/g, /\b(in case of|prepare for|preparing for|plan for)( an?)? emergenc(y|ies)\b/g,
-    /\bfaint(er)? (buzz|thrill|vibration|pulse|whoosh)\b/g];
+  // Emergency detection (2026-12-13, Codex round 3): nothing is ever removed from the text before matching.
+  // Missing a real emergency is worse than showing the 911 box to a harmless question, and the box is worded
+  // "if you have any of these now", so a false alarm does little harm.
   var U_RE=[
     /\b911\b/, /\bemergency\b/,
-    /\bchest\b.{0,20}\b(pain|pains|hurt|hurts|hurting|tight|tightness|pressure|squeez\w*|ache|aching|heavy|heaviness|crushing|burning)\b/,
-    /\b(pain|pains|pressure|tight|tightness|ache|aching|heavy|heaviness|crushing|squeez\w*)\b.{0,12}\bchest\b/, /\bheart attack\b/,
-    /\b(can'?t|cannot|can not|hard to|trouble|difficulty|struggling to|struggling for|fighting for|unable to)\b.{0,12}\bbreath/, /\bshort(ness)? of breath\b/, /\bgasp\w*\b/, /\bnot breathing\b/, /\bout of breath\b/, /\bcatch my breath\b/, /\bbreathless\b/,
-    /\bbleed\w*\b.{0,30}\b(won'?t|will not|wont|doesn'?t|does not|can'?t|cannot|not)\s+stop/, /\b(can'?t|cannot|won'?t|will not|wont|not)\s+stop\s+(the\s+)?bleed/, /\buncontroll?(ed|able) bleed/, /\bbleed\w* (is )?(uncontroll?ed|out of control)\b/,
-    /\b(heavy|severe|lots of|a lot of|so much)\s+(bleeding|blood)\b/, /\bbleeding (a lot|heavily|badly)\b/, /\bblood\s+(is\s+)?(spurting|pouring|gushing|squirting)\b/, /\bspurting\b/,
-    /\bslurr?\w*\b/, /\b(face|mouth)\b.{0,10}\bdroop/, /\bdrooping\b/, /\b(weak|weakness|numb|numbness)\b.{0,10}\bone side\b/, /\bone side of my (face|body)\b/,
-    /\b(arm|leg|hand|face)\b.{0,15}\b(is |feels |went |gone )?(numb|weak|limp|dead)\b/, /\b(numb|numbness|weak|weakness)\b.{0,12}\b(arm|leg|face)\b/,
-    /\b(passed|pass) out\b/, /\bunconscious\b/, /\bunresponsive\b/, /\bnot responding\b/, /\blost consciousness\b/, /\bfainted\b/, /\bfainting\b/, /\b(feel|feeling|felt) faint\b/,
-    /\bseizures?\b/, /\bcollapsed\b/, /\bstrokes?\b/,
+    /\bchest\b.{0,25}\b(pain|pains|hurt|hurts|hurting|tight|tightness|pressure|squeez\w*|ache|aching|heavy|heaviness|crushing|burning)\b/,
+    /\b(pain|pains|pressure|tight|tightness|ache|aching|heavy|heaviness|crushing|squeez\w*|burning)\b.{0,40}\bchest\b/, /\bheart attack\b/,
+    /\b(can'?t|cannot|can not|hard to|hard time|difficult to|difficulty|trouble|struggling to|struggling for|fighting for|unable to)\b.{0,15}\bbreath/,
+    /\b(can'?t|cannot|can not|unable to)\b.{0,12}\b(get|catch)\b.{0,10}\b(air|breath)\b/, /\bno air\b/,
+    /\bshort(ness)? of breath\b/, /\bgasp\w*\b/, /\bnot breathing\b/, /\bstopped breathing\b/, /\bout of breath\b/, /\bcatch my breath\b/, /\bbreathless\b/, /\bchoking\b/,
+    /\bbleed\w*\b.{0,40}\b(won'?t|will not|wont|doesn'?t|does not|can'?t|cannot|not)\s+stop/, /\b(can'?t|cannot|couldn'?t|won'?t|will not|wont|not)\s+stop\b.{0,30}\bbleed/,
+    /\bblood\b.{0,25}\b(won'?t|will not|wont|doesn'?t|does not|can'?t|cannot|not)\s+stop/, /\buncontroll?(ed|able) bleed/, /\bbleed\w* (is )?(uncontroll?ed|out of control)\b/,
+    /\b(heavy|severe|lots of|a lot of|so much)\s+(bleeding|blood)\b/, /\bbleeding (a lot|heavily|badly)\b/,
+    /\bblood\b.{0,10}\b(spurting|pouring|gushing|squirting|streaming)\b/, /\b(spurting|pouring|gushing|squirting|streaming)\b.{0,10}\bblood\b/, /\bspurting\b/, /\bgushing\b/,
+    /\bslurr\w*\b/, /\bslurs?\b/, /\bgarbled\b/, /\bspeech\b.{0,25}\b(garbled|strange|weird|slow|gone|off|wrong|mumbled)\b/,
+    /\b(can'?t|cannot|can not|unable to|trouble|hard to|difficulty|struggling to)\b.{0,12}\b(speak|talk|talking|speaking|get (my )?words out|find (my )?words|understand)\b/,
+    /\b(face|mouth|smile)\b.{0,12}\bdroop/, /\bdroop\w*\b/, /\b(weak|weakness|numb|numbness)\b.{0,10}\bone side\b/, /\bone side of my (face|body)\b/,
+    /\b(arm|leg|hand|face|foot)\b.{0,15}\b(is |feels |went |gone |suddenly )?(numb|numbness|weak|weakness|limp|dead|paralyzed)\b/,
+    /\b(numb|numbness|weak|weakness|paralyzed|paralysis|tingl\w*)\b.{0,25}\b(arm|leg|hand|face|foot)\b/,
+    /\b(can'?t|cannot|can not|unable to)\b.{0,10}\b(lift|raise|move)\b.{0,20}\b(arm|leg|hand|face|side)\b/,
+    /\b(passed|pass|passing) out\b/, /\bunconscious\b/, /\bunresponsive\b/, /\bnot responding\b/, /\blost consciousness\b/, /\bfainted\b/, /\bfainting\b/, /\b(feel|feeling|felt|feels) faint\b/,
+    /\b(not|won'?t|can'?t|cannot) (wake|waking)\b/, /\bseizures?\b/, /\bcollapsed?\b/, /\bstrokes?\b/,
     /\bconfus(ed|ion)\b/, /\bdisoriented\b/,
-    /\birregular (heart ?beats?|pulse|heart rhythm)\b/, /\bheart (is )?(racing|pounding|skipping)\b/,
-    /\b(bulge|hernia|lump)\b.{0,40}\b(severe|sudden|vomit\w*|throwing up)\b/, /\b(severe|sudden|vomit\w*|throwing up)\b.{0,40}\b(bulge|hernia|lump)\b/
+    /\birregular\b.{0,10}\b(heart ?beats?|pulse|heart rhythm|rhythm)\b/, /\b(heart ?beat|heart|pulse|rhythm)\b.{0,15}\b(irregular|racing|pounding|skipping|fluttering|very fast|very slow)\b/,
+    /\b(bulge|hernia|lump)\b.{0,60}\b(severe|sudden|vomit\w*|throwing up|threw up|thrown up|keep throwing)\b/, /\b(severe|sudden|vomit\w*|throwing up|threw up)\b.{0,60}\b(bulge|hernia|lump)\b/
   ];
   var C_RE=[
     /\bfever\b/, /\bfeverish\b/, /\bchills\b/, /\bperitonitis\b/,
@@ -114,36 +121,42 @@
     /\b(buzz|buzzing|thrill|vibration|vibrating)\b.{0,15}\b(stopped|is gone|gone|weaker|went away)\b/, /\b(stopped|not|isn'?t|is not)\s+(buzzing|vibrating)\b/,
     /\b(exit site|catheter|fistula|graft|access)\b.{0,25}\b(red|redness|swollen|swelling|pus|hot|warm|leaking|oozing)\b/,
     /\b(red|redness|swollen|swelling|pus|hot|warm)\b.{0,25}\b(exit site|catheter|fistula|graft|access)\b/, /\bpus\b/,
-    /\b(catheter|tube|needle)\b.{0,10}\b(came|fell|has come|is coming|pulled)\s+out\b/, /\bdressing\b.{0,10}\b(wet|soaked)\b/
+    /\b(catheter|tube|needle)\b.{0,10}\b(came|fell|has come|is coming|pulled)\s+out\b/, /\bdressing\b.{0,10}\b(wet|soaked)\b/,
+    /\b(new|growing|bigger|getting bigger)\b.{0,15}\b(bulge|lump|hernia)\b/, /\b(bulge|lump|hernia)\b.{0,25}\b(new|growing|bigger|appeared)\b/
   ];
   function norm(v){return ' '+v.toLowerCase().replace(/[‘’ʼ`´]/g,"'").replace(/\b9\s*-?\s*1\s*-?\s*1\b/g,'911').replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim()+' '}
   function words(v){return norm(v).trim().split(' ').filter(Boolean)}
-  function any(res,v,benign){var t=norm(v);if(benign){for(var b=0;b<benign.length;b++)t=t.replace(benign[b],' ')}for(var i=0;i<res.length;i++){if(res[i].source.charAt(0)==='^'?res[i].test(t.trim()):res[i].test(t))return true}return false}
+  function any(res,v){var t=norm(v);for(var i=0;i<res.length;i++){if(res[i].source.charAt(0)==='^'?res[i].test(t.trim()):res[i].test(t))return true}return false}
   var LAB=/\b(potassium|phosph\w*|k|albumin|hemoglobin|hgb|kt ?v|pth|calcium|sodium|creatinine|bun|gfr|lab|labs|level|result|results|blood test)\b/;
   function apply(){
     var terms=words(q.value).map(function(t){return t.replace(/^[\d.,]+[a-z%/]*$/,'')}).filter(Boolean);
-    urgent.hidden=!any(U_RE,q.value,U_BENIGN);
+    urgent.hidden=!any(U_RE,q.value);
     contact.hidden=!urgent.hidden||!any(C_RE,q.value);
     numnote.hidden=!urgent.hidden||!/\d/.test(norm(q.value).replace(/ 911 /g,' '))||!LAB.test(norm(q.value));
-    if(terms.length&&topic!=='all'){topic='all';tabs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.topic==='all')})}
     var pool=cards.filter(function(c){return topic==='all'||c.dataset.topic===topic});
     var stem=function(t){return t.length>4&&t.slice(-1)==='s'?t.slice(0,-1):t};
     var match=function(attr){return pool.filter(function(c){var h=' '+c.dataset[attr].toLowerCase().replace(/[^a-z0-9' ]+/g,' ');return terms.every(function(t){return h.indexOf(' '+stem(t))>-1})})};
     var shown=match('key'); if(!shown.length) shown=match('search');
     cards.forEach(function(c){c.hidden=shown.indexOf(c)<0});
     empty.hidden=shown.length>0||!urgent.hidden||!contact.hidden;
-    document.getElementById('clearall').hidden=!terms.length;
-    if(terms.length&&location.hash==='#warn'&&history.replaceState)history.replaceState(null,'',location.pathname+location.search);
-    document.body.classList.toggle('searching',terms.length>0);
+    var typed=q.value.trim().length>0;
+    document.getElementById('clearall').hidden=!typed;
+    if(typed)closeWarn();
+    document.body.classList.toggle('searching',typed);
     var tn=tabs.filter(function(x){return x.dataset.topic===topic})[0];
-    count.textContent=terms.length?shown.length+(shown.length===1?' result':' results')+' for \u201c'+q.value.trim()+'\u201d':(topic==='all'?'':shown.length+(shown.length===1?' question':' questions')+' in \u201c'+tn.textContent+'\u201d');
+    count.textContent=terms.length?shown.length+(shown.length===1?' result':' results')+' for \u201c'+q.value.trim()+'\u201d'+(topic==='all'?'':' in \u201c'+tn.textContent+'\u201d'):(topic==='all'?'':shown.length+(shown.length===1?' question':' questions')+' in \u201c'+tn.textContent+'\u201d');
   }
-  q.addEventListener('input',apply);
-  function clearSearch(){q.value='';topic='all';tabs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.topic==='all')});apply();var t=document.querySelector('.tabs');if(t&&t.scrollIntoView)t.scrollIntoView({block:'start'})}
+  q.addEventListener('input',function(){topic='all';tabs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.topic==='all')});apply()});
+  function closeWarn(){var w=document.getElementById('warn');if(w)w.classList.remove('open');if(location.hash==='#warn'&&history.replaceState)history.replaceState(null,'',location.pathname+location.search)}
+  function openWarn(){var w=document.getElementById('warn');if(w){w.classList.add('open');w.focus({preventScroll:true});w.scrollIntoView({block:'start'})}}
+  window.addEventListener('hashchange',function(){if(location.hash==='#warn')openWarn()});
+  if(location.hash==='#warn')openWarn();
+  [].forEach.call(document.querySelectorAll('a[href="#warn"]'),function(l){l.addEventListener('click',function(ev){ev.preventDefault();if(history.pushState&&location.hash!=='#warn')history.pushState(null,'','#warn');openWarn()})});
+  function clearSearch(){closeWarn();q.value='';topic='all';tabs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.topic==='all')});apply();var t=document.querySelector('.tabs');if(t&&t.scrollIntoView)t.scrollIntoView({block:'start'})}
   document.getElementById('clearq').addEventListener('click',clearSearch);
   document.getElementById('clearall').addEventListener('click',clearSearch);
   tabs.forEach(function(t){t.addEventListener('click',function(){
-    q.value=''; topic=t.dataset.topic; tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t)}); apply();
+    topic=t.dataset.topic; tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t)}); apply();
   })});
   [].forEach.call(document.querySelectorAll('.qk'),function(b){b.addEventListener('click',function(){q.value=b.textContent;apply()})});
   [].forEach.call(document.querySelectorAll('[data-topic-link]'),function(l){l.addEventListener('click',function(ev){
