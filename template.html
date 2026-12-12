@@ -128,7 +128,7 @@ footer p{margin:.3rem 0}
 <footer>
   <div class="wrap">
     <h2>이 사이트에 대하여 <span class="draft">시안</span></h2>
-    <p>광고와 회원가입이 없고, 검색창에 적은 말은 저장하지 않습니다. 지금은 시안이라 질문이 {{COUNT}}개뿐이고, 아직 의료진 검토를 받지 않았습니다.</p>
+    <p>광고와 회원가입이 없습니다. 검색은 이 기기 안에서만 처리하며, 검색창에 적은 말을 저희가 받거나 저장하지 않습니다. 다만 사이트를 보여 주는 GitHub Pages와 글꼴을 보내 주는 Google Fonts가 접속 기록(IP 주소 등)을 남길 수 있습니다. 지금은 시안이라 질문이 {{COUNT}}개뿐이고, 아직 의료진 검토를 받지 않았습니다.</p>
     <h2>원문 출처와 이용 조건</h2>
     <p>인용한 설명은 질병관리청 국가건강정보포털의 글입니다. 공공누리 제4유형(출처표시, 상업적 이용금지, 변경금지) 조건에 따라 글자는 바꾸지 않고 원문의 질문 하나, 또는 제목 하나 아래 내용을 통째로 옮겼으며, 각 답 아래에 원문 주소와 원문 수정일을 적었습니다. 원문 전체는 아래 주소에서 볼 수 있습니다. 이 사이트는 질병관리청이 운영하거나 감수한 곳이 아닙니다.</p>
     <ul>{{SOURCES}}</ul>
@@ -149,7 +149,8 @@ footer p{margin:.3rem 0}
   // 낱말 앞부분으로만 본다 (커피·닭가슴살·숨기다·119kg 에 걸리지 않게)
   var U_START=['응급','심정지','심장정지','흉통','호흡곤란','숨이','숨을','숨쉬','숨차','숨막','의식','쓰러','기절','실신','출혈','대량출혈','경련','발작','마비','피가','피를','지혈','반응이','반응없','가슴이','가슴통증','가슴 '];
   var U_PHRASE=['정신이 흐','정신을 잃','정신 잃','가슴 통증','숨 차','숨 막'];
-  var C_START=['떨림','진동','스릴','뿌옇','뿌연','탁해','탁한','탁하','혼탁','복막염','고열','열이','열나'];
+  var C_START=['떨림','진동','스릴','뿌옇','뿌연','탁해','탁한','탁하','혼탁','복막염','복통','발열','고열','열이','열나','오한'];
+  var C_PHRASE=['배가 아','배 아파','배아파','소리가 안','소리가 없','소리 안','혈관 소리'];
   function starts(list,text){var toks=text.split(/\s+/);for(var i=0;i<toks.length;i++){for(var j=0;j<list.length;j++){if(toks[i].indexOf(list[j].trim())===0&&!(list[j]==='가슴 '&&toks[i]!=='가슴'))return true}}return false}
   function isUrgent(v){v=' '+v.replace(/\s+/g,' ')+' ';if(/(^|\s)119(?![0-9a-z])/i.test(v))return true;if(starts(U_START,v.trim()))return true;for(var i=0;i<U_PHRASE.length;i++)if(v.indexOf(U_PHRASE[i])>-1)return true;return false}
   function isNum(t){return /\d/.test(t)}
@@ -158,7 +159,8 @@ footer p{margin:.3rem 0}
   function apply(){
     var terms=q.value.trim().toLowerCase().split(/\s+/).map(function(t){return t.replace(/[\d.,]+[a-z%/]*/g,'')}).filter(Boolean);
     urgent.hidden=!isUrgent(q.value);
-    contact.hidden=!urgent.hidden||!starts(C_START,q.value.trim());
+    var qv=q.value.replace(/\s+/g,' ');
+    contact.hidden=!urgent.hidden||!(starts(C_START,qv.trim())||C_PHRASE.some(function(p){return qv.indexOf(p)>-1}));
     numnote.hidden=!/\d/.test(q.value)||!urgent.hidden;
     // 검색할 때는 고른 주제와 상관없이 전체에서 찾는다 (응급 카드가 다른 탭에 있어도 보이게)
     if(terms.length&&topic!=='all'){topic='all';tabs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.topic==='all')})}
