@@ -20,6 +20,9 @@ def resolve(item):
     line = hits[0]
     if mode == "sent":
         i = line.index(norm(start)); j = line.index(norm(item[3]), i) + len(norm(item[3]))
+        # 문장 단위로만 자른다: 줄 처음이나 '. ' 뒤에서 시작하고 마침표로 끝나야 한다
+        if not ((i == 0 or line[i-2:i] == ". ") and line[j-1] == "." and (j == len(line) or line[j] == " ")):
+            sys.exit(f"[실패] {src} '{start[:20]}…' 문장 경계가 아닌 곳에서 잘림")
         return line[i:j]
     return line
 
