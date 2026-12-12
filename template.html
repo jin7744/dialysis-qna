@@ -4,15 +4,20 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>투석 질문집</title>
+<meta name="robots" content="{{ROBOTS}}">
+<title>투석 질문집 | 혈액투석·복막투석 환자가 자주 묻는 질문</title>
+<link rel="canonical" href="{{SITE}}/">
 <meta name="description" content="투석하면서 자주 묻는 질문에 질병관리청 원문을 그대로 붙여 둔 무료 안내. 진료실에서 물어볼 질문도 함께.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="{{SITE}}/">
+<meta property="og:site_name" content="투석 질문집">
+<meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="투석 질문집">
 <meta property="og:description" content="투석하면서 자주 묻는 질문에 질병관리청 원문을 그대로 붙여 두었습니다. 진료실에서 물어볼 질문도 함께.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{{JSONLD}}</script>
 <style>
 :root{
   --paper:#F5F7F6; --sheet:#FCFDFC; --on-dark:#F4F7F5; --hint:#7C8783; --ink:#1F2523; --pat:#7A2F2A; --pat-soft:#F3E7E5;
@@ -32,6 +37,8 @@ a{color:var(--pat);text-underline-offset:3px}
 
 .safety{background:var(--ink);color:var(--on-dark);font-size:.88rem;margin:0}
 .safety p{margin:0;padding:.6rem 0}
+.safety .draftbar{padding:0 0 .6rem;color:#F3C9C4;font-weight:600}
+.urgent{margin:.7rem 0 0;padding:.85rem 1rem;background:var(--pat);color:var(--on-dark);border-radius:10px;font-weight:600}
 
 .masthead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;padding:2.2rem 0 .4rem}
 h1{font-family:var(--serif);font-weight:700;font-size:2.6rem;line-height:1.15;margin:0;letter-spacing:-.01em}
@@ -96,7 +103,7 @@ footer p{margin:.3rem 0}
 </style>
 </head>
 <body>
-<div class="safety"><div class="wrap"><p>이 사이트는 진료를 대신하지 않습니다. 몸이 갑자기 안 좋으면 다니는 투석실이나 119에 바로 연락하세요.</p></div></div>
+<div class="safety"><div class="wrap"><p>이 사이트는 진료를 대신하지 않습니다. 몸이 갑자기 안 좋으면 다니는 투석실이나 119에 바로 연락하세요.</p><p class="draftbar">지금은 시안입니다. 아직 의료진 검토를 받지 않았습니다.</p></div></div>
 <main class="wrap">
   <div class="masthead">
     <h1>투석 질문집</h1>
@@ -106,6 +113,7 @@ footer p{margin:.3rem 0}
 
   <label class="searchlabel" for="q">무엇이 궁금하세요?</label>
   <input id="q" type="search" autocomplete="off" placeholder="예: 칼륨, 복막염, 여행">
+  <p class="urgent" id="urgent" role="alert" hidden>숨이 차거나, 가슴이 아프거나, 정신이 흐리거나, 피가 멈추지 않으면 이 사이트를 보지 말고 바로 119에 전화하세요.</p>
   <p class="numnote" id="numnote" hidden>검사 수치가 괜찮은지는 이 사이트에서 판단하지 않습니다. 그 수치를 담당 의사에게 보여 주고 물어보세요.</p>
 
   <nav class="tabs" aria-label="주제">{{TABS}}</nav>
@@ -135,13 +143,15 @@ footer p{margin:.3rem 0}
   btn.addEventListener('click',function(){setSize(root.dataset.size%3+1)});
 
   var cards=[].slice.call(document.querySelectorAll('.qa')), tabs=[].slice.call(document.querySelectorAll('.tab'));
-  var q=document.getElementById('q'), empty=document.getElementById('empty'), numnote=document.getElementById('numnote'), topic='all';
+  var q=document.getElementById('q'), empty=document.getElementById('empty'), numnote=document.getElementById('numnote'), urgent=document.getElementById('urgent'), topic='all';
+  var URGENT=/119|응급|심정지|흉통|가슴|숨|호흡|의식|쓰러|기절|출혈|피가|피 |경련|마비|발작/;
   function isNum(t){return /\d/.test(t)}
   var JOSA=['에서','으로','은','는','이','가','을','를','도','요','에','의','로'];
   function hit(hay,t){if(hay.indexOf(t)>-1)return true;for(var i=0;i<JOSA.length;i++){var j=JOSA[i];if(t.length>j.length&&t.slice(-j.length)===j&&hay.indexOf(t.slice(0,-j.length))>-1)return true}return false}
   function apply(){
-    var terms=q.value.trim().toLowerCase().split(/\s+/).filter(function(t){return t&&!isNum(t)});
-    numnote.hidden=!/\d/.test(q.value);
+    var terms=q.value.trim().toLowerCase().split(/\s+/).map(function(t){return t.replace(/[\d.,]+[a-z%/]*/g,'')}).filter(Boolean);
+    urgent.hidden=!URGENT.test(q.value+' ');
+    numnote.hidden=!/\d/.test(q.value)||!urgent.hidden;
     var pool=cards.filter(function(c){return topic==='all'||c.dataset.topic===topic});
     var match=function(attr){return pool.filter(function(c){var h=c.dataset[attr].toLowerCase();if(attr==='key')h=' '+h.replace(/[,.?()]/g,' ');return terms.every(function(t){return hit(h,attr==='key'?' '+t:t)})})};
     var shown=match('key'); if(!shown.length) shown=match('search');

@@ -13,7 +13,7 @@ for sn in sys.argv[1:]:
     t = re.sub(r"<script.*?</script>|<style.*?</style>", "", s, flags=re.S)
     t = re.sub(r"<br\s*/?>", "\n", t)
     t = re.sub(r"</(p|div|li|h[1-6]|dt|dd|tr)>", "\n", t)
-    t = html.unescape(re.sub(r"<[^>]+>", "", t))
+    t = html.unescape(re.sub(r"<[A-Za-z/!][^>]*>", "", t))   # 태그만 지운다 ('<15' 같은 수치는 남김)
     lines = [re.sub(r"\s+", " ", l).strip() for l in t.split("\n")]
     out = [l for l in lines if l]
     (ROOT / f"sources/kd_{sn}.txt").write_text("\n".join(out) + "\n", encoding="utf-8")

@@ -1,0 +1,44 @@
+# 투석 질문집
+
+> 혈액투석·복막투석 환자가 자주 묻는 질문에, 질병관리청 국가건강정보포털 글을 한 덩어리씩 글자 그대로 옮겨 둔 무료 안내입니다. 진료를 대신하지 않으며, 응급 상황에서는 다니는 투석실이나 119에 연락해야 합니다.
+
+- 원문 확인일: 2026-12-12
+- 인용 조건: 공공누리 제4유형(출처표시, 상업적 이용금지, 변경금지). 인용할 때 원문 주소를 함께 밝혀 주세요.
+- 질문 제목, 대상 표시, 진료실 질문, '저희가 적은 안내'는 이 사이트가 적은 글이고 나머지는 원문입니다.
+- 지금은 시안이며 아직 의료진 검토를 받지 않았습니다.
+
+## 질문
+- [빼낸 투석액이 뿌옇거나, 배가 아프거나, 열이 나요.](https://tuseok.kr/#peritonitis): 복막투석, 이럴 땐 바로 연락
+- [복막투석 관이 나오는 자리가 빨갛거나 진물이 나요.](https://tuseok.kr/#exitsite): 복막투석, 이럴 땐 바로 연락
+- [칼륨이 높아도 아무 증상이 없을 수 있나요?](https://tuseok.kr/#hyperk): 공통, 이럴 땐 바로 연락
+- [투석을 시작하면 좋아하던 음식을 다 포기해야 하나요?](https://tuseok.kr/#giveup): 공통, 먹는 것과 물
+- [물을 많이 마시면 안 되나요?](https://tuseok.kr/#water): 공통, 먹는 것과 물
+- [고기나 단백질을 많이 먹어도 되나요?](https://tuseok.kr/#protein): 공통, 먹는 것과 물
+- [칼륨이 높다는데 왜 위험한가요?](https://tuseok.kr/#potassium): 공통, 먹는 것과 물
+- [잡곡밥이나 견과류는 몸에 좋다던데, 많이 먹어도 되나요?](https://tuseok.kr/#grain): 공통, 먹는 것과 물
+- [짜게 먹으면 왜 안 되나요? 국물이나 김치는요?](https://tuseok.kr/#salt): 공통, 먹는 것과 물
+- [복막투석 중에도 먹는 걸 조절해야 하나요?](https://tuseok.kr/#pd_diet): 복막투석, 복막투석
+- [복막투석, 집에서 매일 무엇을 챙겨야 하나요?](https://tuseok.kr/#pd_daily): 복막투석, 복막투석
+- [복막투석을 하면서 살이 찌거나 혈당이 올라요.](https://tuseok.kr/#pd_weight): 복막투석, 복막투석
+- [배꼽이나 사타구니가 볼록해졌어요.](https://tuseok.kr/#pd_hernia): 복막투석, 복막투석
+- [복막투석을 하면서 여행을 갈 수 있나요?](https://tuseok.kr/#pd_travel): 복막투석, 복막투석
+- [복막투석을 할 때 운동은 어떻게 하나요?](https://tuseok.kr/#pd_exercise): 복막투석, 복막투석
+- [투석 혈관(동정맥루, 인조혈관, 목에 꽂는 관)은 서로 어떻게 다른가요?](https://tuseok.kr/#access): 혈액투석, 투석 혈관
+- [혈관 수술 전, 혈액투석을 앞두고 팔 혈관은 어떻게 아껴 두나요?](https://tuseok.kr/#prearm): 혈액투석, 투석 혈관
+- [혈액투석 병원은 어떻게 고르나요?](https://tuseok.kr/#hospital): 혈액투석, 투석 생활
+- [혈액투석은 얼마나 자주, 몇 시간씩 하나요?](https://tuseok.kr/#schedule): 혈액투석, 투석 생활
+- [투석은 언제부터 시작해야 하나요?](https://tuseok.kr/#start): 혈액투석, 투석 생활
+- [건체중이 뭔가요?](https://tuseok.kr/#dryweight): 혈액투석, 투석 생활
+- [만성 콩팥병으로 시작한 혈액투석은 평생 받아야 하나요?](https://tuseok.kr/#forever): 혈액투석, 투석 생활
+- [혈액투석을 하면서 여행을 갈 수 있나요?](https://tuseok.kr/#travel): 혈액투석, 투석 생활
+- [투석 중에도 부부 생활이나 임신이 가능한가요?](https://tuseok.kr/#intimacy): 혈액투석, 투석 생활
+- [저도 콩팥 이식을 받을 수 있나요?](https://tuseok.kr/#transplant): 공통, 투석 생활
+- [투석 진료비 부담을 줄이는 제도(산정특례)가 있나요?](https://tuseok.kr/#support): 공통, 비용과 제도
+
+## 원문 출처
+- [혈액투석](https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6465): 질병관리청, 원문 수정일 2026-05-29
+- [투석환자의 식사요법](https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6860): 질병관리청, 원문 수정일 2026-12-11
+- [복막투석](https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6707): 질병관리청, 원문 수정일 2026-04-06
+- [전해질 이상(고칼륨혈증)](https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6808): 질병관리청, 원문 수정일 2026-04-17
+- [신장 이식](https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6449): 질병관리청, 원문 수정일 2026-07-21
+- [만성콩팥병](https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5457): 질병관리청, 원문 수정일 2026-05-12
