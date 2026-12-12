@@ -119,6 +119,9 @@ e = html.escape
 topic_name = dict(TOPICS)
 WHO = {"공통", "혈액투석", "복막투석"}
 APPROVE = "--approve" in sys.argv
+SITE = "https://tuseok.kr"
+INDEX = True    # 검색 노출. 2026-12-12 사장 결정(텔레 13034). False 면 noindex.
+DRAFT = True    # 의료진 검토 전. 화면·JSON-LD·llms.txt 모두에 미감수 표시를 남긴다(INDEX 와 별개).
 
 # 출처 메타데이터 점검: 파일 번호와 주소 번호가 같아야 한다
 for k, v in SOURCES.items():
@@ -142,9 +145,11 @@ def fig_html(s, lines):
 def answer_html(c):
     """카드 답 부분(안내·원문 덩어리·진료실 질문). 목록 페이지와 질문별 페이지가 같은 글을 쓴다."""
     figs = [fig_html(s, lines) for s, lines in c["_units"]]
-    note = f'\n    <p class="note"><span class="notelabel">저희가 적은 안내</span> {c["note"]}</p>' if c.get("note") else ""
+    first_ = c.get("note_first") or c.get("note_only")
+    nlabel = "투석 질문집이 적은 안내" + (" · 의료진 검토 전" if DRAFT else "")
+    note = f'\n    <p class="note{"" if first_ else " info"}"><span class="notelabel">{nlabel}</span> {c["note"]}</p>' if c.get("note") else ""
     first = c.get("note_first") or c.get("note_only")
-    voice = "" if c.get("note_only") else '\n    <p class="voice">질병관리청 글에서 그대로 옮긴 부분</p>'
+    voice = "" if c.get("note_only") else '\n    <p class="voice">원문 그대로 · 질병관리청 국가건강정보포털</p>'
     asks = "".join(f"<li>{e(a)}</li>" for a in c["ask"])
     return f"""{note if first else ""}{voice}
 {chr(10).join(figs)}{"" if first else note}
@@ -191,9 +196,6 @@ srclist = "".join(f'<li><a href="{e(v["url"])}" rel="noopener" target="_blank">{
                   for v in SOURCES.values())
 
 # ── 검색·AI 검색용 정보 (화면에 보이는 글과 같은 내용만 넣는다) ──
-SITE = "https://tuseok.kr"
-INDEX = True    # 검색 노출. 2026-12-12 사장 결정(텔레 13034). False 면 noindex.
-DRAFT = True    # 의료진 검토 전. 화면·JSON-LD·llms.txt 모두에 미감수 표시를 남긴다(INDEX 와 별개).
 
 
 def plain(h):
@@ -208,12 +210,12 @@ faq = []
 for c in CARDS:
     parts = []
     if c.get("note") and (c.get("note_first") or c.get("note_only")):
-        parts.append("저희가 적은 안내: " + plain(c["note"]))
+        parts.append("투석 질문집이 적은 안내: " + plain(c["note"]))
     for s, lines in c["_units"]:
         S = SOURCES[s]
         parts.append(" ".join(t for _, t in lines) + f" (출처: {S['org']} 「{S['title']}」, {S['url']}, 원문 수정일 {S['updated']})")
     if c.get("note") and not (c.get("note_first") or c.get("note_only")):
-        parts.append("저희가 적은 안내: " + plain(c["note"]))
+        parts.append("투석 질문집이 적은 안내: " + plain(c["note"]))
     faq.append({"@type": "Question", "name": c["q"], "url": f"{SITE}/#{c['id']}",
                 "acceptedAnswer": {"@type": "Answer", "text": " ".join(parts)}})
 jsonld = {"@context": "https://schema.org", "@graph": [
@@ -265,6 +267,13 @@ def q_desc(c):
     return (t[:110] + "…") if len(t) > 110 else t
 
 
+def srcline(c):
+    used = list(dict.fromkeys(s_ for s_, _ in c["_units"]))
+    if not used:
+        return '<p class="srcline">원문 인용 없이 저희가 적은 안내입니다. 아래 안내의 근거 주소를 확인하세요.</p>'
+    return "".join(f'<p class="srcline">원문: 질병관리청 「<a href="{e(SOURCES[k]["url"])}" rel="noopener" target="_blank">{e(SOURCES[k]["title"])}</a>」 · 원문 수정일 {SOURCES[k]["updated"]} · 저희가 확인한 날 {CHECKED}</p>' for k in used)
+
+
 qpages = {}
 for c in CARDS:
     url = SITE + qpath(c)
@@ -275,7 +284,8 @@ for c in CARDS:
             .replace("{{DESC}}", e(q_desc(c)))
             .replace("{{JSONLD}}", json.dumps(q_jsonld(c), ensure_ascii=False).replace("</", "<\\/"))
             .replace("{{Q}}", e(c["q"])).replace("{{WHO}}", e(c["who"])).replace("{{TOPIC}}", e(topic_name[c["topic"]]))
-            .replace("{{ANSWER}}", c["_answer"]).replace("{{RELATED}}", related or "<li>아직 없습니다.</li>")
+            .replace("{{SRCLINE}}", srcline(c))
+            .replace("{{ANSWER}}", c["_answer"]).replace("{{MORE}}", (f'<section class="more" aria-label="같은 주제의 다른 질문">\n    <h2>{e(topic_name[c["topic"]])}: 다른 질문</h2>\n    <ul>{related}</ul>\n  </section>' if related else ""))
             .replace("{{CHECKED}}", CHECKED))
     if "{{" in page:
         sys.exit(f"[실패] 질문 페이지 {c['id']}: 템플릿 자리표시가 남아 있음")
@@ -365,7 +375,7 @@ llms = [f"# 투석 질문집", "",
         "진료를 대신하지 않으며, 응급 상황에서는 다니는 투석실이나 119에 연락해야 합니다.", "",
         f"- 원문 확인일: {CHECKED}",
         "- 인용 조건: 공공누리 제4유형(출처표시, 상업적 이용금지, 변경금지). 인용할 때 원문 주소를 함께 밝혀 주세요.",
-        "- 질문 제목, 대상 표시, 진료실 질문, '저희가 적은 안내'는 이 사이트가 적은 글이고 나머지는 원문입니다.",
+        "- 질문 제목, 대상 표시, 진료실 질문, '투석 질문집이 적은 안내'는 이 사이트가 적은 글이고 나머지는 원문입니다.",
         "- 지금은 시안이며 아직 의료진 검토를 받지 않았습니다." if DRAFT else "",
         f"- 영어(미국) 판: {SITE}/en/ (미국 NIDDK 원문을 옮긴 별도 내용이며 이 한국어 글의 번역이 아닙니다. 안내: {SITE}/en/llms.txt)",
         "", "## 질문"]

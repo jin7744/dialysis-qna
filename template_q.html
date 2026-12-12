@@ -33,16 +33,13 @@
 <main class="wrap single">
   <nav class="crumb" aria-label="위치"><a href="/">투석 질문집</a> › {{TOPIC}}</nav>
   <h1 class="qh">{{Q}}</h1>
-  <div class="qmeta"><span class="tag"><span class="who">{{WHO}}</span> {{TOPIC}}</span><button type="button" class="print" id="print">진료실에 가져가게 인쇄하기</button></div>
+  <div class="qmeta"><span class="tag"><span class="who">{{WHO}}</span> {{TOPIC}}</span><button type="button" class="print" id="print">이 질문 인쇄하기</button>{{SRCLINE}}</div>
   <article class="answer">{{ANSWER}}
   </article>
-  <section class="more" aria-label="같은 주제의 다른 질문">
-    <h2>{{TOPIC}}: 다른 질문</h2>
-    <ul>{{RELATED}}</ul>
-  </section>
+{{MORE}}
   <p class="back"><a href="/">질문 전체 보기와 검색</a></p>
 </main>
-<nav class="callbar" aria-label="응급 연락"><a class="cnow" href="tel:119">응급이면 119 전화</a><a class="cwarn" href="/">질문 전체 보기</a></nav>
+<nav class="callbar" aria-label="응급 연락"><a class="cnow" href="tel:119">응급이면 119 전화<small>한국 응급전화</small></a><a class="cwarn" href="/#warn">바로 연락해야 하는 증상</a></nav>
 <footer>
   <div class="wrap">
     <h2>원문 출처와 이용 조건</h2>
@@ -55,7 +52,7 @@
 <script>
 (function(){
   var root=document.documentElement, btn=document.getElementById('size'), names=['','보통','크게','아주 크게'];
-  function setSize(n){root.dataset.size=n;btn.textContent='글자 크기: '+names[n];try{localStorage.setItem('size',n)}catch(e){}}
+  function setSize(n){root.dataset.size=n;btn.textContent='글자 크기: '+names[n];btn.setAttribute('aria-label','글자 크기 바꾸기, 지금 '+names[n]);try{localStorage.setItem('size',n)}catch(e){}}
   var saved=null;try{saved=localStorage.getItem('size')}catch(e){}
   setSize(saved&&names[saved]?saved:1);
   btn.addEventListener('click',function(){setSize(root.dataset.size%3+1)});

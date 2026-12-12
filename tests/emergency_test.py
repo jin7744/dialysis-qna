@@ -16,6 +16,7 @@ CASES = [
     ("복통", "contact"), ("배가 아파요", "contact"), ("발열", "contact"), ("열이 나요", "contact"),
     ("커피", None), ("닭가슴살", None), ("숨기다", None), ("119kg", None), ("물", None), ("칼륨 7.0", None),
     ("산정특례", None), ("샤워", None),
+    ("피 안 멈춰요", "119"), ("출혈이 멈추지 않아요", "119"), ("설사가 안 멈춰요", None),
 ]
 
 
@@ -42,6 +43,13 @@ def main():
             bad += not ok
             if not ok:
                 print(f"[틀림] {q!r}: 기대 {want}, 실제 {got}")
+        for q_, cid in [("칼륨?", "potassium"), ("칼륨이 높아요!", "hyperk")]:
+            pg.fill("#q", q_); pg.wait_for_timeout(60)
+            if not pg.locator(f"#{cid}").is_visible():
+                bad += 1; print(f"[틀림] 검색 {q_!r}: #{cid} 안 보임")
+        pg.fill("#q", "칼륨"); pg.wait_for_timeout(60)
+        if "검색 결과" not in (pg.text_content("#count") or ""):
+            bad += 1; print("[틀림] 결과 개수 표시 없음")
         b.close()
     print(f"응급 안내 {len(CASES)}개 중 맞음 {len(CASES) - bad}개" + (f", 페이지 오류 {errs}" if errs else ""))
     sys.exit(1 if bad or errs else 0)

@@ -10,7 +10,7 @@
 <title>Dialysis Questions | Common questions from people on hemodialysis and peritoneal dialysis</title>
 <link rel="canonical" href="{{URL}}">
 {{HREFLANG}}
-<meta name="description" content="Free answers to common dialysis questions, quoted word for word from the U.S. National Institutes of Health (NIDDK), with questions to ask your care team.">
+<meta name="description" content="Free answers to common dialysis questions, quoted word for word from NIDDK, part of the U.S. National Institutes of Health, with questions to ask your care team.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{URL}}">
 <meta property="og:site_name" content="Dialysis Questions">
@@ -34,20 +34,22 @@
 </div></header>
 <div class="safety"><div class="wrap wide"><p><strong>In an emergency, close this site and call 911.</strong> If you suddenly feel very sick, call your dialysis center right away. This site does not replace medical care.</p><p class="draftbar">This is a draft. It has not been reviewed by a doctor or nurse yet.</p></div></div>
 <section class="hero"><div class="wrap wide herogrid"><div class="heromain">
-  <h1>Find answers to your dialysis questions</h1>
-  <p class="lede">Each answer quotes a complete part of a page from the U.S. National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK), without changes. Check the hemodialysis or peritoneal dialysis label under each question. Only your care team can say what is right for you, so we added questions to ask them.</p>
-  <label class="searchlabel" for="q">What do you want to know?</label>
-  <div class="searchbox"><input id="q" type="search" autocomplete="off" placeholder="e.g. potassium, fistula"></div>
+  <h1>Find a dialysis question</h1>
+  <label class="searchlabel" for="q">Type a word you want to know about</label>
+  <div class="searchbox"><input id="q" type="search" autocomplete="off" placeholder="e.g. potassium, fistula" aria-describedby="count"></div>
+  <p class="count" id="count" role="status"></p>
   <p class="urgent" id="urgent" role="alert" hidden>If you have chest pain, trouble breathing, confusion, fainting, or bleeding that will not stop, stop reading and call 911 now.</p>
   <p class="urgent contact" id="contact" role="alert" hidden>If your fistula or graft has lost its buzz, your access or exit site looks infected, your used peritoneal dialysis fluid is cloudy, your belly hurts, or you have a fever, do not wait for your next visit. Call your dialysis center now. If you cannot reach them, call your on-call kidney care team. In an emergency, call 911.</p>
   <p class="numnote" id="numnote" hidden>This site does not judge whether a lab number is OK. Show the number to your care team and ask them.</p>
-  <ul class="trust"><li>NIDDK text quoted word for word</li><li>No ads, no sign-up</li><li>Your search stays on your device</li></ul>
+  <p class="quick"><span>Common searches</span> <button type="button" class="qk">potassium</button> <button type="button" class="qk">fluid</button> <button type="button" class="qk">fistula</button> <button type="button" class="qk">peritonitis</button> <button type="button" class="qk">salt</button></p>
+  <p class="lede">NIDDK text is quoted without changes and shown apart from the notes we wrote. Hemodialysis and peritoneal dialysis can have different answers, so check the label under each question.</p>
   </div>
-  <aside class="waitnot" aria-label="When not to wait">
+  <aside class="waitnot" id="warn" aria-label="When not to wait" tabindex="-1">
     <h2>Do not wait if</h2>
-    <p class="wnow"><b>Call 911 now</b>You have chest pain, trouble breathing, confusion, fainting, or bleeding that will not stop.</p>
-    <p class="wunit"><b>Call your dialysis center now</b>Your fistula or graft has lost its buzz, your used peritoneal dialysis fluid is cloudy, your belly hurts, or you have a fever.</p>
-    <p><a href="#warn" data-topic-link="warn">See questions about signs to call now</a></p>
+    <p class="wnow"><b>Call 911 now (U.S. emergency number)</b>You have chest pain, trouble breathing, confusion, fainting, or bleeding that will not stop.</p>
+    <p class="wunit"><b>Call your dialysis center now</b>Your fistula or graft has lost its buzz, your access or exit site looks infected, your used peritoneal dialysis fluid is cloudy, your belly hurts, or you have a fever.</p>
+    <p class="wlinks">Related</p>
+    <ul class="wlist"><li><a href="/en/q/peritonitis/">Peritonitis signs</a></li><li><a href="/en/q/access_care/">Fistula or graft care</a></li><li><a href="/en/q/pd_hernia/">A new bulge</a></li><li><a href="/en/q/potassium/">Potassium</a></li></ul>
   </aside>
 </div></section>
 <main class="wrap wide browse">
@@ -59,7 +61,7 @@
     </section>
   </div>
 </main>
-<nav class="callbar" aria-label="Emergency contact"><a class="cnow" href="tel:911">Emergency: call 911</a><a class="cwarn" href="#warn" data-topic-link="warn">Signs to call your center now</a></nav>
+<nav class="callbar" aria-label="Emergency contact"><a class="cnow" href="tel:911">Emergency: call 911<small>U.S. emergency number</small></a><a class="cwarn" href="#warn">When to call now</a></nav>
 <footer>
   <div class="wrap wide">
     <h2>About this site <span class="draft">draft</span></h2>
@@ -76,13 +78,13 @@
 <script>
 (function(){
   var root=document.documentElement, btn=document.getElementById('size'), names=['','normal','large','extra large'];
-  function setSize(n){root.dataset.size=n;btn.textContent='Text size: '+names[n];try{localStorage.setItem('size',n)}catch(e){}}
+  function setSize(n){root.dataset.size=n;btn.textContent='Text size: '+names[n];btn.setAttribute('aria-label','Change text size, now '+names[n]);try{localStorage.setItem('size',n)}catch(e){}}
   var saved=null;try{saved=localStorage.getItem('size')}catch(e){}
   setSize(saved&&names[saved]?saved:1);
   btn.addEventListener('click',function(){setSize(root.dataset.size%3+1)});
 
   var cards=[].slice.call(document.querySelectorAll('.qa')), tabs=[].slice.call(document.querySelectorAll('.tab'));
-  var q=document.getElementById('q'), empty=document.getElementById('empty'), numnote=document.getElementById('numnote'), urgent=document.getElementById('urgent'), contact=document.getElementById('contact'), topic='all';
+  var q=document.getElementById('q'), count=document.getElementById('count'), empty=document.getElementById('empty'), numnote=document.getElementById('numnote'), urgent=document.getElementById('urgent'), contact=document.getElementById('contact'), topic='all';
   // Emergency detection: patterns, not single words, so "faint buzz", "emergency kit", "confused about" or "cloudy weather" do not trigger.
   var U_RE=[
     /\b911\b/, /\bmedical emergency\b/, /\b(this|it) is an emergency\b/, /^\s*emergency\s*$/,
@@ -122,12 +124,16 @@
     var shown=match('key'); if(!shown.length) shown=match('search');
     cards.forEach(function(c){c.hidden=shown.indexOf(c)<0});
     empty.hidden=shown.length>0;
+    document.body.classList.toggle('searching',terms.length>0);
+    var tn=tabs.filter(function(x){return x.dataset.topic===topic})[0];
+    count.textContent=terms.length?shown.length+(shown.length===1?' result':' results')+' for \u201c'+q.value.trim()+'\u201d':(topic==='all'?'':shown.length+' questions in \u201c'+tn.textContent+'\u201d');
   }
   q.addEventListener('input',apply);
   document.getElementById('clearq').addEventListener('click',function(){q.value='';apply();q.focus()});
   tabs.forEach(function(t){t.addEventListener('click',function(){
     q.value=''; topic=t.dataset.topic; tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t)}); apply();
   })});
+  [].forEach.call(document.querySelectorAll('.qk'),function(b){b.addEventListener('click',function(){q.value=b.textContent;apply();q.focus()})});
   [].forEach.call(document.querySelectorAll('[data-topic-link]'),function(l){l.addEventListener('click',function(ev){
     var t=tabs.filter(function(x){return x.dataset.topic===l.dataset.topicLink})[0]; if(!t)return; ev.preventDefault();
     q.value=''; t.click(); document.querySelector('.browse').scrollIntoView({block:'start'})})});

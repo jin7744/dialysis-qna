@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://tuseok.kr/en/">
 <link rel="alternate" hreflang="ko-KR" href="https://tuseok.kr/">
 <link rel="alternate" hreflang="en-US" href="https://tuseok.kr/en/">
-<meta name="description" content="Free answers to common dialysis questions, quoted word for word from the U.S. National Institutes of Health (NIDDK), with questions to ask your care team.">
+<meta name="description" content="Free answers to common dialysis questions, quoted word for word from NIDDK, part of the U.S. National Institutes of Health, with questions to ask your care team.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tuseok.kr/en/">
 <meta property="og:site_name" content="Dialysis Questions">
@@ -38,7 +38,7 @@ html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
 a{color:var(--brand);text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{color:var(--brand-dark);text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+:focus-visible{outline:3px solid var(--brand-dark);outline-offset:2px;box-shadow:0 0 0 6px var(--paper);border-radius:4px}
 .wrap{max-width:46rem;margin:0 auto;padding:0 1.1rem}
 .wide{max-width:70rem}
 
@@ -70,6 +70,31 @@ h1{text-wrap:balance;font-weight:800;font-size:1.75rem;line-height:1.3;margin:0 
 .trust li{position:relative;padding-left:1.1rem}
 .trust li::before{content:"";position:absolute;left:0;top:.42em;width:.55rem;height:.3rem;border-left:2px solid var(--brand);border-bottom:2px solid var(--brand);transform:rotate(-45deg)}
 
+body.searching .quick,body.searching .hero .lede{display:none}
+@media (max-width:999px){body.searching .tabs,body.searching .tabhead{display:none}}
+.count{margin:.5rem 0 0;font-weight:600;color:var(--brand-dark);min-height:1.2em}
+.quick{margin:.9rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:.9rem;color:var(--muted)}
+.quick span{margin-right:.2rem}
+.qk{font:600 .92rem var(--sans);color:var(--brand-dark);background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:.35rem .85rem;min-height:44px;cursor:pointer}
+.qk:hover{border-color:var(--brand)}
+.hero .lede{margin:1rem 0 0;font-size:.95rem}
+.waitnot:target{display:block;margin-top:1.2rem}
+.waitnot{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem;font-size:1rem}
+.waitnot h2{font-size:1.05rem;margin:0 0 .7rem}
+.waitnot p{margin:0 0 .8rem;padding-left:.8rem;border-left:6px solid var(--line)}
+.waitnot b{display:block}
+.waitnot .wnow{border-left-color:var(--red)}
+.waitnot .wnow b{color:var(--red)}
+.waitnot .wunit{border-left-color:var(--amber-line)}
+.waitnot .wunit b{color:var(--amber-text)}
+.waitnot .wlinks{border:0;padding:0;margin:0;font-size:.92rem;font-weight:600}
+.wlist{margin:.3rem 0 0;padding-left:1.1rem;font-size:.95rem}
+.wlist li{margin:.15rem 0}
+.qk:active,.tab:active,.print:active{transform:translateY(1px)}
+.note.info{background:var(--tint);border-left-color:var(--muted)}
+.note.info .notelabel{color:var(--muted)}
+.srcline{font-size:.88rem;color:var(--muted);margin:.2rem 0 0;width:100%}
+.callbar small{display:block;font-size:.72rem;font-weight:500;opacity:.9}
 .urgent{margin:.8rem 0 0;padding:.9rem 1rem .9rem 1.1rem;background:var(--red);color:var(--on-dark);border-radius:10px;font-weight:700;border-left:8px solid var(--red-dark)}
 .urgent.contact{background:var(--amber);color:var(--amber-ink);border-left-color:var(--amber-dark)}
 .numnote{margin:.8rem 0 0;padding:.75rem 1rem;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;font-size:.95rem}
@@ -111,7 +136,7 @@ blockquote .fig{font-style:italic;color:var(--muted)}
 .ask h3{font-size:1.02rem;margin:0 0 .4rem}
 .ask ul{margin:0;padding-left:0;list-style:none}
 .ask li{margin:.35rem 0;padding-left:1.6rem;position:relative}
-.ask li::before{content:"";position:absolute;left:0;top:.3em;width:.95rem;height:.95rem;border:2px solid var(--muted);border-radius:3px}
+.ask li::before{content:"";position:absolute;left:.35rem;top:.7em;width:.45rem;height:.45rem;background:var(--brand);border-radius:50%}
 .mine{font-size:.8rem;color:var(--muted);margin:.6rem 0 0}
 
 .crumb{font-size:.9rem;padding:1.3rem 0 0;color:var(--muted)}
@@ -126,11 +151,11 @@ h1.qh{font-size:1.65rem;line-height:1.35;margin:.5rem 0 .6rem}
 .more li{margin:.4rem 0}
 .back{margin:1.6rem 0 2.4rem;font-weight:700}
 
-.callbar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -2px 10px var(--shadow)}
-.callbar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:56px;font-weight:700;text-decoration:none;font-size:.95rem;padding:.4rem .5rem;text-align:center;line-height:1.3}
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;padding-bottom:env(safe-area-inset-bottom);background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -2px 10px var(--shadow)}
+.callbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:3.3rem;font-weight:700;text-decoration:none;font-size:.95rem;padding:.4rem .5rem;text-align:center;line-height:1.3}
 .callbar .cnow{background:var(--red);color:var(--on-dark)}
 .callbar .cwarn{color:var(--ink)}
-body.hasbar{padding-bottom:60px}
+body.hasbar{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}
 
 footer{background:var(--tint);border-top:1px solid var(--line);padding:1.6rem 0 3rem;font-size:.9rem;color:var(--muted)}
 footer h2{font-size:.98rem;color:var(--ink);margin:1.2rem 0 .3rem}
@@ -158,15 +183,8 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 .waitnot{display:none}
 @media (min-width:1000px){
   .herogrid{display:grid;grid-template-columns:minmax(0,1fr) 21rem;gap:2.5rem;align-items:start}
-  .waitnot{display:block;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem;font-size:.95rem}
-  .waitnot h2{font-size:1.05rem;margin:0 0 .7rem}
-  .waitnot p{margin:0 0 .8rem;padding-left:.8rem;border-left:6px solid var(--line)}
-  .waitnot b{display:block}
-  .waitnot .wnow{border-left-color:var(--red)}
-  .waitnot .wnow b{color:var(--red)}
-  .waitnot .wunit{border-left-color:var(--amber-line)}
-  .waitnot .wunit b{color:var(--amber-text)}
-  .waitnot p:last-child{border:0;padding:0;margin:0}
+  .waitnot{display:block}
+  .waitnot:target{margin-top:0}
 }
 @media (prefers-reduced-motion:no-preference){
   .qa summary::after{transition:transform .2s ease}
@@ -174,7 +192,8 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 @media print{
   .top .tools,.hero,.tabs,.callbar,.permalink,.print,.more,.back,footer{display:none!important}
   .safety{background:none;color:var(--ink);border:2px solid var(--ink)}
-  .safety strong{color:var(--ink)}
+  .safety strong,.safety .draftbar{color:var(--ink)}
+  .ask li::before{left:0;top:.3em;width:.95rem;height:.95rem;background:none;border:2px solid var(--ink);border-radius:3px}
   body{font-size:12pt}
   .unit{break-inside:auto}
   a{color:inherit}
@@ -192,20 +211,22 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 </div></header>
 <div class="safety"><div class="wrap wide"><p><strong>In an emergency, close this site and call 911.</strong> If you suddenly feel very sick, call your dialysis center right away. This site does not replace medical care.</p><p class="draftbar">This is a draft. It has not been reviewed by a doctor or nurse yet.</p></div></div>
 <section class="hero"><div class="wrap wide herogrid"><div class="heromain">
-  <h1>Find answers to your dialysis questions</h1>
-  <p class="lede">Each answer quotes a complete part of a page from the U.S. National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK), without changes. Check the hemodialysis or peritoneal dialysis label under each question. Only your care team can say what is right for you, so we added questions to ask them.</p>
-  <label class="searchlabel" for="q">What do you want to know?</label>
-  <div class="searchbox"><input id="q" type="search" autocomplete="off" placeholder="e.g. potassium, fistula"></div>
+  <h1>Find a dialysis question</h1>
+  <label class="searchlabel" for="q">Type a word you want to know about</label>
+  <div class="searchbox"><input id="q" type="search" autocomplete="off" placeholder="e.g. potassium, fistula" aria-describedby="count"></div>
+  <p class="count" id="count" role="status"></p>
   <p class="urgent" id="urgent" role="alert" hidden>If you have chest pain, trouble breathing, confusion, fainting, or bleeding that will not stop, stop reading and call 911 now.</p>
   <p class="urgent contact" id="contact" role="alert" hidden>If your fistula or graft has lost its buzz, your access or exit site looks infected, your used peritoneal dialysis fluid is cloudy, your belly hurts, or you have a fever, do not wait for your next visit. Call your dialysis center now. If you cannot reach them, call your on-call kidney care team. In an emergency, call 911.</p>
   <p class="numnote" id="numnote" hidden>This site does not judge whether a lab number is OK. Show the number to your care team and ask them.</p>
-  <ul class="trust"><li>NIDDK text quoted word for word</li><li>No ads, no sign-up</li><li>Your search stays on your device</li></ul>
+  <p class="quick"><span>Common searches</span> <button type="button" class="qk">potassium</button> <button type="button" class="qk">fluid</button> <button type="button" class="qk">fistula</button> <button type="button" class="qk">peritonitis</button> <button type="button" class="qk">salt</button></p>
+  <p class="lede">NIDDK text is quoted without changes and shown apart from the notes we wrote. Hemodialysis and peritoneal dialysis can have different answers, so check the label under each question.</p>
   </div>
-  <aside class="waitnot" aria-label="When not to wait">
+  <aside class="waitnot" id="warn" aria-label="When not to wait" tabindex="-1">
     <h2>Do not wait if</h2>
-    <p class="wnow"><b>Call 911 now</b>You have chest pain, trouble breathing, confusion, fainting, or bleeding that will not stop.</p>
-    <p class="wunit"><b>Call your dialysis center now</b>Your fistula or graft has lost its buzz, your used peritoneal dialysis fluid is cloudy, your belly hurts, or you have a fever.</p>
-    <p><a href="#warn" data-topic-link="warn">See questions about signs to call now</a></p>
+    <p class="wnow"><b>Call 911 now (U.S. emergency number)</b>You have chest pain, trouble breathing, confusion, fainting, or bleeding that will not stop.</p>
+    <p class="wunit"><b>Call your dialysis center now</b>Your fistula or graft has lost its buzz, your access or exit site looks infected, your used peritoneal dialysis fluid is cloudy, your belly hurts, or you have a fever.</p>
+    <p class="wlinks">Related</p>
+    <ul class="wlist"><li><a href="/en/q/peritonitis/">Peritonitis signs</a></li><li><a href="/en/q/access_care/">Fistula or graft care</a></li><li><a href="/en/q/pd_hernia/">A new bulge</a></li><li><a href="/en/q/potassium/">Potassium</a></li></ul>
   </aside>
 </div></section>
 <main class="wrap wide browse">
@@ -217,8 +238,8 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 <details class="qa" id="peritonitis" data-topic="warn" data-key="My used dialysis solution is cloudy, my belly hurts, or I have a fever. peritonitis infection cloudy fluid belly pain abdominal fever nausea vomiting exit site antibiotics Peritoneal dialysis pd peritoneal" data-search="My used dialysis solution is cloudy, my belly hurts, or I have a fever. peritonitis infection cloudy fluid belly pain abdominal fever nausea vomiting exit site antibiotics Infection One of the most serious problems related to peritoneal dialysis is infection. You can get an infection of the skin around your catheter exit site or you can develop peritonitis, an infection in the fluid in your belly. Bacteria can enter your body through your catheter as you connect or disconnect it from the bags. Seek immediate care if you have signs of infection Signs of an exit site infection include redness, pus, swelling or bulging, and tenderness or pain at the exit site. Health care professionals treat infections at the exit site with antibiotics. Peritonitis may cause pain in the abdomen fever nausea or vomiting redness or pain around your catheter unusual color or cloudiness in used dialysis solution the catheter cuff to push out from your body—the cuff is the part of the catheter that holds it in place Health care professionals treat peritonitis with antibiotics. Antibiotics are added to the dialysis solution that you can usually take at home. Quick treatment may prevent additional problems.">
   <summary><span class="qtext">My used dialysis solution is cloudy, my belly hurts, or I have a fever.</span><span class="tag"><span class="who">Peritoneal dialysis</span> Call your care team now</span></summary>
   <div class="answer">
-    <p class="note"><span class="notelabel">Our note</span> If your used dialysis fluid is cloudy, you have belly pain or a fever, or you think you have an infection, call your peritoneal dialysis center now, day or night.</p>
-    <p class="voice">Quoted from NIDDK without changes</p>
+    <p class="note"><span class="notelabel">Our note (not yet reviewed by a clinician)</span> If your used dialysis fluid is cloudy, you have belly pain or a fever, or you think you have an infection, call your peritoneal dialysis center now, day or night.</p>
+    <p class="voice">Quoted without changes from NIDDK</p>
     <figure class="unit" data-src="pd">
       <blockquote lang="en">
 <p><b>Infection</b></p>
@@ -250,7 +271,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 <details class="qa" id="water" data-topic="food" data-key="Why might I need to limit fluids on hemodialysis? water fluid liquid drink thirst swelling weight gain blood pressure breathe Hemodialysis hd hemo" data-search="Why might I need to limit fluids on hemodialysis? water fluid liquid drink thirst swelling weight gain blood pressure breathe Why is it important to keep track of how much liquid I eat or drink? You may feel better if you keep track of and limit how much liquid you eat and drink. Excess fluid can build up in your body and may cause swelling and weight gain between dialysis sessions changes in your blood pressure your heart to work harder, which can lead to serious heart trouble a buildup of fluid in your lungs, making it hard for you to breathe Hemodialysis removes extra fluid from your body. However, hemodialysis can remove only so much fluid at a time safely. If you come to your hemodialysis with too much fluid in your body, your treatment may make you feel ill. You may get muscle cramps or have a sudden drop in blood pressure that causes you to feel dizzy or sick to your stomach. Your health care provider can help you figure out how much liquid is right for you. One way to limit how much liquid you have is to limit the salt in the foods you eat. Salt makes you thirsty, so you drink more. Avoid salty foods such as chips and pretzels. Your renal dietitian will give you other tips to help you limit how much liquid you consume while making sure you don’t feel too thirsty.">
   <summary><span class="qtext">Why might I need to limit fluids on hemodialysis?</span><span class="tag"><span class="who">Hemodialysis</span> Food and fluids</span></summary>
   <div class="answer">
-    <p class="voice">Quoted from NIDDK without changes</p>
+    <p class="voice">Quoted without changes from NIDDK</p>
     <figure class="unit" data-src="hdfood">
       <blockquote lang="en">
 <p><b>Why is it important to keep track of how much liquid I eat or drink?</b></p>
@@ -280,7 +301,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 <details class="qa" id="dryweight" data-topic="food" data-key="What does “dry weight” mean on hemodialysis? dry weight target weight fluid removal Hemodialysis hd hemo" data-search="What does “dry weight” mean on hemodialysis? dry weight target weight fluid removal What is my dry weight? Your dry weight is your weight after a hemodialysis session has removed all extra fluid from your body. Controlling your liquid intake helps you stay at your proper dry weight. If you let too much fluid build up between sessions, it is harder to achieve your dry weight. Your health care provider can help you figure out what dry weight is right for you. My dry weight goal: _____________.">
   <summary><span class="qtext">What does “dry weight” mean on hemodialysis?</span><span class="tag"><span class="who">Hemodialysis</span> Food and fluids</span></summary>
   <div class="answer">
-    <p class="voice">Quoted from NIDDK without changes</p>
+    <p class="voice">Quoted without changes from NIDDK</p>
     <figure class="unit" data-src="hdfood">
       <blockquote lang="en">
 <p><b>What is my dry weight?</b></p>
@@ -301,8 +322,8 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 <details class="qa" id="potassium" data-topic="food" data-key="What should I know about limiting potassium on hemodialysis? potassium banana avocado potato fruit vegetable heart Hemodialysis hd hemo" data-search="What should I know about limiting potassium on hemodialysis? potassium banana avocado potato fruit vegetable heart What do I need to know about potassium? Healthy kidneys keep the right amount of potassium in your blood to keep your heart beating at a steady pace. Potassium levels can rise between hemodialysis sessions and affect your heartbeat. Eating too much potassium can be dangerous to your heart and may even cause death. To control potassium levels, limit potassium-rich foods such as avocados, bananas, kiwis, and dried fruit. Choose fruits and vegetables that are lower in potassium. Have very small portions of foods that are higher in potassium, such as one or two cherry tomatoes on a salad or a few raisins in your oatmeal. You can remove some of the potassium from potatoes by dicing or shredding them and then boiling them in a full pot of water. To remove some of the potassium from potatoes: Dice potatoes into small pieces. Or, grate potatoes into shreds. And then boil potatoes in a full pot of water. Your renal dietitian will give you more specific information about the potassium content of foods.">
   <summary><span class="qtext">What should I know about limiting potassium on hemodialysis?</span><span class="tag"><span class="who">Hemodialysis</span> Food and fluids</span></summary>
   <div class="answer">
-    <p class="note"><span class="notelabel">Our note</span> If you have chest pain, trouble breathing, or an irregular heartbeat, call 911 now. If your care team tells you your potassium is high, contact them right away. Ask your renal dietitian how much potassium is right for you.</p>
-    <p class="voice">Quoted from NIDDK without changes</p>
+    <p class="note"><span class="notelabel">Our note (not yet reviewed by a clinician)</span> If you have chest pain, trouble breathing, or an irregular heartbeat, call 911 now. If your care team tells you your potassium is high, contact them right away. Ask your renal dietitian how much potassium is right for you.</p>
+    <p class="voice">Quoted without changes from NIDDK</p>
     <figure class="unit" data-src="hdfood">
       <blockquote lang="en">
 <p><b>What do I need to know about potassium?</b></p>
@@ -329,8 +350,8 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 <details class="qa" id="phosphorus" data-topic="food" data-key="Why do I have to watch phosphorus? phosphorus phosphate binder bones itch calcium dairy Hemodialysis hd hemo" data-search="Why do I have to watch phosphorus? phosphorus phosphate binder bones itch calcium dairy What do I need to know about phosphorus? Too much phosphorus in your blood pulls calcium from your bones. Losing calcium may make your bones weak and likely to break. Also, too much phosphorus may make your skin itch. Limiting phosphorus can be hard because foods that contain phosphorus, such as meat and milk, also contain the protein you need. You should be careful to eat enough protein; however, not so much that you get too much phosphorus. Processed and packaged foods contain especially high levels of phosphorus. You can also find phosphorus naturally in foods such as poultry, fish, nuts, peanut butter, beans, cola, tea, and dairy products. Usually, people on hemodialysis should only have a 1/2 cup of milk per day. Your renal dietitian will give you more specific information about phosphorus. You may need to take a phosphate binder such as sevelamer (Renvela), calcium acetate (PhosLo), lanthanum carbonate (Fosrenol), or calcium carbonate to control the phosphorus in your blood between hemodialysis sessions. These medicines act like plastic bags with zip tops. The phosphorus binder “seals” the phosphorus from food and moves it out through stool so the phosphorous does not enter the bloodstream.">
   <summary><span class="qtext">Why do I have to watch phosphorus?</span><span class="tag"><span class="who">Hemodialysis</span> Food and fluids</span></summary>
   <div class="answer">
-    <p class="note"><span class="notelabel">Our note</span> Ask your dialysis care team whether you need a phosphate binder and which one is right for you. Ask your renal dietitian how much dairy fits your eating plan.</p>
-    <p class="voice">Quoted from NIDDK without changes</p>
+    <p class="note"><span class="notelabel">Our note (not yet reviewed by a clinician)</span> Ask your dialysis care team whether you need a phosphate binder and which one is right for you. Ask your renal dietitian how much dairy fits your eating plan.</p>
+    <p class="voice">Quoted without changes from NIDDK</p>
     <figure class="unit" data-src="hdfood">
       <blockquote lang="en">
 <p><b>What do I need to know about phosphorus?</b></p>
@@ -351,7 +372,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 <details class="qa" id="protein" data-topic="food" data-key="What are some protein foods for people on hemodialysis? protein meat chicken fish eggs milk Hemodialysis hd hemo" data-search="What are some protein foods for people on hemodialysis? protein meat chicken fish eggs milk What do I need to know about protein? Renal dietitians encourage most people on hemodialysis to eat high-quality protein because it produces less waste for removal during dialysis. High-quality protein comes from meat, poultry, fish, and eggs. Avoid processed meats such as hot dogs and canned chili, which have high amounts of sodium and phosphorus. Renal dietitians encourage most people on hemodialysis to eat high-quality protein.">
   <summary><span class="qtext">What are some protein foods for people on hemodialysis?</span><span class="tag"><span class="who">Hemodialysis</span> Food and fluids</span></summary>
   <div class="answer">
-    <p class="voice">Quoted from NIDDK without changes</p>
+    <p class="voice">Quoted without changes from NIDDK</p>
     <figure class="unit" data-src="hdfood">
       <blockquote lang="en">
 <p><b>What do I need to know about protein?</b></p>
@@ -372,7 +393,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 <details class="qa" id="salt" data-topic="food" data-key="Why should I eat less salt (sodium)? salt sodium thirst canned frozen fast food salt substitute spices Hemodialysis hd hemo" data-search="Why should I eat less salt (sodium)? salt sodium thirst canned frozen fast food salt substitute spices What do I need to know about sodium? Sodium is a part of salt. Sodium is found in many canned, packaged, frozen, and fast foods. Sodium is also found in many condiments, seasonings, and meats. Too much sodium makes you thirsty, which makes you drink more liquid. Try to eat fresh, naturally low-sodium foods. Look for products labeled “low sodium,” especially in canned and frozen foods. Do not use salt substitutes because they contain potassium. Talk with your renal dietitian about spices you can use to flavor your food. Your renal dietitian can help you find spice blends without sodium or potassium. Talk with your renal dietitian about spices you can use to flavor your food.">
   <summary><span class="qtext">Why should I eat less salt (sodium)?</span><span class="tag"><span class="who">Hemodialysis</span> Food and fluids</span></summary>
   <div class="answer">
-    <p class="voice">Quoted from NIDDK without changes</p>
+    <p class="voice">Quoted without changes from NIDDK</p>
     <figure class="unit" data-src="hdfood">
       <blockquote lang="en">
 <p><b>What do I need to know about sodium?</b></p>
@@ -395,7 +416,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 <details class="qa" id="pd_diet" data-topic="pd" data-key="Do I need to change what I eat on peritoneal dialysis? peritoneal diet food eating plan protein sodium phosphorus potassium Peritoneal dialysis pd peritoneal" data-search="Do I need to change what I eat on peritoneal dialysis? peritoneal diet food eating plan protein sodium phosphorus potassium Make changes to what you eat and drink If you’re on peritoneal dialysis, you may need to limit sodium phosphorus calories in your eating plan You may also need to watch how much liquid you drink and eat. Your dietitian will help you determine how much liquid you need to consume each day. add protein to your diet because peritoneal dialysis removes protein. choose foods with the right amount of potassium. take supplements made for people with kidney failure. Eating the right foods can help you feel better while you’re on peritoneal dialysis. Talk with your dialysis center’s dietitian to find a meal plan that works for you.">
   <summary><span class="qtext">Do I need to change what I eat on peritoneal dialysis?</span><span class="tag"><span class="who">Peritoneal dialysis</span> Peritoneal dialysis</span></summary>
   <div class="answer">
-    <p class="voice">Quoted from NIDDK without changes</p>
+    <p class="voice">Quoted without changes from NIDDK</p>
     <figure class="unit" data-src="pd">
       <blockquote lang="en">
 <p><b>Make changes to what you eat and drink</b></p>
@@ -428,8 +449,8 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 <details class="qa" id="exitsite" data-topic="pd" data-key="How do I take care of my catheter exit site? exit site catheter clean infection wash hands mask supplies Peritoneal dialysis pd peritoneal" data-search="How do I take care of my catheter exit site? exit site catheter clean infection wash hands mask supplies Take care of your exit site, supplies, and catheter to prevent infections Your health care team will show you how to keep your catheter clean to prevent infections. Here are some general rules: Store your supplies in a cool, clean, dry place. Inspect each bag of solution for signs of contamination, such as cloudiness, before you use it. Find a clean, dry, well-lit space to perform your exchanges. Wash your hands every time you need to handle your catheter. Clean your skin where your catheter enters your body every day, as instructed by your health care team. Wear a surgical mask when performing exchanges. Wash your hands before you handle your catheter.">
   <summary><span class="qtext">How do I take care of my catheter exit site?</span><span class="tag"><span class="who">Peritoneal dialysis</span> Peritoneal dialysis</span></summary>
   <div class="answer">
-    <p class="note"><span class="notelabel">Our note</span> If your catheter was recently placed, ask your PD nurse when and how to begin exit-site care.</p>
-    <p class="voice">Quoted from NIDDK without changes</p>
+    <p class="note"><span class="notelabel">Our note (not yet reviewed by a clinician)</span> If your catheter was recently placed, ask your PD nurse when and how to begin exit-site care.</p>
+    <p class="voice">Quoted without changes from NIDDK</p>
     <figure class="unit" data-src="pd">
       <blockquote lang="en">
 <p><b>Take care of your exit site, supplies, and catheter to prevent infections</b></p>
@@ -458,7 +479,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 <details class="qa" id="pd_daily" data-topic="pd" data-key="How do manual (CAPD) and automated peritoneal dialysis fit into my day? daily routine schedule exchanges work capd cycler Peritoneal dialysis pd peritoneal" data-search="How do manual (CAPD) and automated peritoneal dialysis fit into my day? daily routine schedule exchanges work capd cycler Daily routine Your schedule will change as you work your dialysis exchanges into your routine. If you do CAPD during the day, you have some control over when you do the exchanges. However, you’ll still need to stop your normal activities and take about 30 minutes to perform an exchange. If you do automated peritoneal dialysis, you’ll have to set up your cycler every night.">
   <summary><span class="qtext">How do manual (CAPD) and automated peritoneal dialysis fit into my day?</span><span class="tag"><span class="who">Peritoneal dialysis</span> Peritoneal dialysis</span></summary>
   <div class="answer">
-    <p class="voice">Quoted from NIDDK without changes</p>
+    <p class="voice">Quoted without changes from NIDDK</p>
     <figure class="unit" data-src="pd">
       <blockquote lang="en">
 <p><b>Daily routine</b></p>
@@ -478,7 +499,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 <details class="qa" id="pd_exercise" data-topic="pd" data-key="Can I exercise on peritoneal dialysis? exercise sports physical activity Peritoneal dialysis pd peritoneal" data-search="Can I exercise on peritoneal dialysis? exercise sports physical activity Physical activity You may need to limit some physical activities when your belly is full of dialysis solution. You may still be active and play sports, but you should discuss your activities with your health care team.">
   <summary><span class="qtext">Can I exercise on peritoneal dialysis?</span><span class="tag"><span class="who">Peritoneal dialysis</span> Peritoneal dialysis</span></summary>
   <div class="answer">
-    <p class="voice">Quoted from NIDDK without changes</p>
+    <p class="voice">Quoted without changes from NIDDK</p>
     <figure class="unit" data-src="pd">
       <blockquote lang="en">
 <p><b>Physical activity</b></p>
@@ -498,8 +519,8 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 <details class="qa" id="pd_hernia" data-topic="pd" data-key="There is a bulge near my belly button or groin. hernia bulge belly button groin lump swelling Peritoneal dialysis pd peritoneal" data-search="There is a bulge near my belly button or groin. hernia bulge belly button groin lump swelling Hernia A hernia is an area of weakness in your abdominal muscle. Peritoneal dialysis increases your risk for a hernia for a couple of reasons. First, you have an opening in your muscle for your catheter. Second, the weight of the dialysis solution within your belly puts pressure on your muscle. Hernias can occur near your belly button, near the exit site, or in your groin. If you have a swelling or new lump in your groin or belly, talk with your health care professional.">
   <summary><span class="qtext">There is a bulge near my belly button or groin.</span><span class="tag"><span class="who">Peritoneal dialysis</span> Peritoneal dialysis</span></summary>
   <div class="answer">
-    <p class="note"><span class="notelabel">Our note</span> If the bulge comes with sudden or severe pain or vomiting, call 911 now. For a new bulge, call your PD care team right away.</p>
-    <p class="voice">Quoted from NIDDK without changes</p>
+    <p class="note"><span class="notelabel">Our note (not yet reviewed by a clinician)</span> If the bulge comes with sudden or severe pain or vomiting, call 911 now. For a new bulge, call your PD care team right away.</p>
+    <p class="voice">Quoted without changes from NIDDK</p>
     <figure class="unit" data-src="pd">
       <blockquote lang="en">
 <p><b>Hernia</b></p>
@@ -520,7 +541,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 <details class="qa" id="pd_weight" data-topic="pd" data-key="How can dextrose in peritoneal dialysis fluid affect my weight? weight gain dextrose sugar calories Peritoneal dialysis pd peritoneal" data-search="How can dextrose in peritoneal dialysis fluid affect my weight? weight gain dextrose sugar calories What do I need to know about calories? All foods provide energy measured in calories. Some foods, such as oily and sugary foods, are high in calories. Your body can absorb the dextrose from your dialysis solution, which can increase your calorie intake. Taking in more calories than you use can make you gain weight over time. You may find that you need to take in fewer calories to prevent weight gain. Your dietitian can help you create and follow an eating plan to stay at a healthy weight. Read about food portions.">
   <summary><span class="qtext">How can dextrose in peritoneal dialysis fluid affect my weight?</span><span class="tag"><span class="who">Peritoneal dialysis</span> Peritoneal dialysis</span></summary>
   <div class="answer">
-    <p class="voice">Quoted from NIDDK without changes</p>
+    <p class="voice">Quoted without changes from NIDDK</p>
     <figure class="unit" data-src="pdfood">
       <blockquote lang="en">
 <p><b>What do I need to know about calories?</b></p>
@@ -541,8 +562,8 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 <details class="qa" id="prearm" data-topic="access" data-key="Before access surgery, how do I protect the veins in my arm? veins arm blood draw iv protect before Preparing for dialysis " data-search="Before access surgery, how do I protect the veins in my arm? veins arm blood draw iv protect before Take care of the blood vessels in your arms It’s important for you to protect the veins in your arm prior to starting dialysis. If you have kidney disease, remind health care providers to draw blood and insert IV lines only in veins below your wrist; for example, ask them to use a vein in the back of your hand. If an arm vein is damaged by an IV line or by repeated blood draws, that vein may not be able to be used for dialysis. Watch this video describing how to take care of the blood vessels in your arms in case you need dialysis.">
   <summary><span class="qtext">Before access surgery, how do I protect the veins in my arm?</span><span class="tag"><span class="who">Preparing for dialysis</span> Hemodialysis access</span></summary>
   <div class="answer">
-    <p class="note"><span class="notelabel">Our note</span> Ask your kidney care team which veins to protect and where blood draws or IVs should go.</p>
-    <p class="voice">Quoted from NIDDK without changes</p>
+    <p class="note"><span class="notelabel">Our note (not yet reviewed by a clinician)</span> Ask your kidney care team which veins to protect and where blood draws or IVs should go.</p>
+    <p class="voice">Quoted without changes from NIDDK</p>
     <figure class="unit" data-src="hd">
       <blockquote lang="en">
 <p><b>Take care of the blood vessels in your arms</b></p>
@@ -563,8 +584,8 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 <details class="qa" id="access" data-topic="access" data-key="What is the difference between a fistula, a graft, and a catheter? fistula graft catheter vascular access surgery Hemodialysis hd hemo" data-search="What is the difference between a fistula, a graft, and a catheter? fistula graft catheter vascular access surgery Vascular access surgery One important step before starting hemodialysis treatment is having minor surgery to create a vascular access. Your vascular access will be your lifeline through which you’ll connect to the dialyzer. Dialysis moves blood through the filter at a high rate. Blood flow is very strong. The machine withdraws and returns almost a pint of blood to your body every minute. The access will be the place on your body where you insert needles to allow your blood to flow from and return to your body at a high rate during dialysis. Three types of vascular access exist an arteriovenous (AV) fistula an AV graft a catheter Work closely with your nephrologist and vascular surgeon—a surgeon who works with blood vessels—to make sure the access is in place in plenty of time. Healing may take several months. The goal is for your access to be ready for use when you are ready for dialysis. Watch a video of a doctor explaining vascular access. The surgeon connects an artery to a vein to create an AV fistula. AV fistula The best type of long-term access is an AV fistula. A surgeon connects an artery to a vein, usually in your arm, to create an AV fistula. An artery is a blood vessel that carries blood away from your heart. A vein is a blood vessel that carries blood back toward your heart. When the surgeon connects an artery to a vein, the vein grows wider and thicker, making it easier to place the needles for dialysis. The AV fistula also has a large diameter that allows your blood to flow out and back into your body quickly. The goal is to allow high blood flow so that the largest amount of blood can pass through the dialyzer. The AV fistula is a blood vessel made wider and stronger by a surgeon to handle the needles that allow blood to flow out to and return from a dialysis machine. The AV fistula is considered the best option because it provides highest blood flow for dialysis is less likely to become infected or clot lasts longer Most people can go home after outpatient surgery. You will get local anesthesia to numb the area where the vascular surgeon creates the AV fistula. Depending on your situation, you may get general anesthesia and not be awake during the procedure. Watch a video about why the fistula is the best access option. AV graft If problems with your veins prevent you from having an AV fistula, you may need an AV graft instead. To create an AV graft, your surgeon uses a man-made tube to connect an artery to a vein. You can use an AV graft for dialysis soon after surgery. However, you’re more likely to have problems with infection and blood clots. Repeated blood clots can block the flow of blood through the graft and make it hard or impossible to have dialysis. An AV graft uses a synthetic tube to connect an artery and a vein for hemodialysis. Catheter for temporary access If your kidney disease has progressed quickly, or you have not had a vascular access placed before you need dialysis, you may need a venous catheter—a small, soft tube inserted into a vein in your neck, chest, or leg near the groin—as a temporary access. A nephrologist or an interventional radiologist—a doctor who uses medical imaging equipment to perform surgery—places the venous catheter while you’re in a hospital or at an outpatient clinic. You’ll receive local anesthesia and medicine to keep you calm and relaxed during the procedure. Watch a video about problems with catheters.">
   <summary><span class="qtext">What is the difference between a fistula, a graft, and a catheter?</span><span class="tag"><span class="who">Hemodialysis</span> Hemodialysis access</span></summary>
   <div class="answer">
-    <p class="note"><span class="notelabel">Our note</span> If your access is bleeding heavily or the bleeding will not stop, call 911 now. If the buzzing or vibration in your fistula or graft stops or becomes much weaker, call your dialysis center right away. Ask your kidney care team which type of access fits your treatment plan.</p>
-    <p class="voice">Quoted from NIDDK without changes</p>
+    <p class="note"><span class="notelabel">Our note (not yet reviewed by a clinician)</span> If your access is bleeding heavily or the bleeding will not stop, call 911 now. If the buzzing or vibration in your fistula or graft stops or becomes much weaker, call your dialysis center right away. Ask your kidney care team which type of access fits your treatment plan.</p>
+    <p class="voice">Quoted without changes from NIDDK</p>
     <figure class="unit" data-src="hd">
       <blockquote lang="en">
 <p><b>Vascular access surgery</b></p>
@@ -610,8 +631,8 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 <details class="qa" id="access_care" data-topic="access" data-key="How do I care for my fistula or graft each day? access care wash infection vibration thrill buzz fistula graft Hemodialysis: fistula or graft hd hemo" data-search="How do I care for my fistula or graft each day? access care wash infection vibration thrill buzz fistula graft Take care of your access Your access is your lifeline. You will need to protect your access. Wash the area around your access with soap and warm water every day. Check the area for signs of infection, such as warmth or redness. When blood is flowing through your access and your access is working well, you can feel a vibration over the area. Let your dialysis center know if you can’t feel the vibration.">
   <summary><span class="qtext">How do I care for my fistula or graft each day?</span><span class="tag"><span class="who">Hemodialysis: fistula or graft</span> Hemodialysis access</span></summary>
   <div class="answer">
-    <p class="note"><span class="notelabel">Our note</span> If your access is bleeding heavily or the bleeding will not stop, call 911 now. If the buzzing or vibration in your fistula or graft stops or becomes much weaker, call your dialysis center right away. If you have a catheter, ask your dialysis center how to care for it; it needs different care.</p>
-    <p class="voice">Quoted from NIDDK without changes</p>
+    <p class="note"><span class="notelabel">Our note (not yet reviewed by a clinician)</span> If your access is bleeding heavily or the bleeding will not stop, call 911 now. If the buzzing or vibration in your fistula or graft stops or becomes much weaker, call your dialysis center right away. If you have a catheter, ask your dialysis center how to care for it; it needs different care.</p>
+    <p class="voice">Quoted without changes from NIDDK</p>
     <figure class="unit" data-src="hd">
       <blockquote lang="en">
 <p><b>Take care of your access</b></p>
@@ -631,7 +652,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 <details class="qa" id="forever" data-topic="life" data-key="Does dialysis cure chronic kidney failure? cure transplant chronic Chronic kidney failure " data-search="Does dialysis cure chronic kidney failure? cure transplant chronic Does dialysis cure kidney failure? No. Even when very well done, dialysis only replaces part of your kidney function. Hemodialysis and peritoneal dialysis allow people with kidney failure to feel better and continue doing the things they enjoy, but neither replaces all of the jobs that healthy kidneys do. Over the years, kidney disease can cause other problems, such as heart disease, bone disease, arthritis, nerve damage, infertility, and malnutrition. These problems won’t go away with dialysis; however, doctors now have new and better ways to prevent or treat them. You should discuss these problems and their treatments with your doctor. Watch a video of a doctor describing hemodialysis and peritoneal dialysis.">
   <summary><span class="qtext">Does dialysis cure chronic kidney failure?</span><span class="tag"><span class="who">Chronic kidney failure</span> Living with dialysis</span></summary>
   <div class="answer">
-    <p class="voice">Quoted from NIDDK without changes</p>
+    <p class="voice">Quoted without changes from NIDDK</p>
     <figure class="unit" data-src="choose">
       <blockquote lang="en">
 <p><b>Does dialysis cure kidney failure?</b></p>
@@ -652,8 +673,8 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 <details class="qa" id="start" data-topic="life" data-key="When might someone with chronic kidney disease start dialysis? start begin when gfr kidney function symptoms Preparing for dialysis " data-search="When might someone with chronic kidney disease start dialysis? start begin when gfr kidney function symptoms When do I have to start dialysis? For most people, the need for dialysis comes on slowly. Symptoms, such as losing your desire to eat and losing muscle, may begin so slowly that you don’t notice them. Many people start dialysis when their kidney function (glomerular filtration rate) is between 5 and 10. When kidney function is this low, you may have symptoms from kidney failure and starting dialysis may help relieve them. Starting dialysis can help you regain your appetite and maintain your strength, which is harder to rebuild than it is to retain. Your health care provider can help you decide the best time to begin treatment.">
   <summary><span class="qtext">When might someone with chronic kidney disease start dialysis?</span><span class="tag"><span class="who">Preparing for dialysis</span> Living with dialysis</span></summary>
   <div class="answer">
-    <p class="note"><span class="notelabel">Our note</span> Ask your kidney care team when to start dialysis based on your symptoms, test results, and preferences.</p>
-    <p class="voice">Quoted from NIDDK without changes</p>
+    <p class="note"><span class="notelabel">Our note (not yet reviewed by a clinician)</span> Ask your kidney care team when to start dialysis based on your symptoms, test results, and preferences.</p>
+    <p class="voice">Quoted without changes from NIDDK</p>
     <figure class="unit" data-src="choose">
       <blockquote lang="en">
 <p><b>When do I have to start dialysis?</b></p>
@@ -672,7 +693,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
     </section>
   </div>
 </main>
-<nav class="callbar" aria-label="Emergency contact"><a class="cnow" href="tel:911">Emergency: call 911</a><a class="cwarn" href="#warn" data-topic-link="warn">Signs to call your center now</a></nav>
+<nav class="callbar" aria-label="Emergency contact"><a class="cnow" href="tel:911">Emergency: call 911<small>U.S. emergency number</small></a><a class="cwarn" href="#warn">When to call now</a></nav>
 <footer>
   <div class="wrap wide">
     <h2>About this site <span class="draft">draft</span></h2>
@@ -689,13 +710,13 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 <script>
 (function(){
   var root=document.documentElement, btn=document.getElementById('size'), names=['','normal','large','extra large'];
-  function setSize(n){root.dataset.size=n;btn.textContent='Text size: '+names[n];try{localStorage.setItem('size',n)}catch(e){}}
+  function setSize(n){root.dataset.size=n;btn.textContent='Text size: '+names[n];btn.setAttribute('aria-label','Change text size, now '+names[n]);try{localStorage.setItem('size',n)}catch(e){}}
   var saved=null;try{saved=localStorage.getItem('size')}catch(e){}
   setSize(saved&&names[saved]?saved:1);
   btn.addEventListener('click',function(){setSize(root.dataset.size%3+1)});
 
   var cards=[].slice.call(document.querySelectorAll('.qa')), tabs=[].slice.call(document.querySelectorAll('.tab'));
-  var q=document.getElementById('q'), empty=document.getElementById('empty'), numnote=document.getElementById('numnote'), urgent=document.getElementById('urgent'), contact=document.getElementById('contact'), topic='all';
+  var q=document.getElementById('q'), count=document.getElementById('count'), empty=document.getElementById('empty'), numnote=document.getElementById('numnote'), urgent=document.getElementById('urgent'), contact=document.getElementById('contact'), topic='all';
   // Emergency detection: patterns, not single words, so "faint buzz", "emergency kit", "confused about" or "cloudy weather" do not trigger.
   var U_RE=[
     /\b911\b/, /\bmedical emergency\b/, /\b(this|it) is an emergency\b/, /^\s*emergency\s*$/,
@@ -735,12 +756,16 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
     var shown=match('key'); if(!shown.length) shown=match('search');
     cards.forEach(function(c){c.hidden=shown.indexOf(c)<0});
     empty.hidden=shown.length>0;
+    document.body.classList.toggle('searching',terms.length>0);
+    var tn=tabs.filter(function(x){return x.dataset.topic===topic})[0];
+    count.textContent=terms.length?shown.length+(shown.length===1?' result':' results')+' for \u201c'+q.value.trim()+'\u201d':(topic==='all'?'':shown.length+' questions in \u201c'+tn.textContent+'\u201d');
   }
   q.addEventListener('input',apply);
   document.getElementById('clearq').addEventListener('click',function(){q.value='';apply();q.focus()});
   tabs.forEach(function(t){t.addEventListener('click',function(){
     q.value=''; topic=t.dataset.topic; tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t)}); apply();
   })});
+  [].forEach.call(document.querySelectorAll('.qk'),function(b){b.addEventListener('click',function(){q.value=b.textContent;apply();q.focus()})});
   [].forEach.call(document.querySelectorAll('[data-topic-link]'),function(l){l.addEventListener('click',function(ev){
     var t=tabs.filter(function(x){return x.dataset.topic===l.dataset.topicLink})[0]; if(!t)return; ev.preventDefault();
     q.value=''; t.click(); document.querySelector('.browse').scrollIntoView({block:'start'})})});

@@ -75,6 +75,7 @@ def main():
             if pg.locator("#numnote").is_visible() != want:
                 bad += 1; print(f"[WRONG] number note for {q!r}: expected {want}")
         # topic tab with a query left in the box must show that topic
+        pg.set_viewport_size({"width": 1280, "height": 900})  # on phones the topic list is hidden while searching
         pg.fill("#q", "salt"); pg.click("button.tab[data-topic='warn']"); pg.wait_for_timeout(60); total += 1
         if pg.locator("#peritonitis").is_visible() is False or pg.input_value("#q") != "":
             bad += 1; print("[WRONG] topic tab does not clear the search")

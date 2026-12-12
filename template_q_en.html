@@ -33,16 +33,13 @@
 <main class="wrap single">
   <nav class="crumb" aria-label="Breadcrumb"><a href="/en/">Dialysis Questions</a> › {{TOPIC}}</nav>
   <h1 class="qh">{{Q}}</h1>
-  <div class="qmeta"><span class="tag"><span class="who">{{WHO}}</span> {{TOPIC}}</span><button type="button" class="print" id="print">Print for your care team visit</button></div>
+  <div class="qmeta"><span class="tag"><span class="who">{{WHO}}</span> {{TOPIC}}</span><button type="button" class="print" id="print">Print this question</button>{{SRCLINE}}</div>
   <article class="answer">{{ANSWER}}
   </article>
-  <section class="more" aria-label="More questions on this topic">
-    <h2>More about {{TOPIC}}</h2>
-    <ul>{{RELATED}}</ul>
-  </section>
+{{MORE}}
   <p class="back"><a href="/en/">See and search all questions</a></p>
 </main>
-<nav class="callbar" aria-label="Emergency contact"><a class="cnow" href="tel:911">Emergency: call 911</a><a class="cwarn" href="/en/">All questions</a></nav>
+<nav class="callbar" aria-label="Emergency contact"><a class="cnow" href="tel:911">Emergency: call 911<small>U.S. emergency number</small></a><a class="cwarn" href="/en/#warn">When to call now</a></nav>
 <footer>
   <div class="wrap">
     <h2>Sources</h2>
@@ -55,7 +52,7 @@
 <script>
 (function(){
   var root=document.documentElement, btn=document.getElementById('size'), names=['','normal','large','extra large'];
-  function setSize(n){root.dataset.size=n;btn.textContent='Text size: '+names[n];try{localStorage.setItem('size',n)}catch(e){}}
+  function setSize(n){root.dataset.size=n;btn.textContent='Text size: '+names[n];btn.setAttribute('aria-label','Change text size, now '+names[n]);try{localStorage.setItem('size',n)}catch(e){}}
   var saved=null;try{saved=localStorage.getItem('size')}catch(e){}
   setSize(saved&&names[saved]?saved:1);
   btn.addEventListener('click',function(){setSize(root.dataset.size%3+1)});

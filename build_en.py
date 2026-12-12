@@ -112,11 +112,12 @@ def qpath(c):
 
 def answer_html(c):
     figs = [fig_html(s, lines) for s, lines in c["_units"]]
-    note = f'\n    <p class="note"><span class="notelabel">Our note</span> {e(c["note"])}</p>' if c.get("note") else ""
+    nlabel = "Our note" + (" (not yet reviewed by a clinician)" if DRAFT else "")
+    note = f'\n    <p class="note{"" if c.get("note_first") else " info"}"><span class="notelabel">{nlabel}</span> {e(c["note"])}</p>' if c.get("note") else ""
     first = c.get("note_first")
     asks = "".join(f"<li>{e(a)}</li>" for a in c["ask"])
     return f"""{note if first else ""}
-    <p class="voice">Quoted from NIDDK without changes</p>
+    <p class="voice">Quoted without changes from NIDDK</p>
 {chr(10).join(figs)}{"" if first else note}
     <div class="ask">
       <h3>Questions to ask your care team</h3>
@@ -226,6 +227,11 @@ def q_desc(c):
 
 
 qtpl = (ROOT / "template_q_en.html").read_text(encoding="utf-8")
+
+
+def srcline(c):
+    used = list(dict.fromkeys(s_ for s_, _ in c["_units"]))
+    return "".join(f'<p class="srcline">Source: NIDDK, \u201c<a href="{e(SOURCES[k]["url"])}" rel="noopener" target="_blank">{e(SOURCES[k]["title"])}</a>\u201d. NIDDK last reviewed it {SOURCES[k]["reviewed"]}. We checked it on {CHECKED}.</p>' for k in used)
 qpages = {}
 for c in CARDS:
     url = SITE + qpath(c)
@@ -234,7 +240,9 @@ for c in CARDS:
             .replace("{{HREFLANG}}", f'<link rel="alternate" hreflang="en-US" href="{url}">').replace("{{DESC}}", e(q_desc(c)))
             .replace("{{JSONLD}}", dump(q_jsonld(c))).replace("{{Q}}", e(c["q"])).replace("{{WHO}}", e(WHO[c["who"]]))
             .replace("{{TOPIC}}", e(topic_name[c["topic"]])).replace("{{ANSWER}}", c["_answer"])
-            .replace("{{RELATED}}", related or "<li>None yet.</li>").replace("{{CHECKED}}", CHECKED))
+            .replace("{{SRCLINE}}", srcline(c))
+            .replace("{{MORE}}", (f'<section class="more" aria-label="More questions on this topic">\n    <h2>More questions on this topic</h2>\n    <ul>{related}</ul>\n  </section>' if related else ""))
+            .replace("{{CHECKED}}", CHECKED))
     if "{{" in page:
         sys.exit(f"[FAIL] question page {c['id']}: placeholder left")
     qpages[c["id"]] = page
@@ -316,8 +324,10 @@ for name, text in [("index", out)] + [("question page " + k, v) for k, v in qpag
         fails.append(f"{name}: robots meta is {rb}, expected [{ROBOTS!r}]")
 for c in CARDS:
     pg = qpages[c["id"]]
-    if c.get("note") and pg.count(f'<span class="notelabel">Our note</span> {e(c["note"])}</p>') != 1:
+    if c.get("note") and pg.count(f'</span> {e(c["note"])}</p>') != 1:
         fails.append(f"question page {c['id']}: our note missing")
+    if c.get("note") and pg.count(f'<span class="notelabel">Our note') != 1:
+        fails.append(f"question page {c['id']}: our note shown more than once")
     if f'<h1 class="qh">{e(c["q"])}</h1>' not in pg or f'<span class="who">{e(WHO[c["who"]])}</span>' not in pg:
         fails.append(f"question page {c['id']}: title or audience label differs")
 qdir = ROOT / "docs/en/q"
