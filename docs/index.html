@@ -241,7 +241,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 <main class="wrap wide browse">
   <nav class="tabs" aria-label="주제"><p class="tabhead">주제별로 보기</p><button type="button" class="tab" aria-pressed="true" data-topic="all">전체</button><button type="button" class="tab" aria-pressed="false" data-topic="warn">이럴 땐 바로 연락</button><button type="button" class="tab" aria-pressed="false" data-topic="food">먹는 것과 물</button><button type="button" class="tab" aria-pressed="false" data-topic="pd">복막투석</button><button type="button" class="tab" aria-pressed="false" data-topic="access">투석 혈관</button><button type="button" class="tab" aria-pressed="false" data-topic="life">투석 생활</button><button type="button" class="tab" aria-pressed="false" data-topic="money">비용과 제도</button></nav>
   <div>
-    <p class="empty" id="empty" role="status" hidden>맞는 질문이 없습니다. 다른 낱말로 찾아보거나 <button type="button" class="clearq" id="clearq">검색어 지우기</button></p>
+    <p class="empty" id="empty" role="status" hidden>맞는 질문이 없습니다. 다른 낱말로 찾아보거나 <button type="button" class="clearq" id="clearq">검색어 지우기</button>. 몸이 걱정되면 <a href="#warn">바로 연락해야 하는 증상</a>을 먼저 보세요.</p>
     <section class="list" aria-label="질문 목록">
 
 <details class="qa" id="peritonitis" data-topic="warn" data-key="빼낸 투석액이 뿌옇거나, 배가 아프거나, 열이 나요. 복막염 투석액 배액 뿌옇 뿌연 탁함 탁해 탁한 흐려 흐린 배아픔 배 복통 열 발열 항생제 복막투석" data-search="빼낸 투석액이 뿌옇거나, 배가 아프거나, 열이 나요. 복막염 투석액 배액 뿌옇 뿌연 탁함 탁해 탁한 흐려 흐린 배아픔 배 복통 열 발열 항생제 1. 복막염(배 안에 염증이 생기는 경우) 복막염은 복막투석에서 가장 흔하게 생길 수 있는 문제입니다. 배가 아프거나, 열이 나고, 투석액이 뿌옇게 변하면 복막염을 의심할 수 있습니다. → 이런 증상이 나타나면 바로 병원이나 복막투석실에 연락해야 하며, 항생제로 치료하면 대부분 잘 낫습니다. ✔ 복막염을 예방하려면 투석액 교환 시 손 씻기와 마스크 착용을 철저히 하고, 정해진 방법대로 교환해야 합니다.">
@@ -908,7 +908,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
   tabs.forEach(function(t){t.addEventListener('click',function(){
     q.value=''; topic=t.dataset.topic; tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t)}); apply();
   })});
-  [].forEach.call(document.querySelectorAll('.qk'),function(b){b.addEventListener('click',function(){q.value=b.textContent;apply();q.focus()})});
+  [].forEach.call(document.querySelectorAll('.qk'),function(b){b.addEventListener('click',function(){q.value=b.textContent;apply()})});
   [].forEach.call(document.querySelectorAll('[data-topic-link]'),function(l){l.addEventListener('click',function(ev){
     var t=tabs.filter(function(x){return x.dataset.topic===l.dataset.topicLink})[0]; if(!t)return; ev.preventDefault();
     q.value=''; t.click(); document.querySelector('.browse').scrollIntoView({block:'start'})})});

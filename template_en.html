@@ -55,7 +55,7 @@
 <main class="wrap wide browse">
   <nav class="tabs" aria-label="Topics"><p class="tabhead">Browse by topic</p>{{TABS}}</nav>
   <div>
-    <p class="empty" id="empty" role="status" hidden>No questions match. Try another word, or <button type="button" class="clearq" id="clearq">clear the search</button></p>
+    <p class="empty" id="empty" role="status" hidden>No questions match. Try another word, or <button type="button" class="clearq" id="clearq">clear the search</button>. If you are worried about how you feel, see <a href="#warn">when to call now</a>.</p>
     <section class="list" aria-label="Questions">
 {{CARDS}}
     </section>
@@ -133,7 +133,7 @@
   tabs.forEach(function(t){t.addEventListener('click',function(){
     q.value=''; topic=t.dataset.topic; tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t)}); apply();
   })});
-  [].forEach.call(document.querySelectorAll('.qk'),function(b){b.addEventListener('click',function(){q.value=b.textContent;apply();q.focus()})});
+  [].forEach.call(document.querySelectorAll('.qk'),function(b){b.addEventListener('click',function(){q.value=b.textContent;apply()})});
   [].forEach.call(document.querySelectorAll('[data-topic-link]'),function(l){l.addEventListener('click',function(ev){
     var t=tabs.filter(function(x){return x.dataset.topic===l.dataset.topicLink})[0]; if(!t)return; ev.preventDefault();
     q.value=''; t.click(); document.querySelector('.browse').scrollIntoView({block:'start'})})});

@@ -241,7 +241,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 <main class="wrap wide browse">
   <nav class="tabs" aria-label="주제"><p class="tabhead">주제별로 보기</p>{{TABS}}</nav>
   <div>
-    <p class="empty" id="empty" role="status" hidden>맞는 질문이 없습니다. 다른 낱말로 찾아보거나 <button type="button" class="clearq" id="clearq">검색어 지우기</button></p>
+    <p class="empty" id="empty" role="status" hidden>맞는 질문이 없습니다. 다른 낱말로 찾아보거나 <button type="button" class="clearq" id="clearq">검색어 지우기</button>. 몸이 걱정되면 <a href="#warn">바로 연락해야 하는 증상</a>을 먼저 보세요.</p>
     <section class="list" aria-label="질문 목록">
 {{CARDS}}
     </section>
@@ -303,7 +303,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
   tabs.forEach(function(t){t.addEventListener('click',function(){
     q.value=''; topic=t.dataset.topic; tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t)}); apply();
   })});
-  [].forEach.call(document.querySelectorAll('.qk'),function(b){b.addEventListener('click',function(){q.value=b.textContent;apply();q.focus()})});
+  [].forEach.call(document.querySelectorAll('.qk'),function(b){b.addEventListener('click',function(){q.value=b.textContent;apply()})});
   [].forEach.call(document.querySelectorAll('[data-topic-link]'),function(l){l.addEventListener('click',function(ev){
     var t=tabs.filter(function(x){return x.dataset.topic===l.dataset.topicLink})[0]; if(!t)return; ev.preventDefault();
     q.value=''; t.click(); document.querySelector('.browse').scrollIntoView({block:'start'})})});
