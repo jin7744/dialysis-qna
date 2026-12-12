@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="{{ROBOTS}}">
 <title>Dialysis Questions | Common questions from people on hemodialysis and peritoneal dialysis</title>
 <link rel="canonical" href="{{URL}}">
@@ -15,45 +17,55 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Dialysis Questions">
 <meta property="og:description" content="Common dialysis questions, answered with NIDDK text quoted word for word, plus questions to ask your care team.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script type="application/ld+json">{{JSONLD}}</script>
 <style>
 {{STYLE}}
-blockquote ul{margin:0 0 .85rem;padding-left:1.3rem}
-blockquote li{margin:.2rem 0}
-blockquote h4{font-family:inherit;font-size:1em;margin:0 0 .5rem}
-blockquote .fig{font-style:italic;color:var(--sage)}
 </style>
 </head>
-<body>
-<div class="safety"><div class="wrap"><p>This site does not replace medical care. If you suddenly feel very sick, call your dialysis center right away, or call 911.</p><p class="draftbar">This is a draft. It has not been reviewed by a doctor or nurse yet.</p></div></div>
-<main class="wrap">
-  <div class="masthead">
-    <h1>Dialysis Questions</h1>
+<body class="hasbar">
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="/en/"><b>Dialysis Questions</b><span>For people on hemodialysis or peritoneal dialysis, and their families</span></a>
+  <div class="tools">
+    <p class="lang"><a href="/" hreflang="ko" lang="ko">한국어</a></p>
     <button type="button" class="size" id="size" aria-label="Change text size">Text size: normal</button>
   </div>
-  <p class="lang"><a href="/" hreflang="ko" lang="ko">한국어</a></p>
-  <p class="lede">Questions people on dialysis often ask, each answered with a whole section of text from the U.S. National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK), quoted without changes. Hemodialysis and peritoneal dialysis can have different answers, so check the label under each question. Only your care team can say what is right for you, so we added questions you can ask them.</p>
-
+</div></header>
+<div class="safety"><div class="wrap wide"><p><strong>In an emergency, close this site and call 911.</strong> If you suddenly feel very sick, call your dialysis center right away. This site does not replace medical care.</p><p class="draftbar">This is a draft. It has not been reviewed by a doctor or nurse yet.</p></div></div>
+<section class="hero"><div class="wrap wide herogrid"><div class="heromain">
+  <h1>Find answers to your dialysis questions</h1>
+  <p class="lede">Each answer is a whole section from the U.S. National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK), quoted without changes. Check the hemodialysis or peritoneal dialysis label under each question. Only your care team can say what is right for you, so we added questions to ask them.</p>
   <label class="searchlabel" for="q">What do you want to know?</label>
-  <input id="q" type="search" autocomplete="off" placeholder="e.g. potassium, fistula">
+  <div class="searchbox"><input id="q" type="search" autocomplete="off" placeholder="e.g. potassium, fistula"></div>
   <p class="urgent" id="urgent" role="alert" hidden>If you have chest pain, trouble breathing, confusion, fainting, or bleeding that will not stop, stop reading and call 911 now.</p>
   <p class="urgent contact" id="contact" role="alert" hidden>If your fistula or graft has lost its buzz, your used peritoneal dialysis fluid is cloudy, your belly hurts, or you have a fever, do not wait for your next visit. Call your dialysis center now. If you cannot reach them, go to the emergency room.</p>
   <p class="numnote" id="numnote" hidden>This site does not judge whether a lab number is OK. Show the number to your care team and ask them.</p>
-
-  <nav class="tabs" aria-label="Topics">{{TABS}}</nav>
-  <p class="empty" id="empty" role="status" hidden>No questions match. Try another word, or <button type="button" class="clearq" id="clearq">clear the search</button></p>
-
-  <section class="list" aria-label="Questions">
+  <ul class="trust"><li>NIDDK text quoted word for word</li><li>No ads, no sign-up</li><li>Your search stays on your device</li></ul>
+  </div>
+  <aside class="waitnot" aria-label="When not to wait">
+    <h2>Do not wait if</h2>
+    <p class="wnow"><b>Call 911 now</b>You have chest pain, trouble breathing, confusion, fainting, or bleeding that will not stop.</p>
+    <p class="wunit"><b>Call your dialysis center now</b>Your fistula or graft has lost its buzz, your used peritoneal dialysis fluid is cloudy, your belly hurts, or you have a fever.</p>
+    <p><a href="#warn" data-topic-link="warn">See questions about signs to call now</a></p>
+  </aside>
+</div></section>
+<main class="wrap wide browse">
+  <nav class="tabs" aria-label="Topics"><p class="tabhead">Browse by topic</p>{{TABS}}</nav>
+  <div>
+    <p class="empty" id="empty" role="status" hidden>No questions match. Try another word, or <button type="button" class="clearq" id="clearq">clear the search</button></p>
+    <section class="list" aria-label="Questions">
 {{CARDS}}
-  </section>
+    </section>
+  </div>
 </main>
+<nav class="callbar" aria-label="Emergency contact"><a class="cnow" href="tel:911">Emergency: call 911</a><a class="cwarn" href="#warn" data-topic-link="warn">Signs to call your center now</a></nav>
 <footer>
-  <div class="wrap">
+  <div class="wrap wide">
     <h2>About this site <span class="draft">draft</span></h2>
-    <p>No ads and no sign-up. Search runs only on your device; we do not receive or store what you type. GitHub Pages, which serves this site, and Google Fonts may log visits (such as IP addresses). This draft has only {{COUNT}} questions and has not been reviewed by a doctor or nurse yet.</p>
+    <p>No ads and no sign-up. This draft has only {{COUNT}} questions and has not been reviewed by a doctor or nurse yet. <a href="#privacy">Privacy policy</a></p>
+    <h2 id="privacy">Privacy policy</h2>
+    <p>There is no sign-up and no contact form, so we do not collect names or contact details. Search runs only on your device; we do not receive or store what you type. Only your text size choice is saved on your device. GitHub Pages, which serves this site, and jsDelivr, which serves the font, may log visits (such as IP addresses).</p>
     <h2>Sources</h2>
     <p>The quoted text comes from the National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK), part of the National Institutes of Health. NIDDK says most of its content is copyright free and may be reproduced if NIDDK is named as the source. We copied whole sections without changes. Pictures, videos, and tables mentioned in the text are on the original pages. NIDDK last reviewed these pages between 2016 and 2018, so newer treatments may not be covered. This site is not run, reviewed, or endorsed by NIDDK or NIH.</p>
     <ul>{{SOURCES}}</ul>
@@ -96,6 +108,9 @@ blockquote .fig{font-style:italic;color:var(--sage)}
   tabs.forEach(function(t){t.addEventListener('click',function(){
     topic=t.dataset.topic; tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t)}); apply();
   })});
+  [].forEach.call(document.querySelectorAll('[data-topic-link]'),function(l){l.addEventListener('click',function(ev){
+    var t=tabs.filter(function(x){return x.dataset.topic===l.dataset.topicLink})[0]; if(!t)return; ev.preventDefault();
+    q.value=''; t.click(); document.querySelector('.browse').scrollIntoView({block:'start'})})});
   if(location.hash){var el=document.getElementById(location.hash.slice(1)); if(el&&el.tagName==='DETAILS'){el.open=true}}
 })();
 </script>

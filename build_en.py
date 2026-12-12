@@ -81,7 +81,7 @@ def render(lines):
         if inlist:
             out.append(f"</{inlist}>")
             inlist = None
-        if kind in LEVEL:
+        if kind in LEVEL or kind == "RUN":
             out.append(f"<p><b>{e(t)}</b></p>")
         elif kind == "FIG":
             out.append(f'<p class="fig">{e(t)}</p>')
@@ -182,6 +182,7 @@ HREF_HOME = (f'<link rel="alternate" hreflang="ko-KR" href="{SITE}/">\n'
 tpl_ko = (ROOT / "template.html").read_text(encoding="utf-8")
 STYLE = re.search(r"<style>\n(.*?)</style>", tpl_ko, re.S).group(1)
 STYLE = re.sub(r"^\.oq b::before.*\n", "", STYLE, flags=re.M)   # Korean-only label ("원문 질문")
+STYLE = re.sub(r"/\*.*?\*/\n?", "", STYLE, flags=re.S)   # CSS comments are written in Korean
 ROBOTS = "index, follow" if INDEX else "noindex, nofollow"
 tpl = (ROOT / "template_en.html").read_text(encoding="utf-8")
 out = (tpl.replace("{{STYLE}}", STYLE).replace("{{TABS}}", tabs).replace("{{CARDS}}", "\n".join(blocks))
@@ -285,8 +286,8 @@ LLMS = "\n".join(l for l in llms if l is not None) + "\n"
 for name, text in [("index", out), ("llms.txt", LLMS)] + [("question page " + k, v) for k, v in qpages.items()]:
     if re.search(r"(?<!\d)119(?!\d)", text):
         fails.append(f"{name}: contains 119 (US edition must use {EMERGENCY})")
-    if name != "llms.txt" and f"call {EMERGENCY}" not in text:
-        fails.append(f"{name}: no 'call {EMERGENCY}' line")
+    if name != "llms.txt" and (f"close this site and call {EMERGENCY}." not in text or f'href="tel:{EMERGENCY}"' not in text):
+        fails.append(f"{name}: no 'call {EMERGENCY}' line (safety bar and call button must both be there)")
     if name != "llms.txt" and re.search(r"[가-힣]", re.sub(r'<a href="/" hreflang="ko" lang="ko">한국어</a>', "", text)):
         fails.append(f"{name}: Korean text in the English edition")
 

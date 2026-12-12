@@ -17,23 +17,28 @@ H2	Where can I have hemodialysis?
 P	You can receive treatment at a dialysis center or at home. Each location has its pros and cons.
 H3	Dialysis center
 P	Most people go to a dialysis center for treatment. At the dialysis center, health care professionals set up and help you connect to the dialysis machine. A team of health care workers will be available to help you. You will continue to see your doctor. Other team members may include nurses, health care technicians, a dietitian, and a social worker.
-P	Set schedule You’ll have a fixed time slot for your treatments, usually three times per week: Monday, Wednesday, and Friday; or Tuesday, Thursday, and Saturday. Each dialysis session lasts about 4 hours. When choosing a dialysis schedule, think about your work and child care or other caregiving duties.
-P	Nighttime option Some dialysis centers offer nighttime treatments. These treatments occur at the dialysis center 3 nights a week while you sleep, which takes longer. Getting longer overnight dialysis treatments means
+RUN	Set schedule
+P	You’ll have a fixed time slot for your treatments, usually three times per week: Monday, Wednesday, and Friday; or Tuesday, Thursday, and Saturday. Each dialysis session lasts about 4 hours. When choosing a dialysis schedule, think about your work and child care or other caregiving duties.
+RUN	Nighttime option
+P	Some dialysis centers offer nighttime treatments. These treatments occur at the dialysis center 3 nights a week while you sleep, which takes longer. Getting longer overnight dialysis treatments means
 LI	your days are free.
 LI	you have fewer diet changes.
 LI	your liquid allowance (how much liquid you can drink) is closer to normal.
 LI	you may have a better quality of life than with a standard hemodialysis schedule. Longer treatment sessions may reduce your symptoms.
-P	How do I find a dialysis center? Your doctor, nurse, or social worker can help you find a dialysis center that’s convenient for you. Under Medicare rules, you have the right to choose the dialysis center where you’ll receive treatment. You may want to use Dialysis Facility Compare, which rates all dialysis centers according to quality. Your doctor will give your medical information to the dialysis center you choose.
+RUN	How do I find a dialysis center?
+P	Your doctor, nurse, or social worker can help you find a dialysis center that’s convenient for you. Under Medicare rules, you have the right to choose the dialysis center where you’ll receive treatment. You may want to use Dialysis Facility Compare, which rates all dialysis centers according to quality. Your doctor will give your medical information to the dialysis center you choose.
 P	Most large cities have more than one dialysis center to choose from. You can visit the centers to see which one best fits your needs. For example, you can ask about a center’s rules for laptop and cellphone use, as well as for having visitors. You may want the center to be close to your home to save travel time. If you live in a rural area, the closest dialysis center may be far from your home. If you’d have a hard time getting to the dialysis center, you may want to consider home dialysis treatments such as home hemodialysis or peritoneal dialysis.
 H3	Home hemodialysis
 P	Home hemodialysis lets you have longer or more frequent dialysis, which comes closer to replacing the work healthy kidneys do—usually three to seven times per week, and with treatment sessions that last between 2 and 10 hours. Machines for home use are small enough to sit on an end table.
 P	If you choose to have your treatments at home, you’ll still see your doctor once per month.
-P	Flexible schedule You can choose a schedule that fits the way you live. You can use
+RUN	Flexible schedule
+P	You can choose a schedule that fits the way you live. You can use
 LI	standard home hemodialysis—three times a week or every other day for 3 to 5 hours
 LI	short daily hemodialysis—5 to 7 days per week for 2 to 4 hours at a time
 LI	nightly home hemodialysis—three to six times per week while you sleep
 P	Your doctor will decide how many treatments you need each week for daily or nightly home hemodialysis.
-P	More dialysis filters your blood more thoroughly Compared with a standard hemodialysis schedule, daily or nightly home hemodialysis will let you
+RUN	More dialysis filters your blood more thoroughly
+P	Compared with a standard hemodialysis schedule, daily or nightly home hemodialysis will let you
 LI	eat and drink more normally
 LI	take fewer blood pressure medicines
 P	Healthy kidneys work 24 hours a day, 7 days a week. Getting more hemodialysis feels more like having healthy kidneys and lowers your chances for problems that are common with a standard hemodialysis schedule, such as
@@ -41,8 +46,10 @@ LI	painful muscle cramps from removing too much fluid too quickly
 LI	high blood pressure, which can cause a headache or, in rare cases, a stroke
 LI	low blood pressure, which can make you faint, feel sick to your stomach, or be more likely to fall
 LI	high phosphate levels, which can weaken bones and make your skin itch
-P	Better quality of life Standard hemodialysis can make you feel tired or washed out for several hours after each treatment. People who have switched from standard hemodialysis to longer or more frequent hemodialysis report they feel better, with more energy, less nausea, and better sleep. They also may report a better quality of life.1
-P	Training for home hemodialysis Most dialysis centers require that you have a trained partner in your home during hemodialysis treatments, so you must ask a family member or friend to go through the training with you. The clinic’s home-training nurse will teach you important safety skills.
+RUN	Better quality of life
+P	Standard hemodialysis can make you feel tired or washed out for several hours after each treatment. People who have switched from standard hemodialysis to longer or more frequent hemodialysis report they feel better, with more energy, less nausea, and better sleep. They also may report a better quality of life.1
+RUN	Training for home hemodialysis
+P	Most dialysis centers require that you have a trained partner in your home during hemodialysis treatments, so you must ask a family member or friend to go through the training with you. The clinic’s home-training nurse will teach you important safety skills.
 P	During training, you and your care partner will learn to
 LI	set up the machine
 LI	take steps to prevent infection
@@ -74,7 +81,8 @@ LI	a catheter
 P	Work closely with your nephrologist and vascular surgeon—a surgeon who works with blood vessels—to make sure the access is in place in plenty of time. Healing may take several months. The goal is for your access to be ready for use when you are ready for dialysis.
 P	Watch a video of a doctor explaining vascular access.
 FIG	The surgeon connects an artery to a vein to create an AV fistula.
-P	AV fistula The best type of long-term access is an AV fistula. A surgeon connects an artery to a vein, usually in your arm, to create an AV fistula. An artery is a blood vessel that carries blood away from your heart. A vein is a blood vessel that carries blood back toward your heart. When the surgeon connects an artery to a vein, the vein grows wider and thicker, making it easier to place the needles for dialysis. The AV fistula also has a large diameter that allows your blood to flow out and back into your body quickly. The goal is to allow high blood flow so that the largest amount of blood can pass through the dialyzer.
+RUN	AV fistula
+P	The best type of long-term access is an AV fistula. A surgeon connects an artery to a vein, usually in your arm, to create an AV fistula. An artery is a blood vessel that carries blood away from your heart. A vein is a blood vessel that carries blood back toward your heart. When the surgeon connects an artery to a vein, the vein grows wider and thicker, making it easier to place the needles for dialysis. The AV fistula also has a large diameter that allows your blood to flow out and back into your body quickly. The goal is to allow high blood flow so that the largest amount of blood can pass through the dialyzer.
 FIG	The AV fistula is a blood vessel made wider and stronger by a surgeon to handle the needles that allow blood to flow out to and return from a dialysis machine.
 P	The AV fistula is considered the best option because it
 LI	provides highest blood flow for dialysis
@@ -82,9 +90,11 @@ LI	is less likely to become infected or clot
 LI	lasts longer
 P	Most people can go home after outpatient surgery. You will get local anesthesia to numb the area where the vascular surgeon creates the AV fistula. Depending on your situation, you may get general anesthesia and not be awake during the procedure.
 P	Watch a video about why the fistula is the best access option.
-P	AV graft If problems with your veins prevent you from having an AV fistula, you may need an AV graft instead. To create an AV graft, your surgeon uses a man-made tube to connect an artery to a vein. You can use an AV graft for dialysis soon after surgery. However, you’re more likely to have problems with infection and blood clots. Repeated blood clots can block the flow of blood through the graft and make it hard or impossible to have dialysis.
+RUN	AV graft
+P	If problems with your veins prevent you from having an AV fistula, you may need an AV graft instead. To create an AV graft, your surgeon uses a man-made tube to connect an artery to a vein. You can use an AV graft for dialysis soon after surgery. However, you’re more likely to have problems with infection and blood clots. Repeated blood clots can block the flow of blood through the graft and make it hard or impossible to have dialysis.
 FIG	An AV graft uses a synthetic tube to connect an artery and a vein for hemodialysis.
-P	Catheter for temporary access If your kidney disease has progressed quickly, or you have not had a vascular access placed before you need dialysis, you may need a venous catheter—a small, soft tube inserted into a vein in your neck, chest, or leg near the groin—as a temporary access. A nephrologist or an interventional radiologist—a doctor who uses medical imaging equipment to perform surgery—places the venous catheter while you’re in a hospital or at an outpatient clinic. You’ll receive local anesthesia and medicine to keep you calm and relaxed during the procedure.
+RUN	Catheter for temporary access
+P	If your kidney disease has progressed quickly, or you have not had a vascular access placed before you need dialysis, you may need a venous catheter—a small, soft tube inserted into a vein in your neck, chest, or leg near the groin—as a temporary access. A nephrologist or an interventional radiologist—a doctor who uses medical imaging equipment to perform surgery—places the venous catheter while you’re in a hospital or at an outpatient clinic. You’ll receive local anesthesia and medicine to keep you calm and relaxed during the procedure.
 P	Watch a video about problems with catheters.
 H2	What changes will I have to make when I start hemodialysis?
 P	You have to adjust your life to build your dialysis treatment sessions into your routine. If you have in-center dialysis, you may need to rest after each treatment. Adjusting to the effects of kidney failure and the time you spend on dialysis can be hard. You may need to make changes in your work or home life, giving up some activities and responsibilities. Accepting these changes can be hard on you and your family. A mental health counselor or social worker can answer your questions and help you cope.

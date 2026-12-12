@@ -23,7 +23,7 @@ CASES = [  # (name, file, old, new[, text the failure message must contain])
      "No ads and no sign-up. Emergency: 119.", "contains 119"),
     ("Korean text on the index page", "template_en.html", "No ads and no sign-up.", "No ads and no sign-up. 광고 없음.",
      "Korean text in the English edition"),
-    ("911 line removed from question pages", "template_q_en.html", "right away, or call 911.", "right away.", "no 'call 911' line"),
+    ("911 line removed from question pages", "template_q_en.html", "close this site and call 911.", "close this site.", "no 'call 911' line"),
     ("question title changed without approval", "cards_en.py", '"q": "What is my dry weight?"', '"q": "What is dry weight?"', "approved_en.json"),
     ("ask list changed without approval", "cards_en.py", '"ask": ["Who do I call, day or night', '"ask": ["Do I need to call anyone', "approved_en.json"),
     ("words inserted into a quote", "build_en.py", HOOK,

@@ -3,7 +3,7 @@
 
 사용: python3 tools/fetch_niddk.py <key> <url>
 결과: sources/en/niddk_<key>.html (받은 그대로), sources/en/niddk_<key>.txt (본문 블록, 한 줄 = "종류\t글")
-종류: H2 H3 H4 P LI(점 목록) OL(번호 목록) FIG(그림 설명) TABLE(표가 있던 자리)
+종류: H2 H3 H4 RUN(문단 앞 굵은 머리말) P LI(점 목록) OL(번호 목록) FIG(그림 설명) TABLE(표가 있던 자리)
 본문 = article.dk-content 안의 div.health-detail-content. 머리말의 '이 페이지에서 다루는 질문' 목록은 첫 H2 앞이라 버린다."""
 import html, re, sys, urllib.request
 from html.parser import HTMLParser
@@ -59,12 +59,24 @@ class Body(HTMLParser):
                 self.stack[-1][1] = []
             kind = "OL" if tag == "li" and self.lists and self.lists[-1] == "ol" else BLOCK[tag]
             self.stack.append([kind, []])
+        if tag == "strong" and self.stack:
+            self.strong_at = len(self.stack[-1][1])
         if tag == "br" and self.stack:
-            self.stack[-1][1].append(" ")
+            # <p><strong>Run-in head</strong><br>text : 굵은 머리말만 있던 자리면 따로 한 줄(RUN)로 낸다
+            k0, parts0 = self.stack[-1]
+            t0 = re.sub(r"\s+", " ", "".join(parts0)).strip()
+            if k0 == "P" and t0 and getattr(self, "strong_at", None) == 0 and getattr(self, "strong_done", False):
+                self.out.append(("RUN", t0))
+                self.stack[-1][1] = []
+            else:
+                self.stack[-1][1].append(" ")
+            self.strong_at, self.strong_done = None, False
 
     def handle_endtag(self, tag):
         if not self.inside:
             return
+        if tag == "strong":
+            self.strong_done = self.strong_at == 0
         if tag == "div":
             self.depth -= 1
             if self.depth == 0:
