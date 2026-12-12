@@ -21,7 +21,7 @@ APPROVE = "--approve" in sys.argv
 
 SITE = "https://tuseok.kr"      # one setting per language; moves when an international domain is chosen
 BASE = "/en/"
-INDEX = True
+INDEX = False   # 2026-12-12 코덱스 2차 재검수 NO-GO(응급 검색 회귀·access_care·검사 구멍). 고친 뒤 재검수 통과하면 True
 DRAFT = True
 EMERGENCY = "911"
 LEVEL = {"H2": 1, "H3": 2, "H4": 3}
