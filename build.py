@@ -6,7 +6,7 @@
 하나라도 틀리면 docs/index.html 을 쓰지 않고 멈춘다."""
 import hashlib, html, json, re, sys
 from pathlib import Path
-from cards import SOURCES, CARDS, TOPICS, CHECKED
+from cards import SOURCES, CARDS, TOPICS, CHECKED, KDCA
 
 ROOT = Path(__file__).parent
 norm = lambda s: re.sub(r"\s+", " ", s).strip()
@@ -95,6 +95,8 @@ def resolve(unit):
             sys.exit(f"[실패] {src} '{unit[2][:20]}' 는 '1)' 같은 작은 항목에서 시작함 — 위 '1.' 제목과 앞 설명(적용 조건)부터 가져와야 함")
         if all(level(x) is not None for x in L[i:j + 1]):
             sys.exit(f"[실패] {src} '{unit[2][:20]}' 구간에 제목만 있고 내용이 없음(그림만 있는 항목일 수 있음)")
+        if any(level(x) is not None and level(x) <= start_lv for x in L[i + 1:j + 1]):
+            sys.exit(f"[실패] {src} '{unit[2][:20]}' 구간이 같은 단계의 다음 제목을 넘음 — 한 덩어리는 제목 하나 아래만")
         if any(x in ("Q.", "A.", "자주하는 질문", "참고문헌") for x in L[i + 1:j + 1]):
             sys.exit(f"[실패] {src} '{unit[2][:20]}' 구간이 큰 구역 경계를 넘음")
         return [("h" if level(l) is not None else "p", l) for l in L[i:j + 1]], L[i:j + 1]
@@ -121,7 +123,7 @@ APPROVE = "--approve" in sys.argv
 # 출처 메타데이터 점검: 파일 번호와 주소 번호가 같아야 한다
 for k, v in SOURCES.items():
     n = re.search(r"kd_(\d+)\.txt$", v["file"])
-    if not n or not v["url"].endswith("cntnts_sn=" + n.group(1)) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", v["updated"]):
+    if not n or v["url"] != KDCA + n.group(1) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", v["updated"]):
         sys.exit(f"[실패] 출처 {k}: 파일·주소·수정일 표기가 맞지 않음")
     if ("업데이트 :" + v["updated"]) not in src_lines[k]:
         sys.exit(f"[실패] 출처 {k}: 수정일 {v['updated']} 이 원문 스냅숏의 '업데이트' 날짜와 다름")
@@ -179,7 +181,8 @@ srclist = "".join(f'<li><a href="{e(v["url"])}" rel="noopener" target="_blank">{
 
 # ── 검색·AI 검색용 정보 (화면에 보이는 글과 같은 내용만 넣는다) ──
 SITE = "https://tuseok.kr"
-INDEX = False   # 의료진 검토 전에는 검색 노출 금지(noindex). 사장 승인 후 True.
+INDEX = True    # 검색 노출. 2026-12-12 사장 결정(텔레 13034). False 면 noindex.
+DRAFT = True    # 의료진 검토 전. 화면·JSON-LD·llms.txt 모두에 미감수 표시를 남긴다(INDEX 와 별개).
 
 
 def plain(h):
@@ -205,7 +208,9 @@ for c in CARDS:
 jsonld = {"@context": "https://schema.org", "@graph": [
     {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "투석 질문집", "inLanguage": "ko-KR"},
     {"@type": "FAQPage", "@id": SITE + "/#faq", "url": SITE + "/", "inLanguage": "ko-KR", "isPartOf": {"@id": SITE + "/#site"},
-     "name": "혈액투석·복막투석 환자가 자주 묻는 질문", "lastReviewed": CHECKED,
+     "name": "혈액투석·복막투석 환자가 자주 묻는 질문", "dateModified": CHECKED,
+     "description": "질병관리청 국가건강정보포털 글을 글자 그대로 옮긴 안내입니다. 진료를 대신하지 않습니다."
+                    + (" 아직 의료진 검토를 받지 않은 시안입니다." if DRAFT else ""),
      "isBasedOn": [{"@type": "WebPage", "name": v["title"], "url": v["url"], "publisher": {"@type": "GovernmentOrganization", "name": "질병관리청"}} for v in SOURCES.values()],
      "mainEntity": faq}]}
 JSONLD = json.dumps(jsonld, ensure_ascii=False).replace("</", "<\\/")
@@ -217,6 +222,7 @@ out = (tpl.replace("{{TABS}}", tabs).replace("{{CARDS}}", "\n".join(blocks)).rep
           .replace("{{JSONLD}}", JSONLD))
 if "{{" in out:
     sys.exit("[실패] 템플릿 자리표시가 남아 있음")
+generated = out
 
 # ── 검증 1: 완성된 HTML 을 카드 → 덩어리 단위로 다시 읽어 원문과 대조 ──
 fails, nunits = [], 0
@@ -241,6 +247,8 @@ for (cid, body), c in zip(found, CARDS):
         if squash("".join(paras)) != squash("".join(t for _, t in lines)):
             fails.append(f"{cid}: 덩어리 글이 원문({s2})과 다름")
 
+if out != generated:
+    fails.append("만든 페이지가 기록 직전에 바뀜")
 # 검색용 정보(JSON-LD)도 정의에서 만든 것과 같아야 한다
 m = re.findall(r'<script type="application/ld\+json">(.*?)</script>', out, re.S)
 if len(m) != 1 or json.loads(m[0]) != jsonld:
@@ -249,6 +257,8 @@ if len(m) != 1 or json.loads(m[0]) != jsonld:
 # ── 검증 2: 승인 잠금. 카드·대상·원문 덩어리가 승인본(approved.json)과 같아야 한다 ──
 def fingerprint(c):
     return {"who": c["who"], "q": c["q"], "note": hashlib.sha256((c.get("note") or "").encode()).hexdigest()[:16],
+            "ask": hashlib.sha256("\n".join(c["ask"]).encode()).hexdigest()[:16],
+            "flags": [bool(c.get("note_first")), bool(c.get("note_only"))],
             "units": [hashlib.sha256("\n".join(r).encode()).hexdigest()[:16] for r in c["_raw"]]}
 current = {c["id"]: fingerprint(c) for c in CARDS}
 approved_path = ROOT / "approved.json"
@@ -281,7 +291,7 @@ llms = [f"# 투석 질문집", "",
         f"- 원문 확인일: {CHECKED}",
         "- 인용 조건: 공공누리 제4유형(출처표시, 상업적 이용금지, 변경금지). 인용할 때 원문 주소를 함께 밝혀 주세요.",
         "- 질문 제목, 대상 표시, 진료실 질문, '저희가 적은 안내'는 이 사이트가 적은 글이고 나머지는 원문입니다.",
-        "" if INDEX else "- 지금은 시안이며 아직 의료진 검토를 받지 않았습니다.", "", "## 질문"]
+        "- 지금은 시안이며 아직 의료진 검토를 받지 않았습니다." if DRAFT else "", "", "## 질문"]
 llms += [f"- [{c['q']}]({SITE}/#{c['id']}): {c['who']}, {topic_name[c['topic']]}" for c in CARDS]
 llms += ["", "## 원문 출처"] + [f"- [{v['title']}]({v['url']}): 질병관리청, 원문 수정일 {v['updated']}" for v in SOURCES.values()]
 (ROOT / "docs/llms.txt").write_text("\n".join(l for l in llms if l is not None) + "\n", encoding="utf-8")

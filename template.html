@@ -38,6 +38,7 @@ a{color:var(--pat);text-underline-offset:3px}
 .safety{background:var(--ink);color:var(--on-dark);font-size:.88rem;margin:0}
 .safety p{margin:0;padding:.6rem 0}
 .safety .draftbar{padding:0 0 .6rem;color:#F3C9C4;font-weight:600}
+.urgent.contact{background:#5B4A1E}
 .urgent{margin:.7rem 0 0;padding:.85rem 1rem;background:var(--pat);color:var(--on-dark);border-radius:10px;font-weight:600}
 
 .masthead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;padding:2.2rem 0 .4rem}
@@ -114,6 +115,7 @@ footer p{margin:.3rem 0}
   <label class="searchlabel" for="q">무엇이 궁금하세요?</label>
   <input id="q" type="search" autocomplete="off" placeholder="예: 칼륨, 복막염, 여행">
   <p class="urgent" id="urgent" role="alert" hidden>숨이 차거나, 가슴이 아프거나, 정신이 흐리거나, 피가 멈추지 않으면 이 사이트를 보지 말고 바로 119에 전화하세요.</p>
+  <p class="urgent contact" id="contact" role="alert" hidden>혈관 떨림이나 소리가 없어졌거나, 빼낸 투석액이 뿌옇거나, 배가 아프거나 열이 나면 다음 진료를 기다리지 말고 바로 다니는 투석실(복막투석실)에 연락하세요. 연락이 닿지 않으면 응급실로 가세요.</p>
   <p class="numnote" id="numnote" hidden>검사 수치가 괜찮은지는 이 사이트에서 판단하지 않습니다. 그 수치를 담당 의사에게 보여 주고 물어보세요.</p>
 
   <nav class="tabs" aria-label="주제">{{TABS}}</nav>
@@ -143,15 +145,23 @@ footer p{margin:.3rem 0}
   btn.addEventListener('click',function(){setSize(root.dataset.size%3+1)});
 
   var cards=[].slice.call(document.querySelectorAll('.qa')), tabs=[].slice.call(document.querySelectorAll('.tab'));
-  var q=document.getElementById('q'), empty=document.getElementById('empty'), numnote=document.getElementById('numnote'), urgent=document.getElementById('urgent'), topic='all';
-  var URGENT=/119|응급|심정지|흉통|가슴|숨|호흡|의식|쓰러|기절|출혈|피가|피 |경련|마비|발작/;
+  var q=document.getElementById('q'), empty=document.getElementById('empty'), numnote=document.getElementById('numnote'), urgent=document.getElementById('urgent'), contact=document.getElementById('contact'), topic='all';
+  // 낱말 앞부분으로만 본다 (커피·닭가슴살·숨기다·119kg 에 걸리지 않게)
+  var U_START=['응급','심정지','심장정지','흉통','호흡곤란','숨이','숨을','숨쉬','숨차','숨막','의식','쓰러','기절','실신','출혈','대량출혈','경련','발작','마비','피가','피를','지혈','반응이','반응없','가슴이','가슴통증','가슴 '];
+  var U_PHRASE=['정신이 흐','정신을 잃','정신 잃','가슴 통증','숨 차','숨 막'];
+  var C_START=['떨림','진동','스릴','뿌옇','뿌연','탁해','탁한','탁하','혼탁','복막염','고열','열이','열나'];
+  function starts(list,text){var toks=text.split(/\s+/);for(var i=0;i<toks.length;i++){for(var j=0;j<list.length;j++){if(toks[i].indexOf(list[j].trim())===0&&!(list[j]==='가슴 '&&toks[i]!=='가슴'))return true}}return false}
+  function isUrgent(v){v=' '+v.replace(/\s+/g,' ')+' ';if(/(^|\s)119(?![0-9a-z])/i.test(v))return true;if(starts(U_START,v.trim()))return true;for(var i=0;i<U_PHRASE.length;i++)if(v.indexOf(U_PHRASE[i])>-1)return true;return false}
   function isNum(t){return /\d/.test(t)}
   var JOSA=['에서','으로','은','는','이','가','을','를','도','요','에','의','로'];
   function hit(hay,t){if(hay.indexOf(t)>-1)return true;for(var i=0;i<JOSA.length;i++){var j=JOSA[i];if(t.length>j.length&&t.slice(-j.length)===j&&hay.indexOf(t.slice(0,-j.length))>-1)return true}return false}
   function apply(){
     var terms=q.value.trim().toLowerCase().split(/\s+/).map(function(t){return t.replace(/[\d.,]+[a-z%/]*/g,'')}).filter(Boolean);
-    urgent.hidden=!URGENT.test(q.value+' ');
+    urgent.hidden=!isUrgent(q.value);
+    contact.hidden=!urgent.hidden||!starts(C_START,q.value.trim());
     numnote.hidden=!/\d/.test(q.value)||!urgent.hidden;
+    // 검색할 때는 고른 주제와 상관없이 전체에서 찾는다 (응급 카드가 다른 탭에 있어도 보이게)
+    if(terms.length&&topic!=='all'){topic='all';tabs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.topic==='all')})}
     var pool=cards.filter(function(c){return topic==='all'||c.dataset.topic===topic});
     var match=function(attr){return pool.filter(function(c){var h=c.dataset[attr].toLowerCase();if(attr==='key')h=' '+h.replace(/[,.?()]/g,' ');return terms.every(function(t){return hit(h,attr==='key'?' '+t:t)})})};
     var shown=match('key'); if(!shown.length) shown=match('search');
