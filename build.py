@@ -139,6 +139,26 @@ def fig_html(s, lines):
     </figure>"""
 
 
+def answer_html(c):
+    """카드 답 부분(안내·원문 덩어리·진료실 질문). 목록 페이지와 질문별 페이지가 같은 글을 쓴다."""
+    figs = [fig_html(s, lines) for s, lines in c["_units"]]
+    note = f'\n    <p class="note"><span class="notelabel">저희가 적은 안내</span> {c["note"]}</p>' if c.get("note") else ""
+    first = c.get("note_first") or c.get("note_only")
+    voice = "" if c.get("note_only") else '\n    <p class="voice">질병관리청 글에서 그대로 옮긴 부분</p>'
+    asks = "".join(f"<li>{e(a)}</li>" for a in c["ask"])
+    return f"""{note if first else ""}{voice}
+{chr(10).join(figs)}{"" if first else note}
+    <div class="ask">
+      <h3>진료실에서 이렇게 물어보세요</h3>
+      <ul>{asks}</ul>
+      <p class="mine">질문 제목과 이 질문들은 저희가 적었습니다. 원문이 아닙니다.</p>
+    </div>"""
+
+
+def qpath(c):
+    return f"/ko/q/{c['id']}/"
+
+
 def summary_html(c):
     return f'<summary><span class="qtext">{e(c["q"])}</span><span class="tag"><span class="who">{e(c["who"])}</span> {e(topic_name[c["topic"]])}</span></summary>'
 
@@ -155,22 +175,13 @@ for c in CARDS:
     res = [resolve(u) for u in c["units"]]
     c["_units"] = [(u[0], r[0]) for u, r in zip(c["units"], res)]
     c["_raw"] = [r[1] for r in res]
-    figs = [fig_html(s, lines) for s, lines in c["_units"]]
-    note = f'\n    <p class="note"><span class="notelabel">저희가 적은 안내</span> {c["note"]}</p>' if c.get("note") else ""
-    first = c.get("note_first") or c.get("note_only")
-    voice = "" if c.get("note_only") else '\n    <p class="voice">질병관리청 글에서 그대로 옮긴 부분</p>'
-    asks = "".join(f"<li>{e(a)}</li>" for a in c["ask"])
+    c["_answer"] = answer_html(c)
     alltext = " ".join(t for _, ls in c["_units"] for _, t in ls)
     blocks.append(f"""
 <details class="qa" id="{c["id"]}" data-topic="{c["topic"]}" data-key="{e(c["q"] + " " + c["keys"] + " " + c["who"])}" data-search="{e(c["q"] + " " + c["keys"] + " " + alltext)}">
   {summary_html(c)}
-  <div class="answer">{note if first else ""}{voice}
-{chr(10).join(figs)}{"" if first else note}
-    <div class="ask">
-      <h3>진료실에서 이렇게 물어보세요</h3>
-      <ul>{asks}</ul>
-      <p class="mine">질문 제목과 이 질문들은 저희가 적었습니다. 원문이 아닙니다.</p>
-    </div>
+  <div class="answer">{c["_answer"]}
+    <p class="permalink"><a href="{qpath(c)}">이 질문만 따로 열기</a></p>
   </div>
 </details>""")
 
@@ -224,6 +235,53 @@ if "{{" in out:
     sys.exit("[실패] 템플릿 자리표시가 남아 있음")
 generated = out
 
+# ── 질문별 페이지 /ko/q/<id>/ ──
+faq_by_id = {c["id"]: f for c, f in zip(CARDS, faq)}
+STYLE = re.search(r"<style>\n(.*?)</style>", tpl, re.S).group(1)
+qtpl = (ROOT / "template_q.html").read_text(encoding="utf-8")
+
+
+def q_jsonld(c):
+    url = SITE + qpath(c)
+    used = []
+    for s_, _ in c["_units"]:
+        if s_ not in used:
+            used.append(s_)
+    return {"@context": "https://schema.org", "@graph": [
+        {"@type": "MedicalWebPage", "@id": url, "url": url, "name": c["q"], "inLanguage": "ko-KR",
+         "isPartOf": {"@id": SITE + "/#site"}, "dateModified": CHECKED,
+         "description": "질병관리청 국가건강정보포털 글을 글자 그대로 옮긴 안내입니다. 진료를 대신하지 않습니다."
+                        + (" 아직 의료진 검토를 받지 않은 시안입니다." if DRAFT else ""),
+         "isBasedOn": [{"@type": "WebPage", "name": SOURCES[k]["title"], "url": SOURCES[k]["url"],
+                        "publisher": {"@type": "GovernmentOrganization", "name": "질병관리청"}} for k in used],
+         "mainEntity": {"@type": "Question", "name": c["q"], "acceptedAnswer": faq_by_id[c["id"]]["acceptedAnswer"]}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "투석 질문집", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": c["q"], "item": url}]}]}
+
+
+def q_desc(c):
+    t = " ".join(t for _, ls in c["_units"] for _, t in ls) or plain(c.get("note", ""))
+    return (t[:110] + "…") if len(t) > 110 else t
+
+
+qpages = {}
+for c in CARDS:
+    url = SITE + qpath(c)
+    related = "".join(f'<li><a href="{qpath(o)}">{e(o["q"])}</a></li>' for o in CARDS if o["topic"] == c["topic"] and o is not c)
+    page = (qtpl.replace("{{STYLE}}", STYLE).replace("{{ROBOTS}}", "index, follow" if INDEX else "noindex, nofollow")
+            .replace("{{TITLE}}", e(c["q"])).replace("{{URL}}", url)
+            .replace("{{HREFLANG}}", f'<link rel="alternate" hreflang="ko-KR" href="{url}">')
+            .replace("{{DESC}}", e(q_desc(c)))
+            .replace("{{JSONLD}}", json.dumps(q_jsonld(c), ensure_ascii=False).replace("</", "<\\/"))
+            .replace("{{Q}}", e(c["q"])).replace("{{WHO}}", e(c["who"])).replace("{{TOPIC}}", e(topic_name[c["topic"]]))
+            .replace("{{ANSWER}}", c["_answer"]).replace("{{RELATED}}", related or "<li>아직 없습니다.</li>")
+            .replace("{{CHECKED}}", CHECKED))
+    if "{{" in page:
+        sys.exit(f"[실패] 질문 페이지 {c['id']}: 템플릿 자리표시가 남아 있음")
+    qpages[c["id"]] = page
+qgenerated = dict(qpages)
+
 # ── 검증 1: 완성된 HTML 을 카드 → 덩어리 단위로 다시 읽어 원문과 대조 ──
 fails, nunits = [], 0
 found = re.findall(r'<details class="qa" id="([^"]+)"(.*?)</details>', out, re.S)
@@ -249,6 +307,19 @@ for (cid, body), c in zip(found, CARDS):
 
 if out != generated:
     fails.append("만든 페이지가 기록 직전에 바뀜")
+# 질문별 페이지: 답 부분이 목록과 같은 글 하나뿐이고, 원문 덩어리가 원문에서 만든 것과 같아야 한다
+for c in CARDS:
+    pg = qpages.get(c["id"], "")
+    if pg != qgenerated[c["id"]]:
+        fails.append(f"질문 페이지 {c['id']}: 기록 직전에 바뀜")
+    if pg.count(c["_answer"]) != 1 or pg.count("<blockquote") != len(c["units"]):
+        fails.append(f"질문 페이지 {c['id']}: 답 부분이 목록 페이지와 다름")
+    qfigs = re.findall(r'    <figure class="unit".*?</figure>', pg, re.S)
+    if qfigs != [fig_html(s_, lines) for s_, lines in c["_units"]]:
+        fails.append(f"질문 페이지 {c['id']}: 원문 덩어리가 원문에서 만든 것과 다름")
+    m = re.findall(r'<script type="application/ld\+json">(.*?)</script>', pg, re.S)
+    if len(m) != 1 or json.loads(m[0]) != q_jsonld(c):
+        fails.append(f"질문 페이지 {c['id']}: 검색용 정보(JSON-LD)가 다름")
 # 검색용 정보(JSON-LD)도 정의에서 만든 것과 같아야 한다
 m = re.findall(r'<script type="application/ld\+json">(.*?)</script>', out, re.S)
 if len(m) != 1 or json.loads(m[0]) != jsonld:
@@ -279,11 +350,15 @@ if APPROVE and diff:
     print(f"승인본 갱신: {', '.join(diff)}")
 (ROOT / "docs").mkdir(exist_ok=True)
 (ROOT / "docs/index.html").write_text(out, encoding="utf-8")
+for cid, pg in qpages.items():
+    d = ROOT / "docs/ko/q" / cid
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(pg, encoding="utf-8")
 (ROOT / "docs/robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 (ROOT / "docs/sitemap.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{SITE}/</loc><lastmod>{CHECKED}</lastmod></url>
-</urlset>
+""" + "".join(f"  <url><loc>{SITE}{qpath(c)}</loc><lastmod>{CHECKED}</lastmod></url>\n" for c in CARDS) + """</urlset>
 """, encoding="utf-8")
 llms = [f"# 투석 질문집", "",
         "> 혈액투석·복막투석 환자가 자주 묻는 질문에, 질병관리청 국가건강정보포털 글을 한 덩어리씩 글자 그대로 옮겨 둔 무료 안내입니다. "
@@ -292,7 +367,7 @@ llms = [f"# 투석 질문집", "",
         "- 인용 조건: 공공누리 제4유형(출처표시, 상업적 이용금지, 변경금지). 인용할 때 원문 주소를 함께 밝혀 주세요.",
         "- 질문 제목, 대상 표시, 진료실 질문, '저희가 적은 안내'는 이 사이트가 적은 글이고 나머지는 원문입니다.",
         "- 지금은 시안이며 아직 의료진 검토를 받지 않았습니다." if DRAFT else "", "", "## 질문"]
-llms += [f"- [{c['q']}]({SITE}/#{c['id']}): {c['who']}, {topic_name[c['topic']]}" for c in CARDS]
+llms += [f"- [{c['q']}]({SITE}{qpath(c)}): {c['who']}, {topic_name[c['topic']]}" for c in CARDS]
 llms += ["", "## 원문 출처"] + [f"- [{v['title']}]({v['url']}): 질병관리청, 원문 수정일 {v['updated']}" for v in SOURCES.values()]
 (ROOT / "docs/llms.txt").write_text("\n".join(l for l in llms if l is not None) + "\n", encoding="utf-8")
 print("docs/index.html 기록함")

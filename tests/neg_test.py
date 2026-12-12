@@ -4,7 +4,7 @@
 import shutil, subprocess, sys, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-FILES = ["build.py", "cards.py", "template.html", "approved.json"]
+FILES = ["build.py", "cards.py", "template.html", "template_q.html", "approved.json"]
 
 # (이름, 고칠 파일, 바꿀 글, 새 글)
 CASES = [
@@ -60,6 +60,12 @@ CASES = [
     ("혈관 접근로 span 이 중간 제목을 넘어 끝나기", "cards.py",
      '("hd", "span", "1. 혈관 접근로", "그러나 항상 몸 밖으로 관이")',
      '("hd", "span", "1. 혈관 접근로", "혈액투석은 전문적인 치료이기")'),
+    ("질문 페이지 원문 문단 숨기기", "build.py",
+     "# ── 검증 1", 'qpages["peritonitis"] = qpages["peritonitis"].replace("<p>→ 이런 증상", "<p hidden>→ 이런 증상", 1)\n# ── 검증 1'),
+    ("질문 페이지 원문에 글 끼워 넣기", "build.py",
+     "# ── 검증 1", 'qpages["water"] = qpages["water"].replace("</blockquote>", "<p>괜찮습니다.</p></blockquote>", 1)\n# ── 검증 1'),
+    ("질문 페이지 검색용 정보 바꾸기", "build.py",
+     "# ── 검증 1", 'qpages["hyperk"] = qpages["hyperk"].replace("MedicalWebPage", "WebPage", 1)\n# ── 검증 1'),
 ]
 
 
