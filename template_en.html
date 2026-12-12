@@ -72,11 +72,11 @@ blockquote .fig{font-style:italic;color:var(--sage)}
   var cards=[].slice.call(document.querySelectorAll('.qa')), tabs=[].slice.call(document.querySelectorAll('.tab'));
   var q=document.getElementById('q'), empty=document.getElementById('empty'), numnote=document.getElementById('numnote'), urgent=document.getElementById('urgent'), contact=document.getElementById('contact'), topic='all';
   // whole words only, so "chestnut" or "breathing exercise" do not trigger the 911 box
-  var U_WORD=['911','emergency','unconscious','faint','fainted','fainting','seizure','seizures','stroke','collapsed','confused','confusion'];
-  var U_PHRASE=['chest pain','chest hurts','chest pressure','tight chest','heart attack','short of breath','shortness of breath','trouble breathing','hard to breathe','cannot breathe',"can't breathe",'cant breathe','not breathing','passed out','pass out','bleeding wont stop',"bleeding won't stop",'bleeding will not stop','wont stop bleeding',"won't stop bleeding",'heavy bleeding','lot of blood','bleeding a lot'];
+  var U_WORD=['911','emergency','unconscious','unresponsive','faint','fainted','fainting','seizure','seizures','stroke','collapsed','confused','confusion'];
+  var U_PHRASE=['chest pain','chest hurts','chest pressure','tight chest','heart attack','short of breath','shortness of breath','trouble breathing','difficulty breathing','hard to breathe','catch my breath','out of breath','not responding','chest tightness','chest is tight','cannot breathe',"can't breathe",'cant breathe','not breathing','passed out','pass out','bleeding wont stop',"bleeding won't stop",'bleeding will not stop','wont stop bleeding',"won't stop bleeding",'heavy bleeding','lot of blood','bleeding a lot'];
   var C_WORD=['fever','chills','cloudy','peritonitis','pus','thrill'];
   var C_PHRASE=['belly pain','belly hurts','stomach pain','stomach hurts','abdominal pain','no buzz','lost the buzz','no thrill','no vibration','cannot feel the vibration',"can't feel",'exit site red','red exit site'];
-  function words(v){return v.toLowerCase().replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean)}
+  function words(v){return v.toLowerCase().replace(/[\u2018\u2019\u02BC\u0060\u00B4]/g,"'").replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean)}
   function has(v,W,P){var w=words(v),s=' '+w.join(' ')+' ';for(var i=0;i<W.length;i++)if(w.indexOf(W[i])>-1)return true;for(var j=0;j<P.length;j++)if(s.indexOf(' '+P[j]+' ')>-1)return true;return false}
   function apply(){
     var terms=words(q.value).map(function(t){return t.replace(/^[\d.,]+[a-z%/]*$/,'')}).filter(Boolean);

@@ -14,6 +14,9 @@ CASES = [  # (query, expected box: "911" | "contact" | None)
     ("fever", "contact"), ("cloudy fluid", "contact"), ("peritonitis", "contact"), ("belly pain", "contact"),
     ("stomach hurts", "contact"), ("no thrill", "contact"), ("lost the buzz", "contact"), ("chills", "contact"),
     ("pus at exit site", "contact"),
+    ("I can’t breathe", "911"), ("bleeding won’t stop", "911"), ("won’t stop bleeding", "911"),
+    ("difficulty breathing", "911"), ("can’t catch my breath", "911"), ("unresponsive", "911"),
+    ("not responding", "911"), ("chest tightness", "911"), ("I can’t feel the buzz", "contact"),
     ("chestnut", None), ("breathing exercise", None), ("potassium 6.2", None), ("water", None), ("banana", None),
     ("salt substitute", None), ("graft", None), ("weight gain", None), ("feverfew", None),
 ]
