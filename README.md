@@ -12,3 +12,14 @@
 - 회귀 시험: `python3 tests/neg_test.py` (잘못된 입력 23가지가 모두 막혀야 함).
 - 응급 안내 시험: `<playwright python> tests/emergency_test.py [주소]` (검색어 30개가 119 / 투석실 연락 / 없음 중 맞는 상자를 띄워야 함).
 - `build.py` 의 `INDEX`(검색 노출, 2026-12-12부터 True)와 `DRAFT`(의료진 검토 전 표시)는 따로 움직인다. 의료 판단·개인 수치 해석 없음.
+
+## English (United States) edition — /en/ (2026-12-12)
+
+- `cards_en.py` + `sources/en/niddk_*.txt` (made by `tools/fetch_niddk.py`) → `python3 build_en.py` → `docs/en/` (index, `q/<id>/`, `sitemap.xml`, `llms.txt`).
+- Source: NIDDK patient pages. Licence checked 2026-12-12 at https://www.niddk.nih.gov/copyright ("copyright free … acknowledge NIDDK"). The build stops if a source's licence status is not `ok` or its "Last Reviewed" date is not in the snapshot.
+- Units: `sec` (heading + everything under it) or `lead` (heading + text before its first sub-heading, used to leave out fill-in worksheets). Tables are refused.
+- The Korean KDCA text is NOT translated (KOGL type 4 = no derivatives). The English edition is separate content.
+- Emergency number 911. The build stops if `119` or Korean text appears anywhere in the English output.
+- Approval lock: `approved_en.json` (`--approve` after a human reads the change).
+- Tests: `python3 tests/neg_test_en.py` (17 broken inputs, each must stop the build for the stated reason), `<playwright python> tests/emergency_test_en.py` (30 emergency-box queries + 7 searches + no 119 on the page).
+- `/` and `/en/` link to each other with hreflang; `robots.txt` lists both sitemaps.

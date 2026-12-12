@@ -354,7 +354,7 @@ for cid, pg in qpages.items():
     d = ROOT / "docs/ko/q" / cid
     d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(pg, encoding="utf-8")
-(ROOT / "docs/robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+(ROOT / "docs/robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/en/sitemap.xml\n", encoding="utf-8")
 (ROOT / "docs/sitemap.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{SITE}/</loc><lastmod>{CHECKED}</lastmod></url>
@@ -366,7 +366,9 @@ llms = [f"# 투석 질문집", "",
         f"- 원문 확인일: {CHECKED}",
         "- 인용 조건: 공공누리 제4유형(출처표시, 상업적 이용금지, 변경금지). 인용할 때 원문 주소를 함께 밝혀 주세요.",
         "- 질문 제목, 대상 표시, 진료실 질문, '저희가 적은 안내'는 이 사이트가 적은 글이고 나머지는 원문입니다.",
-        "- 지금은 시안이며 아직 의료진 검토를 받지 않았습니다." if DRAFT else "", "", "## 질문"]
+        "- 지금은 시안이며 아직 의료진 검토를 받지 않았습니다." if DRAFT else "",
+        f"- 영어(미국) 판: {SITE}/en/ (미국 NIDDK 원문을 옮긴 별도 내용이며 이 한국어 글의 번역이 아닙니다. 안내: {SITE}/en/llms.txt)",
+        "", "## 질문"]
 llms += [f"- [{c['q']}]({SITE}{qpath(c)}): {c['who']}, {topic_name[c['topic']]}" for c in CARDS]
 llms += ["", "## 원문 출처"] + [f"- [{v['title']}]({v['url']}): 질병관리청, 원문 수정일 {v['updated']}" for v in SOURCES.values()]
 (ROOT / "docs/llms.txt").write_text("\n".join(l for l in llms if l is not None) + "\n", encoding="utf-8")

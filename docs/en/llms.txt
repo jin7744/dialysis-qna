@@ -1,0 +1,36 @@
+# Dialysis Questions
+
+> Free answers to common questions from people on hemodialysis and peritoneal dialysis in the United States. Each answer is a whole section quoted word for word from the National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK). It does not replace medical care. In an emergency, call 911.
+
+- Sources checked: 2026-12-12. NIDDK last reviewed these pages between 2016 and 2018.
+- Question titles, audience labels, questions for the care team, and notes marked 'Our note' were written by this site. Everything else is NIDDK text.
+- When citing, please link the NIDDK source page.
+- Draft: not yet reviewed by a doctor or nurse.
+
+## Questions
+- [My used dialysis solution is cloudy, my belly hurts, or I have a fever.](https://tuseok.kr/en/q/peritonitis/): Peritoneal dialysis, Call your care team now
+- [What problems can happen during hemodialysis?](https://tuseok.kr/en/q/hd_problems/): Hemodialysis, Call your care team now
+- [Why do I have to limit how much I drink?](https://tuseok.kr/en/q/water/): Hemodialysis, Food and fluids
+- [What is my dry weight?](https://tuseok.kr/en/q/dryweight/): Hemodialysis, Food and fluids
+- [What do I need to know about potassium?](https://tuseok.kr/en/q/potassium/): Hemodialysis, Food and fluids
+- [Why do I have to watch phosphorus?](https://tuseok.kr/en/q/phosphorus/): Hemodialysis, Food and fluids
+- [How much protein should I eat on hemodialysis?](https://tuseok.kr/en/q/protein/): Hemodialysis, Food and fluids
+- [Why should I eat less salt (sodium)?](https://tuseok.kr/en/q/salt/): Hemodialysis, Food and fluids
+- [Do I need to change what I eat on peritoneal dialysis?](https://tuseok.kr/en/q/pd_diet/): Peritoneal dialysis, Peritoneal dialysis
+- [How do I take care of my catheter exit site?](https://tuseok.kr/en/q/exitsite/): Peritoneal dialysis, Peritoneal dialysis
+- [How will peritoneal dialysis change my daily routine?](https://tuseok.kr/en/q/pd_daily/): Peritoneal dialysis, Peritoneal dialysis
+- [Can I exercise on peritoneal dialysis?](https://tuseok.kr/en/q/pd_exercise/): Peritoneal dialysis, Peritoneal dialysis
+- [There is a bulge near my belly button or groin.](https://tuseok.kr/en/q/pd_hernia/): Peritoneal dialysis, Peritoneal dialysis
+- [I am gaining weight on peritoneal dialysis.](https://tuseok.kr/en/q/pd_weight/): Peritoneal dialysis, Peritoneal dialysis
+- [Before access surgery, how do I protect the veins in my arm?](https://tuseok.kr/en/q/prearm/): Hemodialysis, Hemodialysis access
+- [What is the difference between a fistula, a graft, and a catheter?](https://tuseok.kr/en/q/access/): Hemodialysis, Hemodialysis access
+- [How do I take care of my vascular access every day?](https://tuseok.kr/en/q/access_care/): Hemodialysis, Hemodialysis access
+- [Does dialysis cure kidney failure?](https://tuseok.kr/en/q/forever/): Everyone on dialysis, Living with dialysis
+- [When do I have to start dialysis?](https://tuseok.kr/en/q/start/): Everyone on dialysis, Living with dialysis
+
+## Sources
+- [Hemodialysis](https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/hemodialysis): NIDDK, last reviewed January 2018
+- [Peritoneal Dialysis](https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/peritoneal-dialysis): NIDDK, last reviewed January 2018
+- [Eating & Nutrition for Hemodialysis](https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/hemodialysis/eating-nutrition): NIDDK, last reviewed September 2016
+- [Eating & Nutrition for Peritoneal Dialysis](https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/peritoneal-dialysis/eating-nutrition): NIDDK, last reviewed August 2018
+- [Choosing a Treatment for Kidney Failure](https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/choosing-treatment): NIDDK, last reviewed January 2018

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-US" data-size="1">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="{{ROBOTS}}">
+<title>Dialysis Questions | Common questions from people on hemodialysis and peritoneal dialysis</title>
+<link rel="canonical" href="{{URL}}">
+{{HREFLANG}}
+<meta name="description" content="Free answers to common dialysis questions, quoted word for word from the U.S. National Institutes of Health (NIDDK), with questions to ask your care team.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:site_name" content="Dialysis Questions">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Dialysis Questions">
+<meta property="og:description" content="Common dialysis questions, answered with NIDDK text quoted word for word, plus questions to ask your care team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{{JSONLD}}</script>
+<style>
+{{STYLE}}
+blockquote ul{margin:0 0 .85rem;padding-left:1.3rem}
+blockquote li{margin:.2rem 0}
+blockquote h4{font-family:inherit;font-size:1em;margin:0 0 .5rem}
+blockquote .fig{font-style:italic;color:var(--sage)}
+</style>
+</head>
+<body>
+<div class="safety"><div class="wrap"><p>This site does not replace medical care. If you suddenly feel very sick, call your dialysis center right away, or call 911.</p><p class="draftbar">This is a draft. It has not been reviewed by a doctor or nurse yet.</p></div></div>
+<main class="wrap">
+  <div class="masthead">
+    <h1>Dialysis Questions</h1>
+    <button type="button" class="size" id="size" aria-label="Change text size">Text size: normal</button>
+  </div>
+  <p class="lang"><a href="/" hreflang="ko" lang="ko">한국어</a></p>
+  <p class="lede">Questions people on dialysis often ask, each answered with a whole section of text from the U.S. National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK), quoted without changes. Hemodialysis and peritoneal dialysis can have different answers, so check the label under each question. Only your care team can say what is right for you, so we added questions you can ask them.</p>
+
+  <label class="searchlabel" for="q">What do you want to know?</label>
+  <input id="q" type="search" autocomplete="off" placeholder="e.g. potassium, fistula">
+  <p class="urgent" id="urgent" role="alert" hidden>If you have chest pain, trouble breathing, confusion, fainting, or bleeding that will not stop, stop reading and call 911 now.</p>
+  <p class="urgent contact" id="contact" role="alert" hidden>If your fistula or graft has lost its buzz, your used peritoneal dialysis fluid is cloudy, your belly hurts, or you have a fever, do not wait for your next visit. Call your dialysis center now. If you cannot reach them, go to the emergency room.</p>
+  <p class="numnote" id="numnote" hidden>This site does not judge whether a lab number is OK. Show the number to your care team and ask them.</p>
+
+  <nav class="tabs" aria-label="Topics">{{TABS}}</nav>
+  <p class="empty" id="empty" role="status" hidden>No questions match. Try another word, or <button type="button" class="clearq" id="clearq">clear the search</button></p>
+
+  <section class="list" aria-label="Questions">
+{{CARDS}}
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <h2>About this site <span class="draft">draft</span></h2>
+    <p>No ads and no sign-up. Search runs only on your device; we do not receive or store what you type. GitHub Pages, which serves this site, and Google Fonts may log visits (such as IP addresses). This draft has only {{COUNT}} questions and has not been reviewed by a doctor or nurse yet.</p>
+    <h2>Sources</h2>
+    <p>The quoted text comes from the National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK), part of the National Institutes of Health. NIDDK says most of its content is copyright free and may be reproduced if NIDDK is named as the source. We copied whole sections without changes. Pictures, videos, and tables mentioned in the text are on the original pages. NIDDK last reviewed these pages between 2016 and 2018, so newer treatments may not be covered. This site is not run, reviewed, or endorsed by NIDDK or NIH.</p>
+    <ul>{{SOURCES}}</ul>
+    <p><a href="https://www.niddk.nih.gov/copyright" rel="noopener" target="_blank">NIDDK copyright policy</a></p>
+    <p>We last checked the original pages on {{CHECKED}}.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('size'), names=['','normal','large','extra large'];
+  function setSize(n){root.dataset.size=n;btn.textContent='Text size: '+names[n];try{localStorage.setItem('size',n)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('size')}catch(e){}
+  setSize(saved&&names[saved]?saved:1);
+  btn.addEventListener('click',function(){setSize(root.dataset.size%3+1)});
+
+  var cards=[].slice.call(document.querySelectorAll('.qa')), tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var q=document.getElementById('q'), empty=document.getElementById('empty'), numnote=document.getElementById('numnote'), urgent=document.getElementById('urgent'), contact=document.getElementById('contact'), topic='all';
+  // whole words only, so "chestnut" or "breathing exercise" do not trigger the 911 box
+  var U_WORD=['911','emergency','unconscious','faint','fainted','fainting','seizure','seizures','stroke','collapsed','confused','confusion'];
+  var U_PHRASE=['chest pain','chest hurts','chest pressure','tight chest','heart attack','short of breath','shortness of breath','trouble breathing','hard to breathe','cannot breathe',"can't breathe",'cant breathe','not breathing','passed out','pass out','bleeding wont stop',"bleeding won't stop",'bleeding will not stop','wont stop bleeding',"won't stop bleeding",'heavy bleeding','lot of blood','bleeding a lot'];
+  var C_WORD=['fever','chills','cloudy','peritonitis','pus','thrill'];
+  var C_PHRASE=['belly pain','belly hurts','stomach pain','stomach hurts','abdominal pain','no buzz','lost the buzz','no thrill','no vibration','cannot feel the vibration',"can't feel",'exit site red','red exit site'];
+  function words(v){return v.toLowerCase().replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean)}
+  function has(v,W,P){var w=words(v),s=' '+w.join(' ')+' ';for(var i=0;i<W.length;i++)if(w.indexOf(W[i])>-1)return true;for(var j=0;j<P.length;j++)if(s.indexOf(' '+P[j]+' ')>-1)return true;return false}
+  function apply(){
+    var terms=words(q.value).map(function(t){return t.replace(/^[\d.,]+[a-z%/]*$/,'')}).filter(Boolean);
+    urgent.hidden=!has(q.value,U_WORD,U_PHRASE);
+    contact.hidden=!urgent.hidden||!has(q.value,C_WORD,C_PHRASE);
+    numnote.hidden=!/\d/.test(q.value.replace(/\b911\b/g,''))||!urgent.hidden;
+    if(terms.length&&topic!=='all'){topic='all';tabs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.topic==='all')})}
+    var pool=cards.filter(function(c){return topic==='all'||c.dataset.topic===topic});
+    var stem=function(t){return t.length>4&&t.slice(-1)==='s'?t.slice(0,-1):t};
+    var match=function(attr){return pool.filter(function(c){var h=' '+c.dataset[attr].toLowerCase().replace(/[^a-z0-9' ]+/g,' ');return terms.every(function(t){return h.indexOf(' '+stem(t))>-1})})};
+    var shown=match('key'); if(!shown.length) shown=match('search');
+    cards.forEach(function(c){c.hidden=shown.indexOf(c)<0});
+    empty.hidden=shown.length>0;
+  }
+  q.addEventListener('input',apply);
+  document.getElementById('clearq').addEventListener('click',function(){q.value='';apply();q.focus()});
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    topic=t.dataset.topic; tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t)}); apply();
+  })});
+  if(location.hash){var el=document.getElementById(location.hash.slice(1)); if(el&&el.tagName==='DETAILS'){el.open=true}}
+})();
+</script>
+</body>
+</html>

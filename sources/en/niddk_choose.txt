@@ -1,0 +1,226 @@
+H2	How soon should I start learning about what type of treatment to have?
+P	Start learning early about treatment options—before you need one. You’ll have time to
+LI	learn about the different treatment options
+LI	talk with other people who are living with dialysis, a transplant, or conservative management
+LI	share your thoughts with your family and loved ones so they can learn about your treatment choices, too
+LI	work with your health care team to create a kidney failure treatment plan
+LI	prepare yourself mentally and physically for the changes ahead
+P	Creating a treatment plan and sharing it with your family gives you more control.
+FIG	Learn about treatment options before you need treatment for kidney failure.
+H2	What are my treatment options for kidney failure?
+P	You can choose one of three treatment options to filter your blood and take over a small part of the work your damaged kidneys can no longer do. A fourth option offers care without replacing the work of the kidneys. None of these treatments will help your kidneys get better. However, they all can help you feel better.
+LI	Hemodialysis uses a machine to move your blood through a filter outside your body, removing wastes.
+LI	Peritoneal dialysis uses the lining of your belly to filter your blood inside your body, removing wastes.
+LI	Kidney transplant is surgery to place a healthy kidney from a person who has just died, or from a living person, into your body to filter your blood.
+LI	Conservative management treats kidney failure without dialysis or a transplant. You’ll work with your health care team to manage symptoms and preserve your kidney function and quality of life as long as possible.
+P	Doing well with kidney failure is a challenge, and it works best if you
+LI	stick to your treatment schedule.
+LI	review your medicines with your health care provider at every visit. You are the only one who knows how your body is responding to each of your medicines. It’s really important that your provider knows which medicines you are taking.
+LI	follow a special eating plan.
+LI	are active most days of the week.
+H2	What are the basics about hemodialysis?
+P	Hemodialysis can replace part of your kidney function. In hemodialysis, your blood goes through a filter outside your body and filtered blood is returned to your body. Hemodialysis
+LI	filters your blood to remove harmful wastes and extra fluid
+LI	helps control blood pressure
+LI	helps balance important minerals, such as potassium, sodium, and calcium in your blood
+P	Hemodialysis isn’t a cure for kidney failure, but it can help you feel better and live longer. You will also need to change what you eat, take medicines, and limit the amount of water and other liquids you drink and get from food.
+FIG	During hemodialysis, your blood is pumped through a filter outside your body.
+P	Before you can start hemodialysis, you’ll need to have minor surgery to create a vascular access—a place on your body where you insert needles to allow your blood to flow from and return to your body during dialysis.
+P	You can have hemodialysis at a dialysis center or in your home. Hemodialysis is usually done at a dialysis center three times a week, with each session lasting about 4 hours.
+H3	What are the pros and cons of in-center dialysis and home hemodialysis?
+P	Pros: Dialysis center
+LI	Dialysis centers are widely available in many parts of the country.
+LI	Trained health care providers are with you at all times and help provide the treatment.
+LI	You can get to know other people with kidney failure who also need hemodialysis.
+LI	You don’t have to have a trained partner or keep equipment in your home.
+P	Cons: Dialysis center
+LI	The center arranges treatments, so your schedule is less flexible.
+LI	You must travel to the center for treatment.
+LI	A longer time between treatments means you will have the strictest limits on diet and liquids—because wastes and extra fluid can build up in your body. Having too much fluid in your blood can raise blood pressure and stress your heart. Removing too much fluid too fast during standard hemodialysis also can stress the heart.
+LI	You may have more “ups and downs” in how you feel from day to day because of the longer time between treatments.
+LI	Feeling better after a treatment may take a few hours.
+P	Pros: Home hemodialysis
+LI	You gain a sense of control over your treatments.
+LI	You can choose what time to have the treatment; however, you should follow your doctor’s orders about how many times a week you need treatment.
+LI	You don’t have to travel to a dialysis center.
+LI	The flexible schedule makes it easier to work outside the home.
+LI	You can travel with a hemodialysis machine or arrange for in-center treatment at your destination.
+LI	You’ll have fewer “ups and downs” in how you feel from day to day because of more frequent treatments.
+LI	You’ll have fewer limits on diet and liquids because the shorter time between sessions prevents waste and extra fluid buildup.
+LI	You can spend more time with loved ones and doing other things because you don’t have to go to the dialysis center three times a week.
+P	Cons: Home hemodialysis
+LI	Not all dialysis centers offer home hemodialysis training and support.
+LI	You and a family member or friend will have to set aside several weeks for training.
+LI	Helping with treatments may be stressful for your treatment partner.
+LI	You need space at home to store the hemodialysis machine and supplies.
+LI	You’ll need to learn to put dialysis needles into your vascular access.
+LI	Medicare and private insurance companies may limit the number of home hemodialysis treatments they will pay for. Few people can afford the costs for additional treatments.
+H3	What questions should I ask about hemodialysis?
+P	You may want to ask your health care provider these questions:
+LI	Is hemodialysis the best treatment choice for me? Why?
+LI	If I’m treated at a dialysis center, can I go to the center of my choice?
+LI	What should I look for in a dialysis center?
+LI	Will my kidney doctor see me at the dialysis center?
+LI	What does hemodialysis feel like?
+LI	How will hemodialysis affect my ____ [blood pressure, diabetes, other conditions]?
+LI	Is home hemodialysis available in my area? What type of training will I need? Who will train my partner and me?
+LI	Will I be able to keep working? Can I have treatments at night? Will I be able to care for my children?
+LI	How much should I exercise?
+LI	Who do I contact if I have problems?
+LI	Who will be on my health care team? How can the members of my health care team help me?
+LI	If I do home hemodialysis, will my insurance pay for more than three sessions a week?
+LI	Who can I talk with about finances, sex, or family concerns?
+LI	Can I talk with someone who is on dialysis?
+P	Learn about hemodialysis.
+H2	What are the basics about peritoneal dialysis?
+P	You do peritoneal dialysis at home. Peritoneal dialysis uses the lining of your belly to filter wastes and extra fluid from your body. This lining, called the peritoneum, surrounds your abdominal cavity and replaces part of your kidney function.
+FIG	You can do peritoneal dialysis at home.
+P	You’ll need to have minor surgery a few weeks before you start peritoneal dialysis. A doctor will place a soft tube, called a catheter, in your belly. The catheter stays in your belly permanently. When you start peritoneal dialysis, you’ll empty a kind of salty water, called dialysis solution, from a plastic bag through the catheter into your belly. When the bag is empty, you can disconnect your catheter from the bag so you can move around and do your normal activities. While the dialysis solution is inside your belly, it soaks up wastes and extra fluid from your body. After a few hours, you drain the used dialysis solution through another tube into a drain bag. You can throw away the used dialysis solution, now filled with wastes and extra fluid, in a toilet or tub. Then you start over with a fresh bag of dialysis solution. The process of emptying the used dialysis solution and refilling your belly with fresh solution is called an exchange.
+P	You can choose which type of peritoneal dialysis will best fit your life.
+LI	Continuous ambulatory peritoneal dialysis (CAPD)—An exchange takes about 30 to 40 minutes, and most people need to do four exchanges per day. You sleep with solution in your belly at night.
+LI	Automated peritoneal dialysis, which uses a machine called a cycler to do three to five exchanges per night while you sleep. You may have to do one exchange during the day without the machine.
+P	You may need a combination of CAPD and automated peritoneal dialysis if you weigh more than 175 pounds or if your peritoneum filters wastes slowly. For example, some people use a cycler at night and perform one exchange during the day. Others do four exchanges during the day and use a minicycler to perform one or more exchanges during the night. You’ll work with your health care team to find the best schedule for you.
+H3	What are the pros and cons of CAPD and automated peritoneal dialysis?
+P	With either CAPD or automated peritoneal dialysis, you gain a sense of control over your treatments and don’t need the help of a partner. After you’re trained, you can do CAPD and automated peritoneal dialysis by yourself. With peritoneal dialysis, you’ll have boxes of dialysis solution taking up space in your home.
+P	CAPD pros
+LI	You don’t need a machine to do CAPD.
+LI	You can do CAPD at the times you choose, as long as you complete the required number of exchanges each day.
+LI	You can do CAPD in many locations.
+LI	You can travel as long as you bring dialysis supplies with you or have them delivered to where you’re going.
+P	CAPD cons
+LI	CAPD can disrupt your daily routine.
+LI	CAPD is a continuous treatment, and you need to do all exchanges 7 days a week.
+P	Automated peritoneal dialysis pros
+LI	You can do exchanges at night while you sleep.
+LI	You may not have to perform exchanges during the day.
+LI	You can travel as long as you bring dialysis supplies with you or have them delivered to where you’re going.
+P	Automated peritoneal dialysis cons
+LI	You need a machine. If you travel, you may have to carry your cycler with you.
+LI	Your connection to the cycler limits your movement at night.
+H3	What questions should I ask about peritoneal dialysis?
+P	You may want to ask your health care provider these questions:
+LI	Is peritoneal dialysis the best treatment choice for me? Why? If yes, which type is best?
+LI	What type of training do I need, and how long will it take?
+LI	What does peritoneal dialysis feel like?
+LI	How will peritoneal dialysis affect my ____ [blood pressure, diabetes, other conditions]?
+LI	Will I be able to keep working?
+LI	Will I be able to care for my children?
+LI	How much should I exercise?
+LI	Where do I store supplies?
+LI	How often do I see my doctor?
+LI	Who will be on my health care team? How can the members of my health care team help me?
+LI	Who do I contact if I have problems?
+LI	Who can I talk with about finances, sex, or family concerns?
+LI	Can I talk with someone who is on peritoneal dialysis?
+P	Learn about peritoneal dialysis.
+H2	Does dialysis cure kidney failure?
+P	No. Even when very well done, dialysis only replaces part of your kidney function. Hemodialysis and peritoneal dialysis allow people with kidney failure to feel better and continue doing the things they enjoy, but neither replaces all of the jobs that healthy kidneys do. Over the years, kidney disease can cause other problems, such as heart disease, bone disease, arthritis, nerve damage, infertility, and malnutrition. These problems won’t go away with dialysis; however, doctors now have new and better ways to prevent or treat them. You should discuss these problems and their treatments with your doctor.
+P	Watch a video of a doctor describing hemodialysis and peritoneal dialysis.
+H2	When do I have to start dialysis?
+P	For most people, the need for dialysis comes on slowly. Symptoms, such as losing your desire to eat and losing muscle, may begin so slowly that you don’t notice them. Many people start dialysis when their kidney function (glomerular filtration rate) is between 5 and 10. When kidney function is this low, you may have symptoms from kidney failure and starting dialysis may help relieve them. Starting dialysis can help you regain your appetite and maintain your strength, which is harder to rebuild than it is to retain. Your health care provider can help you decide the best time to begin treatment.
+H2	What are the basics about kidney transplant?
+P	Kidney transplant is surgery to place a healthy donor kidney into your body. A working, transplanted kidney does a better job filtering wastes and keeping you healthy than dialysis, but it still isn’t a cure.
+P	When you have a transplant, surgeons usually leave your old kidneys in place and connect the donated kidney to an artery and a vein in your groin. The surgeon also transplants the ureter from the donor to let urine flow from your new kidney into your bladder. The transplanted kidney takes over the job of filtering your blood.
+FIG	Your surgeon connects the transplanted kidney to your blood vessels and your bladder. Your blood flows through an artery into the transplanted kidney and a vein takes filtered blood out. Your urine flows through a transplanted ureter to your bladder.
+P	Your body normally attacks anything it sees as foreign, so to keep your body from attacking the donor kidney, you will need to take immunosuppressants —also called anti-rejection medicines. Like all strong medicines, anti-rejection medicines have side effects.
+P	A transplant center can place you on the waiting list for a donor kidney if you have permanent kidney damage and your kidney function is 20 or less. While you’re waiting for a kidney transplant, you may need to start dialysis.
+H3	What are the pros and cons of a kidney transplant?
+P	Together, you and your transplant team should weigh the pros and cons of a kidney transplant.
+P	Pros
+LI	A transplanted kidney works like a healthy kidney.
+LI	If you have a living donor, you can choose the time of your operation.
+LI	You may feel healthier and have a better quality of life.
+LI	You’ll have fewer diet restrictions.
+LI	You won’t need dialysis.
+LI	People who get a donated kidney have a greater chance of living a longer life than those who stay on dialysis.
+P	Cons
+LI	A kidney transplant requires surgery, which involves certain risks, such as infection.
+LI	You’ll go through extensive medical testing at the transplant clinic.
+LI	You may need to wait years for a donor kidney.
+LI	Your body may reject the donor kidney, so one transplant may not last a lifetime.
+LI	You’ll need to take anti-rejection medicines—which may cause other health problems—for as long as the transplanted kidney works.
+P	Watch a video about having a kidney transplant.
+H3	What questions should I ask about kidney transplant?
+P	You may want to ask your doctor these questions:
+LI	Is transplantation the best treatment choice for me? Why?
+LI	What are my chances of having a successful transplant?
+LI	How do I find out whether a family member or friend can donate?
+LI	What are the risks to a family member or friend who donates?
+LI	If a family member or friend does not donate, who will place me on a waiting list for a kidney?
+LI	How long will I have to wait?
+LI	How will I know if my donor kidney is working?
+LI	How long does a transplanted kidney last?
+LI	What are the side effects of anti-rejection medicines?
+LI	Who will be on my transplant team? How can the members of my transplant team help me?
+LI	Who can I talk with about finances, sex, or family concerns?
+LI	Can I talk with someone who is living with a kidney transplant?
+P	Learn about kidney transplant.
+H2	What are the basics about conservative management?
+P	Conservative management for kidney failure means that your health care team continues your care without dialysis or a kidney transplant. The focus of care is on your quality of life and symptom control. The decision to start dialysis is yours. For most people, dialysis may extend and improve quality of life. For others who have serious conditions in addition to kidney failure, dialysis may seem like a burden that only prolongs suffering.
+P	You have the right to decide how your kidney failure will be treated. You may want to speak with your family, doctor, counselor, or renal social worker—who helps people with kidney disease—to help you make this decision.
+P	If you decide not to begin dialysis treatments, you may live for a few weeks or for several months, depending on your health and your remaining kidney function. Many of the complications of kidney failure can be treated with medicines, but only dialysis or transplant can filter wastes from your blood. As your kidney function declines, you may want to consider adding hospice, or end-of-life, care. You can have hospice care in a facility or at home. The hospice program is designed to meet end-of-life physical and emotional needs. Hospice care focuses on relieving pain and other symptoms.
+P	Whether or not you choose to use hospice, your doctor can give you medicines to make you more comfortable. Your doctor can also give you medicines to treat the problems of kidney failure, such as anemia or weak bones. You may restart dialysis treatment if you change your mind.
+H3	What are the pros and cons of conservative management?
+P	The pros and cons of conservative management depend on your current health status. Weigh the pros and cons with the help of your doctor.
+H3	What questions should I ask about conservative management?
+P	If you’re thinking about conservative management, you may want to ask your doctor these questions:
+LI	Is conservative management a treatment option for me to consider?
+LI	Will dialysis improve my quality of life?
+LI	Will dialysis prolong my life?
+LI	Is there any downside to trying dialysis first?
+LI	What should I do to prepare for conservative management?
+LI	Who will continue to provide my care?
+LI	Who will help my family?
+LI	How long will I live?
+LI	Will I be in pain?
+LI	Can I stay at home?
+LI	Where can I learn more about hospice?
+LI	Who can I talk with about finances, advanced directives, sex, or family concerns?
+P	Learn about conservative management.
+H2	Can I eat the same foods with any kidney failure treatment?
+P	All of the treatment options for kidney failure require changes and limit what you may eat and drink.
+H3	Hemodialysis
+P	Hemodialysis has the most restrictions. You will need to watch how much water and other liquids you get from food and drinks. You will also need to avoid getting too much sodium (a part of salt), potassium, and phosphorus. You may find it difficult to limit phosphorus because many foods that are high in phosphorus also provide the protein you need. Hemodialysis can remove protein from your body, so you will need to eat foods with high-quality protein such as meat, fish, and eggs. Avoiding foods such as beans, peas, nuts, tea, and colas will help you limit your phosphorus. You may also need to take a pill called a phosphate binder with your meals. Phosphate binders keep phosphorus in your food from entering your bloodstream. Talk with your dialysis center’s dietitian to find a hemodialysis meal plan that works for you.
+P	Read about nutrition and eating right on hemodialysis.
+H3	Peritoneal dialysis
+P	Like hemodialysis, peritoneal dialysis requires limits on sodium and phosphorus. You may need to take a phosphate binder. The liquid limitations in peritoneal dialysis may not be as strict as those for hemodialysis. In fact, you may need to drink more water and other liquids if your peritoneal dialysis treatments remove too much fluid from your body. Peritoneal dialysis removes potassium from the body, so you may need to eat potassium-rich foods such as potatoes, tomatoes, oranges, and bananas. However, you’ll have to be careful not to eat too much potassium because it can cause an unsteady heartbeat. Peritoneal dialysis removes even more protein than hemodialysis, so eating foods with high-quality protein will be important. You may need to limit calories because your body will absorb sugar from the dialysis solution.
+H3	Kidney transplantation
+P	Kidney transplantation has the fewest restrictions on your diet. You will need to limit sodium because it can raise your blood pressure. Medicines that you take after the transplant can cause you to gain weight, so you may need to limit calories.
+H3	Conservative management
+P	The diet for conservative management limits protein. Protein breaks down into waste products the kidneys must remove. Limiting protein may reduce the amount of work the kidneys have to do so they will last longer.
+H2	How can I decide which treatment is right for me?
+P	Choosing the kidney failure treatment that is best for you may be hard. To make it easier
+LI	start learning about your treatment options early
+LI	think about how each treatment will affect your daily routine and how you feel
+P	Talk with your doctor and with people who are on hemodialysis or peritoneal dialysis, or who’ve had a transplant, to find out the pros and cons of each treatment. Find out how the treatment changed their lives and the lives of those closest to them. Ask your doctor about the transplant waiting list, and about diet changes and medicines you’ll need with each treatment.
+P	If you’re thinking about conservative management, ask your doctor how you’ll feel and how treatment can help keep you comfortable.
+P	Reflect on what’s most important to you. If you plan to keep working, think about which treatment can make that easier. If spending time with family and friends means a lot to you, ask which treatment would give you the most free time. Find out which treatment would give you the best chance of feeling good and living longer.
+FIG	Talk with friends and loved ones about your treatment choices.
+P	You may wish to speak with your family, friends, health care team, spiritual advisor, or mental health counselor as you decide.
+P	View a chart comparing hemodialysis, peritoneal dialysis, and kidney transplantation.
+H2	Can I stop or change my treatment once I start?
+P	Yes. You can change your mind. If you don’t like your treatment choice, talk with your health care provider about trying something else.
+FIG	Talk to your health care team. You can change your treatment.
+H2	What are some ways to pay for kidney failure treatment?
+P	Medicare, the federal health insurance program, and private health insurance cover most of the cost. Medicare covers kidney failure no matter what your age. If you need more help to pay for treatment, state Medicaid programs provide funds for health care based on financial need. Your social worker can help you find more ways to pay for treatment.
+H2	What is an advance directive, and why would I want to prepare one?
+P	You can make your treatment plans and wishes clear to health care providers and family members with an advance directive. During a medical crisis, you might not be able to tell your health care team and loved ones how you want to be treated or cared for. An advance directive is a written legal statement or document with your instructions either to provide or not provide certain treatments, such as dialysis, depending on what else is happening with your health. Advance directives may include
+LI	a living will
+LI	a durable power of attorney for health care decisions
+LI	a do-not-resuscitate (DNR) order
+H3	Living will
+P	A living will is a document that describes the conditions under which you would want to refuse treatment. You may state that you want your health care team to do everything possible to keep you alive, or you may request that they stop treatment, such as dialysis, if you fall into a coma from which you most likely won’t wake up.
+P	In addition to dialysis, you may choose or refuse the following treatments to keep you alive:
+LI	cardiopulmonary resuscitation (CPR)
+LI	feedings through a tube in your stomach
+LI	use of a machine to help you breathe
+LI	medicines to treat infections
+LI	surgery
+LI	receiving blood
+P	Refusing to have CPR is the same as a DNR order. If you choose to have a DNR order, your doctor will place the order in your medical chart.
+FIG	Choose a trusted friend or family member to serve as your health care proxy—to make health care decisions for you if you can’t make them for yourself.
+H3	Durable power of attorney for health care decisions
+P	A durable power of attorney for health care decisions, or a health care proxy, is a document that names a person you choose to make health care decisions for you if you cannot make them for yourself. Make sure the person you name understands your values and will follow your instructions.
+H3	DNR order
+P	A DNR order is a legal form that tells your health care team you do not want CPR or other life-sustaining treatment if your heart were to stop or if you were to stop breathing.
+P	Each state has its own laws on advance directives. You can get a form for an advance medical directive that’s good in your state from the National Hospice and Palliative Care Organization.

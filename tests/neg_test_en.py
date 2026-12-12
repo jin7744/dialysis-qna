@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Negative tests for build_en.py: every broken input must stop the build and write nothing.
+Usage: python3 tests/neg_test_en.py   (runs on temporary copies; the project is not touched)"""
+import shutil, subprocess, sys, tempfile
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+FILES = ["build_en.py", "cards_en.py", "template.html", "template_en.html", "template_q_en.html", "approved_en.json"]
+HOOK = "# ── check 1"
+
+CASES = [  # (name, file, old, new[, text the failure message must contain])
+    ("section containing a table", "cards_en.py", '("hd", "sec", "Take care of your access")',
+     '("hd", "sec", "Dialysis center and home hemodialysis comparison")'),
+    ("heading text not exact", "cards_en.py", '("pd", "sec", "Infection")', '("pd", "sec", "Infect")'),
+    ("heading appears twice", "cards_en.py", '("hdfood", "lead", "What do I need to know about phosphorus?")',
+     '("hdfood", "sec", "Talk with Your Renal Dietitian")'),
+    ("heading with no text of its own (lead)", "cards_en.py", '("pd", "sec", "Daily routine")',
+     '("pd", "lead", "What changes will I have to make when I start peritoneal dialysis?")'),
+    ("licence not checked", "cards_en.py", '"status": "ok",', '"status": "unknown",'),
+    ("review date not in snapshot", "cards_en.py", '"Hemodialysis", "url": NIDDK_BASE + "hemodialysis",\n               "reviewed": "January 2018"',
+     '"Hemodialysis", "url": NIDDK_BASE + "hemodialysis",\n               "reviewed": "January 2020"', "Last Reviewed January 2020"),
+    ("source URL not NIDDK", "cards_en.py", 'NIDDK_BASE = "https://www.niddk.nih.gov/', 'NIDDK_BASE = "https://example.com/'),
+    ("Korean emergency number in the question-page footer", "template_q_en.html", "No ads and no sign-up.",
+     "No ads and no sign-up. Emergency: 119.", "contains 119"),
+    ("Korean text on the index page", "template_en.html", "No ads and no sign-up.", "No ads and no sign-up. 광고 없음.",
+     "Korean text in the English edition"),
+    ("911 line removed from question pages", "template_q_en.html", "right away, or call 911.", "right away.", "no 'call 911' line"),
+    ("question title changed without approval", "cards_en.py", '"q": "What is my dry weight?"', '"q": "What is dry weight?"', "approved_en.json"),
+    ("ask list changed without approval", "cards_en.py", '"ask": ["Who do I call, day or night', '"ask": ["Do I need to call anyone', "approved_en.json"),
+    ("words inserted into a quote", "build_en.py", HOOK,
+     'out = out.replace("</blockquote>", "<p>This is fine.</p></blockquote>", 1)\n' + HOOK),
+    ("quoted paragraph hidden", "build_en.py", HOOK,
+     'out = out.replace("<li>fever</li>", "<li hidden>fever</li>", 1)\n' + HOOK),
+    ("quoted list item removed on question page", "build_en.py", HOOK,
+     'qpages["peritonitis"] = qpages["peritonitis"].replace("<li>fever</li>", "", 1)\n' + HOOK),
+    ("question page JSON-LD changed", "build_en.py", HOOK,
+     'qpages["potassium"] = qpages["potassium"].replace("MedicalWebPage", "WebPage", 1)\n' + HOOK),
+    ("source attribution swapped", "build_en.py", HOOK,
+     'out = out.replace("Eating &amp; Nutrition for Hemodialysis</a>", "Hemodialysis</a>", 1)\n' + HOOK),
+]
+
+
+def run(tmp):
+    r = subprocess.run([sys.executable, "-B", "build_en.py"], cwd=tmp, capture_output=True, text=True)
+    global out
+    out = r.stdout + r.stderr
+    fl = [l for l in out.splitlines() if "FAIL" in l] or out.strip().splitlines()[-1:] or [""]
+    return r.returncode, fl, (tmp / "docs/en/index.html").exists()
+
+
+bad = 0
+with tempfile.TemporaryDirectory() as d:
+    base = Path(d) / "base"
+    base.mkdir()
+    for f in FILES:
+        shutil.copy(ROOT / f, base / f)
+    shutil.copytree(ROOT / "sources", base / "sources")
+    code, last, wrote = run(base)
+    print(f"[base] unchanged copy: exit {code}, wrote {wrote}")
+    if code != 0 or not wrote:
+        print("base copy failed — stopping"); sys.exit(2)
+    for i, case in enumerate(CASES):
+        name, f, a, b = case[:4]
+        why = case[4] if len(case) > 4 else None
+        t = Path(d) / f"c{i}"
+        shutil.copytree(base, t, ignore=shutil.ignore_patterns("docs", "__pycache__"))
+        src = (t / f).read_text(encoding="utf-8")
+        if src.count(a) != 1:
+            print(f"[SETUP FAIL] {name}: text to change found {src.count(a)} times"); bad += 1; continue
+        (t / f).write_text(src.replace(a, b, 1), encoding="utf-8")
+        code, last, wrote = run(t)
+        ok = code != 0 and not wrote and (why is None or why in out)
+        bad += not ok
+        print(f"[{'blocked' if ok else 'PASSED THROUGH OR WRONG REASON!'}] {name} — {last[0].strip()[:100]}")
+print(f"\n{len(CASES) - bad} of {len(CASES)} blocked")
+sys.exit(1 if bad else 0)
