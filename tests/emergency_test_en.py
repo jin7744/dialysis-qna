@@ -20,8 +20,24 @@ CASES = [  # (query, expected box: "911" | "contact" | None)
     ("chestnut", None), ("breathing exercise", None), ("potassium 6.2", None), ("water", None), ("banana", None),
     ("salt substitute", None), ("graft", None), ("weight gain", None), ("feverfew", None),
 ]
+CASES += [  # added after Codex review 2026-12-12
+    ("pain in my chest", "911"), ("chest pains", "911"), ("my chest feels tight", "911"), ("gasping for air", "911"),
+    ("can't stop bleeding", "911"), ("bleeding that will not stop", "911"), ("my fistula will not stop bleeding", "911"),
+    ("severe bleeding", "911"), ("blood spurting from my fistula", "911"), ("slurred speech", "911"), ("my face is drooping", "911"),
+    ("weakness on one side", "911"), ("lost consciousness", "911"), ("high potassium irregular heartbeat", "911"), ("9-1-1", "911"),
+    ("I can't feel one side of my face and my speech is slurred", "911"), ("fever and gasping for air", "911"),
+    ("pain in my chest and fever", "911"), ("chills and chest pains", "911"), ("potassium 6.2 irregular heartbeat", "911"),
+    ("my fistula has lost its buzz", "contact"), ("my fistula stopped buzzing", "contact"), ("I can no longer feel the vibration", "contact"),
+    ("my graft is not vibrating", "contact"), ("weaker buzz", "contact"), ("my exit site is red", "contact"),
+    ("redness around my catheter", "contact"), ("red and swollen fistula", "contact"), ("my catheter dressing is wet", "contact"),
+    ("my catheter came out", "contact"), ("cloudiness in used dialysis solution", "contact"), ("pain in the abdomen", "contact"),
+    ("my belly is hurting", "contact"),
+    ("what is a thrill", None), ("faint buzz in fistula", "contact"), ("emergency dialysis kit", None),
+    ("I\u2019m confused about my dry weight", None), ("stroke prevention", None), ("cloudy weather", None), ("2 eggs", None),
+    ("3 times a week", None),
+]
 SEARCH = [("potassium", "potassium"), ("fistula", "access"), ("salt", "salt"), ("hernia", "pd_hernia"),
-          ("dry weight", "dryweight"), ("cramps", "hd_problems"), ("bananas", "potassium")]
+          ("dry weight", "dryweight"), ("bananas", "potassium"), ("PD potassium", None), ("HD", "water"), ("PD", "exitsite")]
 
 
 def main():
@@ -48,8 +64,20 @@ def main():
                 bad += 1; print(f"[WRONG] {q!r}: expected {want}, got {got}")
         for q, cid in SEARCH:
             pg.fill("#q", q); pg.wait_for_timeout(60); total += 1
+            if cid is None:
+                if pg.locator(".qa:visible").count() == 0:
+                    bad += 1; print(f"[WRONG] search {q!r} shows nothing")
+                continue
             if not pg.locator(f"#{cid}").is_visible():
                 bad += 1; print(f"[WRONG] search {q!r} does not show #{cid}")
+        for q, want in [("2 eggs", False), ("3 times a week", False), ("potassium 6.2", True), ("my lab result 4.5", True)]:
+            pg.fill("#q", q); pg.wait_for_timeout(60); total += 1
+            if pg.locator("#numnote").is_visible() != want:
+                bad += 1; print(f"[WRONG] number note for {q!r}: expected {want}")
+        # topic tab with a query left in the box must show that topic
+        pg.fill("#q", "salt"); pg.click("button.tab[data-topic='warn']"); pg.wait_for_timeout(60); total += 1
+        if pg.locator("#peritonitis").is_visible() is False or pg.input_value("#q") != "":
+            bad += 1; print("[WRONG] topic tab does not clear the search")
         b.close()
     print(f"English checks: {total - bad} of {total} right" + (f", page errors {errs}" if errs else ""))
     sys.exit(1 if bad or errs else 0)

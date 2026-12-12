@@ -4,7 +4,7 @@ Usage: python3 tests/neg_test_en.py   (runs on temporary copies; the project is 
 import shutil, subprocess, sys, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-FILES = ["build_en.py", "cards_en.py", "template.html", "template_en.html", "template_q_en.html", "approved_en.json"]
+FILES = ["build_en.py", "cards_en.py", "template.html", "template_en.html", "template_q_en.html", "approved_en.json"]  # + sources/, tools/fetch_niddk.py
 HOOK = "# ── check 1"
 
 CASES = [  # (name, file, old, new[, text the failure message must contain])
@@ -24,7 +24,16 @@ CASES = [  # (name, file, old, new[, text the failure message must contain])
     ("Korean text on the index page", "template_en.html", "No ads and no sign-up.", "No ads and no sign-up. 광고 없음.",
      "Korean text in the English edition"),
     ("911 line removed from question pages", "template_q_en.html", "close this site and call 911.", "close this site.", "no 'call 911' line"),
-    ("question title changed without approval", "cards_en.py", '"q": "What is my dry weight?"', '"q": "What is dry weight?"', "approved_en.json"),
+    ("question title changed without approval", "cards_en.py", '"q": "Why do I have to watch phosphorus?"', '"q": "Why watch phosphorus?"', "approved_en.json"),
+    ("audience label text changed (who display)", "cards_en.py", '"pd": "Peritoneal dialysis",', '"pd": "Hemodialysis",', "approved_en.json"),
+    ("topic changed without approval", "cards_en.py", '"id": "salt", "topic": "food"', '"id": "salt", "topic": "life"', "approved_en.json"),
+    ("search keys changed without approval", "cards_en.py", '"keys": "hernia bulge', '"keys": "bulge', "approved_en.json"),
+    ("held card put back", "cards_en.py", '    # ── Food and fluids ──', '    {"id": "hd_problems", "topic": "life", "who": "hd", "q": "x", "keys": "x", "ask": ["x"], "units": [("hd", "sec", "What are possible problems from hemodialysis?")]},\n    # ── Food and fluids ──', "HOLD"),
+    ("911 call button number changed", "template_q_en.html", 'href="tel:911"', 'href="tel:119x"', "safety bar and call button"),
+    ("CSS hides our notes", "template.html", ".note{background:var(--amber-soft);", ".note{display:none;background:var(--amber-soft);", "CSS hides .note"),
+    ("answer hidden with attribute", "build_en.py", HOOK, 'qpages["potassium"] = qpages["potassium"].replace(\'<article class="answer">\', \'<article class="answer" hidden>\', 1)\nqgenerated["potassium"] = qpages["potassium"]\n' + HOOK, "hidden"),
+    ("question page made noindex alone", "build_en.py", HOOK, 'qpages["salt"] = qpages["salt"].replace("index, follow", "noindex", 1)\nqgenerated["salt"] = qpages["salt"]\n' + HOOK, "robots meta"),
+    ("saved NIDDK page edited, text snapshot not", "sources/en/niddk_pd.html", "One of the most serious problems related to peritoneal dialysis is infection.", "Infection is rare.", "text snapshot differs"),
     ("ask list changed without approval", "cards_en.py", '"ask": ["Who do I call, day or night', '"ask": ["Do I need to call anyone', "approved_en.json"),
     ("words inserted into a quote", "build_en.py", HOOK,
      'out = out.replace("</blockquote>", "<p>This is fine.</p></blockquote>", 1)\n' + HOOK),
@@ -54,6 +63,8 @@ with tempfile.TemporaryDirectory() as d:
     for f in FILES:
         shutil.copy(ROOT / f, base / f)
     shutil.copytree(ROOT / "sources", base / "sources")
+    (base / "tools").mkdir()
+    shutil.copy(ROOT / "tools/fetch_niddk.py", base / "tools/fetch_niddk.py")
     code, last, wrote = run(base)
     print(f"[base] unchanged copy: exit {code}, wrote {wrote}")
     if code != 0 or not wrote:

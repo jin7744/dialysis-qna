@@ -10,7 +10,9 @@ Same rules as build.py (Korean):
 - emergency number for this edition is 911. The build stops if "119" appears anywhere in the English output."""
 import hashlib, html, json, re, sys
 from pathlib import Path
-from cards_en import SOURCES, CARDS, TOPICS, CHECKED, WHO
+from cards_en import SOURCES, CARDS, TOPICS, CHECKED, WHO, HOLD
+sys.path.insert(0, str(Path(__file__).parent / "tools"))
+from fetch_niddk import extract as niddk_extract
 
 ROOT = Path(__file__).parent
 e = html.escape
@@ -37,6 +39,8 @@ for k, v in SOURCES.items():
     if f"Last Reviewed {v['reviewed']}" not in re.sub(r"\s+", " ", raw):
         sys.exit(f"[FAIL] source {k}: 'Last Reviewed {v['reviewed']}' not found in the snapshot")
     src_lines[k] = [tuple(l.split("\t", 1)) for l in (ROOT / v["file"]).read_text(encoding="utf-8").splitlines() if l.strip()]
+    if [tuple(x) for x in niddk_extract(raw)] != src_lines[k]:
+        sys.exit(f"[FAIL] source {k}: text snapshot differs from what the saved NIDDK page gives (re-run tools/fetch_niddk.py)")
 
 
 def resolve(unit):
@@ -125,17 +129,21 @@ def summary_html(c):
     return f'<summary><span class="qtext">{e(c["q"])}</span><span class="tag"><span class="who">{e(WHO[c["who"]])}</span> {e(topic_name[c["topic"]])}</span></summary>'
 
 
+ABBR = {"hd": "hd hemo", "hd_fg": "hd hemo", "pd": "pd peritoneal", "all": "hd pd"}
+hold_ids = {h["id"] for h in HOLD}
 blocks, ids = [], set()
 for c in CARDS:
     if c["id"] in ids or c["topic"] not in topic_name or c.get("who") not in WHO or not c["units"] or not c["ask"]:
         sys.exit(f"[FAIL] card {c['id']}: duplicate id, bad topic/audience, or no quoted unit/questions")
+    if c["id"] in hold_ids:
+        sys.exit(f"[FAIL] card {c['id']} is on the HOLD list")
     ids.add(c["id"])
     c["_raw"] = [resolve(u) for u in c["units"]]
     c["_units"] = [(u[0], r) for u, r in zip(c["units"], c["_raw"])]
     c["_answer"] = answer_html(c)
     alltext = " ".join(t for _, ls in c["_units"] for _, t in ls)
     blocks.append(f"""
-<details class="qa" id="{c["id"]}" data-topic="{c["topic"]}" data-key="{e(c["q"] + " " + c["keys"] + " " + WHO[c["who"]])}" data-search="{e(c["q"] + " " + c["keys"] + " " + alltext)}">
+<details class="qa" id="{c["id"]}" data-topic="{c["topic"]}" data-key="{e(c["q"] + " " + c["keys"] + " " + WHO[c["who"]] + " " + ABBR.get(c["who"], ""))}" data-search="{e(c["q"] + " " + c["keys"] + " " + alltext)}">
   {summary_html(c)}
   <div class="answer">{c["_answer"]}
     <p class="permalink"><a href="{qpath(c)}">Open this question on its own page</a></p>
@@ -210,8 +218,11 @@ def q_jsonld(c):
 
 
 def q_desc(c):
-    t = " ".join(t for _, ls in c["_units"] for k, t in ls if k not in LEVEL)
-    return (t[:150].rsplit(" ", 1)[0] + "…") if len(t) > 150 else t
+    """Search/share snippet: only our own reviewed words (title, audience, first note), never a cut-off quote."""
+    t = f"{c['q']} ({WHO[c['who']]})"
+    if c.get("note") and c.get("note_first"):
+        t += " " + c["note"]
+    return t
 
 
 qtpl = (ROOT / "template_q_en.html").read_text(encoding="utf-8")
@@ -274,7 +285,7 @@ if len(m) != 1 or json.loads(m[0]) != jsonld:
 # ── check 2: the US edition must never show the Korean emergency number, and must show 911 ──
 llms = ["# Dialysis Questions", "",
         "> Free answers to common questions from people on hemodialysis and peritoneal dialysis in the United States. "
-        "Each answer is a whole section quoted word for word from the National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK). "
+        "Each answer quotes a complete part of a National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK) page word for word: a heading with everything under it, or a heading with its opening text. "
         "It does not replace medical care. In an emergency, call 911.", "",
         f"- Sources checked: {CHECKED}. NIDDK last reviewed these pages between 2016 and 2018.",
         "- Question titles, audience labels, questions for the care team, and notes marked 'Our note' were written by this site. Everything else is NIDDK text.",
@@ -291,11 +302,40 @@ for name, text in [("index", out), ("llms.txt", LLMS)] + [("question page " + k,
     if name != "llms.txt" and re.search(r"[가-힣]", re.sub(r'<a href="/" hreflang="ko" lang="ko">한국어</a>', "", text)):
         fails.append(f"{name}: Korean text in the English edition")
 
+# ── check 2b: nothing that should be seen can be hidden; robots per page; no stale pages ──
+css_screen = re.sub(r"@media[^{]*\{(?:[^{}]*\{[^}]*\})*[^{}]*\}", "", STYLE)   # base rules only (print / wide-screen rules removed)
+for sel in ("note", "notelabel", "answer", "unit", "voice", "ask", "safety", "src", "urgent", "callbar", "list"):
+    for m in re.finditer(r"([^{}]*\." + sel + r"\b[^{}]*)\{([^}]*)\}", css_screen):
+        if re.search(r"display:\s*none|visibility:\s*hidden|opacity:\s*0(?![.\d])|font-size:\s*0", m.group(2)):
+            fails.append(f"CSS hides .{sel}: {m.group(0).strip()[:80]}")
+for name, text in [("index", out)] + [("question page " + k, v) for k, v in qpages.items()]:
+    if re.search(r'<(?:div|p|figure|blockquote|details|summary|section|article)[^>]*\shidden\b', re.sub(r'<p class="(?:urgent|urgent contact|numnote|empty)" id="\w+"(?: role="\w+")? hidden>', "", text)):
+        fails.append(f"{name}: a content block has the hidden attribute")
+    rb = re.findall(r'<meta name="robots" content="([^"]+)">', text)
+    if rb != [ROBOTS]:
+        fails.append(f"{name}: robots meta is {rb}, expected [{ROBOTS!r}]")
+for c in CARDS:
+    pg = qpages[c["id"]]
+    if c.get("note") and pg.count(f'<span class="notelabel">Our note</span> {e(c["note"])}</p>') != 1:
+        fails.append(f"question page {c['id']}: our note missing")
+    if f'<h1 class="qh">{e(c["q"])}</h1>' not in pg or f'<span class="who">{e(WHO[c["who"]])}</span>' not in pg:
+        fails.append(f"question page {c['id']}: title or audience label differs")
+qdir = ROOT / "docs/en/q"
+stale = sorted(d.name for d in qdir.iterdir() if d.is_dir() and d.name not in ids) if qdir.exists() else []
+if stale:
+    fails.append(f"old question pages still in docs/en/q: {', '.join(stale)} — move them to ~/_삭제대기/")
+
 # ── check 3: approval lock ──
 def fingerprint(c):
     h = lambda t: hashlib.sha256(t.encode()).hexdigest()[:16]
-    return {"who": c["who"], "q": c["q"], "note": h(c.get("note") or ""), "ask": h("\n".join(c["ask"])),
-            "flags": [bool(c.get("note_first"))], "units": [h("\n".join(k + "\t" + t for k, t in r)) for r in c["_raw"]]}
+    rec = {"topic": [c["topic"], topic_name[c["topic"]]], "who": [c["who"], WHO[c["who"]]], "q": c["q"], "keys": c["keys"],
+           "note": c.get("note") or "", "note_first": bool(c.get("note_first")), "ask": c["ask"],
+           "units": [{"src": u[0], "mode": u[1], "head": u[2], "url": SOURCES[u[0]]["url"], "title": SOURCES[u[0]]["title"],
+                      "reviewed": SOURCES[u[0]]["reviewed"], "blocks": h(json.dumps(r, ensure_ascii=False))}
+                     for u, r in zip(c["units"], c["_raw"])]}
+    return h(json.dumps(rec, ensure_ascii=False, sort_keys=True))
+
+
 current = {c["id"]: fingerprint(c) for c in CARDS}
 ap = ROOT / "approved_en.json"
 approved = json.loads(ap.read_text(encoding="utf-8")) if ap.exists() else {}

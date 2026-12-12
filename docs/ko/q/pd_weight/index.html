@@ -181,7 +181,9 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
   .qa summary::after{transition:transform .2s ease}
 }
 @media print{
-  .top .tools,.safety,.hero,.tabs,.callbar,.permalink,.print,.more,.back,footer{display:none!important}
+  .top .tools,.hero,.tabs,.callbar,.permalink,.print,.more,.back,footer{display:none!important}
+  .safety{background:none;color:var(--ink);border:2px solid var(--ink)}
+  .safety strong{color:var(--ink)}
   body{font-size:12pt}
   .unit{break-inside:auto}
   a{color:inherit}
