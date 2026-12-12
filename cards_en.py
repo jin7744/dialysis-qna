@@ -38,7 +38,7 @@ CHECKED = "2026-12-12"
 TOPICS = [("warn", "Call your care team now"), ("food", "Food and fluids"), ("pd", "Peritoneal dialysis"),
           ("access", "Hemodialysis access"), ("life", "Living with dialysis")]
 WHO = {"all": "Everyone on dialysis", "hd": "Hemodialysis", "pd": "Peritoneal dialysis",
-       "hd_fg": "Hemodialysis: fistula or graft", "pre": "Preparing for dialysis", "ckd": "Chronic kidney failure"}
+       "hd_fg": "Hemodialysis: fistula or graft", "hd_fg_healed": "Hemodialysis: healed fistula or graft", "hd_k": "Hemodialysis, told to limit potassium", "pre": "Preparing for dialysis", "ckd": "Chronic kidney failure"}
 
 ACCESS_NOTE = ("If your access is bleeding heavily or the bleeding will not stop, call 911 now. "
                "If the buzzing or vibration in your fistula or graft stops or becomes much weaker, call your dialysis center right away.")
@@ -79,7 +79,7 @@ CARDS = [
         "ask": ["What is my dry weight right now?", "When will my dry weight be checked again?"],
     },
     {
-        "id": "potassium", "topic": "food", "who": "hd",
+        "id": "potassium", "topic": "food", "who": "hd_k",
         "q": "What should I know about limiting potassium on hemodialysis?",
         "keys": "potassium banana avocado potato fruit vegetable heart",
         "note": "If you have chest pain, trouble breathing, or an irregular heartbeat, call 911 now. "
@@ -183,10 +183,10 @@ CARDS = [
         "ask": ["Which type of access do I have, and what should I watch for?"],
     },
     {
-        "id": "access_care", "topic": "access", "who": "hd_fg",
-        "q": "How do I care for my fistula or graft each day?",
+        "id": "access_care", "topic": "access", "who": "hd_fg_healed",
+        "q": "How do I care for my fistula or graft each day after it has healed?",
         "keys": "access care wash infection vibration thrill buzz fistula graft",
-        "note": ACCESS_NOTE + " If you have a catheter, ask your dialysis center how to care for it; it needs different care.",
+        "note": ACCESS_NOTE + " This daily care is for a fistula or graft whose surgery wound has healed. If your fistula or graft is new and the wound has not healed, follow the wound-care instructions from your surgeon or dialysis center instead. If you have a catheter, ask your dialysis center how to care for it; it needs different care.",
         "note_first": True,
         "units": [("hd", "sec", "Take care of your access")],
         "ask": ["How should I check my access each day?"],

@@ -113,7 +113,9 @@ def qpath(c):
 def answer_html(c):
     figs = [fig_html(s, lines) for s, lines in c["_units"]]
     nlabel = "Our note" + (" (not yet reviewed by a clinician)" if DRAFT else "")
-    note = f'\n    <p class="note{"" if c.get("note_first") else " info"}"><span class="notelabel">{nlabel}</span> {e(c["note"])}</p>' if c.get("note") else ""
+    # Yellow only for "call now" notes; where the note sits (note_first) is decided separately.
+    alert = bool(re.search(r"911|right away|\bnow\b|immediately", c.get("note") or ""))
+    note = f'\n    <p class="note{"" if alert else " info"}"><span class="notelabel">{nlabel}</span> {e(c["note"])}</p>' if c.get("note") else ""
     first = c.get("note_first")
     asks = "".join(f"<li>{e(a)}</li>" for a in c["ask"])
     return f"""{note if first else ""}
@@ -130,7 +132,7 @@ def summary_html(c):
     return f'<summary><span class="qtext">{e(c["q"])}</span><span class="tag"><span class="who">{e(WHO[c["who"]])}</span> {e(topic_name[c["topic"]])}</span></summary>'
 
 
-ABBR = {"hd": "hd hemo", "hd_fg": "hd hemo", "pd": "pd peritoneal", "all": "hd pd"}
+ABBR = {"hd": "hd hemo", "hd_fg": "hd hemo", "hd_fg_healed": "hd hemo", "hd_k": "hd hemo", "pd": "pd peritoneal", "all": "hd pd"}
 hold_ids = {h["id"] for h in HOLD}
 blocks, ids = [], set()
 for c in CARDS:
@@ -147,7 +149,7 @@ for c in CARDS:
 <details class="qa" id="{c["id"]}" data-topic="{c["topic"]}" data-key="{e(c["q"] + " " + c["keys"] + " " + WHO[c["who"]] + " " + ABBR.get(c["who"], ""))}" data-search="{e(c["q"] + " " + c["keys"] + " " + alltext)}">
   {summary_html(c)}
   <div class="answer">{c["_answer"]}
-    <p class="permalink"><a href="{qpath(c)}">Open this question on its own page</a></p>
+    <p class="permalink"><a href="{qpath(c)}">Open this question on its own page</a> <a class="printlink" href="{qpath(c)}?print=1">Print this question</a></p>
   </div>
 </details>""")
 
@@ -311,14 +313,44 @@ for name, text in [("index", out), ("llms.txt", LLMS)] + [("question page " + k,
         fails.append(f"{name}: Korean text in the English edition")
 
 # ── check 2b: nothing that should be seen can be hidden; robots per page; no stale pages ──
-css_screen = re.sub(r"@media[^{]*\{(?:[^{}]*\{[^}]*\})*[^{}]*\}", "", STYLE)   # base rules only (print / wide-screen rules removed)
-for sel in ("note", "notelabel", "answer", "unit", "voice", "ask", "safety", "src", "urgent", "callbar", "list"):
-    for m in re.finditer(r"([^{}]*\." + sel + r"\b[^{}]*)\{([^}]*)\}", css_screen):
-        if re.search(r"display:\s*none|visibility:\s*hidden|opacity:\s*0(?![.\d])|font-size:\s*0", m.group(2)):
-            fails.append(f"CSS hides .{sel}: {m.group(0).strip()[:80]}")
+def css_rules(css, media=""):
+    """Yield (media, selector, body) for every rule, walking into @media blocks."""
+    k = 0
+    while k < len(css):
+        o = css.find("{", k)
+        if o < 0:
+            return
+        head = css[k:o].strip()
+        depth, m = 1, o + 1
+        while depth and m < len(css):
+            depth += {"{": 1, "}": -1}.get(css[m], 0)
+            m += 1
+        body = css[o + 1:m - 1]
+        if head.startswith("@media"):
+            yield from css_rules(body, head)
+        else:
+            yield media, head, body
+        k = m
+
+
+PROTECT = ("note", "notelabel", "answer", "unit", "voice", "ask", "safety", "src", "urgent", "callbar", "list", "cnow", "qh", "who", "srcline")
+for media, sel, body in css_rules(STYLE):
+    if "print" in media:
+        continue
+    if not re.search(r"display:\s*none|visibility:\s*hidden|opacity:\s*0(?![.\d])|font-size:\s*0|clip-path|height:\s*0|max-height:\s*0|left:\s*-\d{3,}", body):
+        continue
+    for cls in PROTECT:
+        if re.search(r"\." + cls + r"(?![\w-])", sel) and not (cls in ("callbar", "cnow") and "min-width" in media):
+            fails.append(f"CSS hides .{cls} ({media or 'all screens'}): {sel[:60]}")
 for name, text in [("index", out)] + [("question page " + k, v) for k, v in qpages.items()]:
     if re.search(r'<(?:div|p|figure|blockquote|details|summary|section|article)[^>]*\shidden\b', re.sub(r'<p class="(?:urgent|urgent contact|numnote|empty)" id="\w+"(?: role="\w+")? hidden>', "", text)):
         fails.append(f"{name}: a content block has the hidden attribute")
+    if re.search(r'\sstyle="', text):
+        fails.append(f"{name}: inline style attribute (could hide safety text)")
+    if re.search(r"(?<!\d)119(?!\d)", html.unescape(text)) or re.search(r"&#x?[0-9a-fA-F]+;", re.sub(r"&#x27;|&#39;", "", text)):
+        fails.append(f"{name}: numeric character reference or hidden 119")
+    if text.count(f'<a class="cnow" href="tel:{EMERGENCY}">Emergency: call {EMERGENCY}<small>U.S. emergency number</small></a>') != 1:
+        fails.append(f"{name}: 911 call button text differs")
     rb = re.findall(r'<meta name="robots" content="([^"]+)">', text)
     if rb != [ROBOTS]:
         fails.append(f"{name}: robots meta is {rb}, expected [{ROBOTS!r}]")
@@ -328,6 +360,11 @@ for c in CARDS:
         fails.append(f"question page {c['id']}: our note missing")
     if c.get("note") and pg.count(f'<span class="notelabel">Our note') != 1:
         fails.append(f"question page {c['id']}: our note shown more than once")
+    art = re.findall(r'<article class="answer">(.*?)</article>', pg, re.S)
+    if len(art) != 1 or art[0].strip() != c["_answer"].strip():
+        fails.append(f"question page {c['id']}: answer area holds something besides the approved answer")
+    if f'<div class="answer">{c["_answer"]}\n    <p class="permalink">' not in out:
+        fails.append(f"index {c['id']}: answer area holds something besides the approved answer")
     if f'<h1 class="qh">{e(c["q"])}</h1>' not in pg or f'<span class="who">{e(WHO[c["who"]])}</span>' not in pg:
         fails.append(f"question page {c['id']}: title or audience label differs")
 qdir = ROOT / "docs/en/q"
@@ -347,6 +384,12 @@ def fingerprint(c):
 
 
 current = {c["id"]: fingerprint(c) for c in CARDS}
+# The emergency-detection script is safety logic: any change needs review (run tests/emergency_test_en.py) and --approve.
+for name, text in [("_script_index", out), ("_script_question", next(iter(qpages.values())))]:
+    scripts = [x for x in re.findall(r"<script>(.*?)</script>", text, re.S)]
+    current[name] = hashlib.sha256("\n".join(scripts).encode()).hexdigest()[:16]
+if len({hashlib.sha256("".join(re.findall(r"<script>(.*?)</script>", v, re.S)).encode()).hexdigest() for v in qpages.values()}) != 1:
+    fails.append("question pages do not all carry the same script")
 ap = ROOT / "approved_en.json"
 approved = json.loads(ap.read_text(encoding="utf-8")) if ap.exists() else {}
 diff = sorted(set(current) ^ set(approved)) + sorted(k for k in set(current) & set(approved) if current[k] != approved[k])

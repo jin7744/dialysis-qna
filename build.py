@@ -147,7 +147,9 @@ def answer_html(c):
     figs = [fig_html(s, lines) for s, lines in c["_units"]]
     first_ = c.get("note_first") or c.get("note_only")
     nlabel = "투석 질문집이 적은 안내" + (" · 의료진 검토 전" if DRAFT else "")
-    note = f'\n    <p class="note{"" if first_ else " info"}"><span class="notelabel">{nlabel}</span> {c["note"]}</p>' if c.get("note") else ""
+    # 노란색 = 바로 연락하라는 안내만. 놓이는 순서(note_first)와 따로 정한다(코덱스 2차 3-5).
+    alert = bool(re.search(r"119|바로|즉시|당장", c.get("note") or ""))
+    note = f'\n    <p class="note{"" if alert else " info"}"><span class="notelabel">{nlabel}</span> {c["note"]}</p>' if c.get("note") else ""
     first = c.get("note_first") or c.get("note_only")
     voice = "" if c.get("note_only") else '\n    <p class="voice">원문 그대로 · 질병관리청 국가건강정보포털</p>'
     asks = "".join(f"<li>{e(a)}</li>" for a in c["ask"])
@@ -186,7 +188,7 @@ for c in CARDS:
 <details class="qa" id="{c["id"]}" data-topic="{c["topic"]}" data-key="{e(c["q"] + " " + c["keys"] + " " + c["who"])}" data-search="{e(c["q"] + " " + c["keys"] + " " + alltext)}">
   {summary_html(c)}
   <div class="answer">{c["_answer"]}
-    <p class="permalink"><a href="{qpath(c)}">이 질문만 따로 열기</a></p>
+    <p class="permalink"><a href="{qpath(c)}">이 질문만 따로 열기</a> <a class="printlink" href="{qpath(c)}?print=1">이 질문 인쇄하기</a></p>
   </div>
 </details>""")
 

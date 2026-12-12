@@ -77,7 +77,10 @@ h1{text-wrap:balance;font-weight:800;font-size:1.75rem;line-height:1.3;margin:0 
 /* 위급 안내 상자 (검색어로 뜸) */
 body.searching .quick,body.searching .hero .lede{display:none}
 @media (max-width:999px){body.searching .tabs,body.searching .tabhead{display:none}}
-.count{margin:.5rem 0 0;font-weight:600;color:var(--brand-dark);min-height:1.2em}
+.countline{margin:.5rem 0 0;display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:center}
+.lede.after{margin:2rem 0 0;font-size:.92rem;color:var(--muted)}
+html{scroll-padding-bottom:6rem}
+.count{margin:0;font-weight:600;color:var(--brand-dark);min-height:1.2em}
 .quick{margin:.9rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:.9rem;color:var(--muted)}
 .quick span{margin-right:.2rem}
 .qk{font:600 .92rem var(--sans);color:var(--brand-dark);background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:.35rem .85rem;min-height:44px;cursor:pointer}
@@ -98,7 +101,7 @@ body.searching .quick,body.searching .hero .lede{display:none}
 .qk:active,.tab:active,.print:active{transform:translateY(1px)}
 .note.info{background:var(--tint);border-left-color:var(--muted)}
 .note.info .notelabel{color:var(--muted)}
-.srcline{font-size:.88rem;color:var(--muted);margin:.2rem 0 0;width:100%}
+.srcline{font-size:1rem;color:var(--muted);margin:.2rem 0 0;width:100%}
 .callbar small{display:block;font-size:.72rem;font-weight:500;opacity:.9}
 .urgent{margin:.8rem 0 0;padding:.9rem 1rem .9rem 1.1rem;background:var(--red);color:var(--on-dark);border-radius:10px;font-weight:700;border-left:8px solid var(--red-dark)}
 .urgent.contact{background:var(--amber);color:var(--amber-ink);border-left-color:var(--amber-dark)}
@@ -112,6 +115,7 @@ body.searching .quick,body.searching .hero .lede{display:none}
 .tab:hover{border-color:var(--brand)}
 .tab[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-dark)}
 .empty{color:var(--muted);margin:1.2rem 0}
+.permalink{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
 .clearq{font:inherit;color:var(--brand);background:none;border:0;border-bottom:1px solid currentColor;padding:0;min-height:44px;cursor:pointer}
 .list{margin:.3rem 0 0;border-top:2px solid var(--ink)}
 .qa{border-bottom:1px solid var(--line)}
@@ -122,13 +126,13 @@ body.searching .quick,body.searching .hero .lede{display:none}
 .qa summary::after{content:"";grid-column:2;grid-row:1 / span 2;align-self:center;width:.7rem;height:.7rem;margin:0 .35rem;border-right:2.5px solid var(--brand);border-bottom:2.5px solid var(--brand);transform:rotate(45deg) translate(-2px,-2px)}
 .qa[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
 .qa[open] summary{background:var(--tint)}
-.tag{grid-column:1;font-size:.82rem;color:var(--muted)}
+.tag{grid-column:1;font-size:.95rem;color:var(--muted)}
 .who{display:inline-block;background:var(--tint2);color:var(--ink);border-radius:4px;padding:.05rem .45rem;margin-right:.35rem;font-weight:600}
 .answer{padding:.4rem 0 1.6rem}
 .permalink{margin:1rem 0 0;font-size:.92rem}
 
 /* 답: 원문 상자 */
-.voice{display:inline-block;font-size:.82rem;font-weight:700;color:var(--on-dark);background:var(--brand);border-radius:6px 6px 0 0;padding:.25rem .75rem;margin:.6rem 0 0}
+.voice{display:inline-block;font-size:.92rem;font-weight:700;color:var(--on-dark);background:var(--brand);border-radius:6px 6px 0 0;padding:.25rem .75rem;margin:.6rem 0 0}
 .unit{margin:0 0 1.1rem;border:1.5px solid var(--brand);border-radius:0 10px 10px 10px;background:var(--paper);overflow:hidden}
 .unit + .unit{border-radius:10px}
 blockquote{margin:0;padding:1rem 1.1rem .3rem;font-size:1.06rem;line-height:1.8}
@@ -137,9 +141,9 @@ blockquote ul,blockquote ol{margin:0 0 .85rem;padding-left:1.3rem}
 blockquote li{margin:.2rem 0}
 blockquote .fig{font-style:italic;color:var(--muted)}
 .oq b::before{content:"원문 질문  ";font-weight:600;font-size:.78rem;color:var(--muted)}
-.src{font-size:.84rem;color:var(--muted);margin:0;padding:.65rem 1.1rem;line-height:1.55;background:var(--tint);border-top:1px solid var(--line)}
+.src{font-size:.95rem;color:var(--muted);margin:0;padding:.65rem 1.1rem;line-height:1.55;background:var(--tint);border-top:1px solid var(--line)}
 .note{background:var(--amber-soft);border-left:6px solid var(--amber-line);border-radius:8px;padding:.8rem 1rem;margin:.6rem 0 1rem;font-size:1rem;font-weight:500}
-.notelabel{display:block;font-size:.8rem;color:var(--amber-text);font-weight:700;margin-bottom:.15rem}
+.notelabel{display:block;font-size:.92rem;color:var(--amber-text);font-weight:700;margin-bottom:.15rem}
 .ask{margin-top:1.2rem;border:1.5px dashed var(--muted);border-radius:10px;padding:1rem 1.1rem}
 .ask h3{font-size:1.02rem;margin:0 0 .4rem}
 .ask ul{margin:0;padding-left:0;list-style:none}
@@ -223,12 +227,11 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
   <h1>투석 질문 찾기</h1>
   <label class="searchlabel" for="q">궁금한 낱말을 적어 보세요</label>
   <div class="searchbox"><input id="q" type="search" autocomplete="off" placeholder="예: 칼륨, 복막염, 여행" aria-describedby="count"></div>
-  <p class="count" id="count" role="status"></p>
+  <p class="countline"><span class="count" id="count" role="status"></span> <button type="button" class="clearq" id="clearall" hidden>검색어 지우고 주제별로 보기</button></p>
   <p class="urgent" id="urgent" role="alert" hidden>숨이 차거나, 가슴이 아프거나, 정신이 흐리거나, 피가 멈추지 않으면 이 사이트를 보지 말고 바로 119에 전화하세요.</p>
   <p class="urgent contact" id="contact" role="alert" hidden>혈관 떨림이나 소리가 없어졌거나, 빼낸 투석액이 뿌옇거나, 배가 아프거나 열이 나면 다음 진료를 기다리지 말고 바로 다니는 투석실(복막투석실)에 연락하세요. 연락이 닿지 않으면 응급실로 가세요.</p>
   <p class="numnote" id="numnote" hidden>검사 수치가 괜찮은지는 이 사이트에서 판단하지 않습니다. 그 수치를 담당 의사에게 보여 주고 물어보세요.</p>
   <p class="quick"><span>자주 찾는 말</span> <button type="button" class="qk">칼륨</button> <button type="button" class="qk">물</button> <button type="button" class="qk">복막염</button> <button type="button" class="qk">혈관</button> <button type="button" class="qk">여행</button></p>
-  <p class="lede">질병관리청 설명은 글자 하나 고치지 않고 옮겼고, 저희가 적은 안내와 구분해 표시했습니다. 혈액투석과 복막투석은 답이 다를 수 있으니 질문 아래 표시를 보세요.</p>
   </div>
   <aside class="waitnot" id="warn" aria-label="기다리지 말아야 할 때" tabindex="-1">
     <h2>이럴 땐 기다리지 마세요</h2>
@@ -245,6 +248,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
     <section class="list" aria-label="질문 목록">
 {{CARDS}}
     </section>
+    <p class="lede after">질병관리청 설명은 글자 하나 고치지 않고 옮겼고, 저희가 적은 안내와 구분해 표시했습니다. 혈액투석과 복막투석은 답이 다를 수 있으니 질문 아래 표시를 보세요.</p>
   </div>
 </main>
 <nav class="callbar" aria-label="응급 연락"><a class="cnow" href="tel:119">응급이면 119 전화<small>한국 응급전화</small></a><a class="cwarn" href="#warn">바로 연락해야 하는 증상</a></nav>
@@ -277,7 +281,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
   var C_START=['떨림','진동','스릴','뿌옇','뿌연','탁해','탁한','탁하','혼탁','복막염','복통','발열','고열','열이','열나','오한'];
   var C_PHRASE=['배가 아','배 아파','배아파','소리가 안','소리가 없','소리 안','혈관 소리'];
   function starts(list,text){var toks=text.split(/\s+/);for(var i=0;i<toks.length;i++){for(var j=0;j<list.length;j++){if(toks[i].indexOf(list[j].trim())===0&&!(list[j]==='가슴 '&&toks[i]!=='가슴'))return true}}return false}
-  function isUrgent(v){v=' '+v.replace(/\s+/g,' ')+' ';if(/(피|출혈|지혈)/.test(v)&&/(안 ?멈|멈추지 ?않|멈춰지지|안 ?그쳐|계속 ?나)/.test(v))return true;if(/(^|\s)119(?![0-9a-z])/i.test(v))return true;if(starts(U_START,v.trim()))return true;for(var i=0;i<U_PHRASE.length;i++)if(v.indexOf(U_PHRASE[i])>-1)return true;return false}
+  function isUrgent(v){v=' '+v.replace(/\s+/g,' ').replace(/숨(이|은|도)? ?(안 ?차|괜찮|편해|편안)[가-힣]*/g,' ')+' ';if(/(피|출혈|지혈)/.test(v)&&/(안 ?멈|안 ?멎|멈추지 ?않|멎지 ?않|멈춰지지|안 ?그쳐|계속 ?나)/.test(v))return true;if(/(^|\s)119(?![0-9a-z])/i.test(v))return true;if(starts(U_START,v.trim()))return true;for(var i=0;i<U_PHRASE.length;i++)if(v.indexOf(U_PHRASE[i])>-1)return true;return false}
   function isNum(t){return /\d/.test(t)}
   var JOSA=['에서','으로','은','는','이','가','을','를','도','요','에','의','로'];
   function hit(hay,t){if(hay.indexOf(t)>-1)return true;for(var i=0;i<JOSA.length;i++){var j=JOSA[i];if(t.length>j.length&&t.slice(-j.length)===j&&hay.indexOf(t.slice(0,-j.length))>-1)return true}return false}
@@ -293,13 +297,17 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
     var match=function(attr){return pool.filter(function(c){var h=c.dataset[attr].toLowerCase();if(attr==='key')h=' '+h.replace(/[,.?()]/g,' ');return terms.every(function(t){return hit(h,attr==='key'?' '+t:t)})})};
     var shown=match('key'); if(!shown.length) shown=match('search');
     cards.forEach(function(c){c.hidden=shown.indexOf(c)<0});
-    empty.hidden=shown.length>0;
+    empty.hidden=shown.length>0||!urgent.hidden||!contact.hidden;
+    document.getElementById('clearall').hidden=!terms.length;
+    if(terms.length&&location.hash==='#warn'&&history.replaceState)history.replaceState(null,'',location.pathname+location.search);
     document.body.classList.toggle('searching',terms.length>0);
     var tn=tabs.filter(function(x){return x.dataset.topic===topic})[0];
     count.textContent=terms.length?'‘'+q.value.trim()+'’ 검색 결과 '+shown.length+'개':(topic==='all'?'':'‘'+tn.textContent+'’ 질문 '+shown.length+'개');
   }
   q.addEventListener('input',apply);
-  document.getElementById('clearq').addEventListener('click',function(){q.value='';apply();q.focus()});
+  function clearSearch(){q.value='';topic='all';tabs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.topic==='all')});apply();var t=document.querySelector('.tabs');if(t&&t.scrollIntoView)t.scrollIntoView({block:'start'})}
+  document.getElementById('clearq').addEventListener('click',clearSearch);
+  document.getElementById('clearall').addEventListener('click',clearSearch);
   tabs.forEach(function(t){t.addEventListener('click',function(){
     q.value=''; topic=t.dataset.topic; tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t)}); apply();
   })});

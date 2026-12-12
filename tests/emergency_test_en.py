@@ -36,6 +36,16 @@ CASES += [  # added after Codex review 2026-12-12
     ("I\u2019m confused about my dry weight", None), ("stroke prevention", None), ("cloudy weather", None), ("2 eggs", None),
     ("3 times a week", None),
 ]
+CASES += [  # Codex round 2 (2026-12-12): regressions and misses
+    ("tight chest", "911"), ("tight chest and fever", "911"), ("confusion and fever", "911"), ("I am confused", "911"),
+    ("signs of stroke", "911"), ("stroke and fever", "911"), ("I feel confused and have a fever", "911"),
+    ("uncontrolled bleeding and chills", "911"), ("fever and I am struggling for breath", "911"),
+    ("my left arm is numb and my speech is slurring", "911"), ("potassium 6.2 irregular heartbeats", "911"),
+    ("a bulge with severe pain and vomiting", "911"), ("chest tightness and fever", "911"), ("new confusion and fever", "911"),
+    ("heavy chest", "911"), ("I think I'm having a stroke", "911"),
+    ("how to lower my stroke risk", None), ("stroke prevention diet", None), ("the diet is confusing", None),
+    ("emergency meal plan", None), ("a small bulge near my catheter", None), ("faint buzz", "contact"),
+]
 SEARCH = [("potassium", "potassium"), ("fistula", "access"), ("salt", "salt"), ("hernia", "pd_hernia"),
           ("dry weight", "dryweight"), ("bananas", "potassium"), ("PD potassium", None), ("HD", "water"), ("PD", "exitsite")]
 

@@ -57,6 +57,7 @@
   setSize(saved&&names[saved]?saved:1);
   btn.addEventListener('click',function(){setSize(root.dataset.size%3+1)});
   var pr=document.getElementById('print'); if(pr)pr.addEventListener('click',function(){window.print()});
+  if(/[?&]print=1\b/.test(location.search))window.addEventListener('load',function(){setTimeout(function(){window.print()},300)});
 })();
 </script>
 </body>

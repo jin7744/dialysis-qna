@@ -11,7 +11,7 @@
 - [My used dialysis solution is cloudy, my belly hurts, or I have a fever.](https://tuseok.kr/en/q/peritonitis/): Peritoneal dialysis, Call your care team now
 - [Why might I need to limit fluids on hemodialysis?](https://tuseok.kr/en/q/water/): Hemodialysis, Food and fluids
 - [What does “dry weight” mean on hemodialysis?](https://tuseok.kr/en/q/dryweight/): Hemodialysis, Food and fluids
-- [What should I know about limiting potassium on hemodialysis?](https://tuseok.kr/en/q/potassium/): Hemodialysis, Food and fluids
+- [What should I know about limiting potassium on hemodialysis?](https://tuseok.kr/en/q/potassium/): Hemodialysis, told to limit potassium, Food and fluids
 - [Why do I have to watch phosphorus?](https://tuseok.kr/en/q/phosphorus/): Hemodialysis, Food and fluids
 - [What are some protein foods for people on hemodialysis?](https://tuseok.kr/en/q/protein/): Hemodialysis, Food and fluids
 - [Why should I eat less salt (sodium)?](https://tuseok.kr/en/q/salt/): Hemodialysis, Food and fluids
@@ -23,7 +23,7 @@
 - [How can dextrose in peritoneal dialysis fluid affect my weight?](https://tuseok.kr/en/q/pd_weight/): Peritoneal dialysis, Peritoneal dialysis
 - [Before access surgery, how do I protect the veins in my arm?](https://tuseok.kr/en/q/prearm/): Preparing for dialysis, Hemodialysis access
 - [What is the difference between a fistula, a graft, and a catheter?](https://tuseok.kr/en/q/access/): Hemodialysis, Hemodialysis access
-- [How do I care for my fistula or graft each day?](https://tuseok.kr/en/q/access_care/): Hemodialysis: fistula or graft, Hemodialysis access
+- [How do I care for my fistula or graft each day after it has healed?](https://tuseok.kr/en/q/access_care/): Hemodialysis: healed fistula or graft, Hemodialysis access
 - [Does dialysis cure chronic kidney failure?](https://tuseok.kr/en/q/forever/): Chronic kidney failure, Living with dialysis
 - [When might someone with chronic kidney disease start dialysis?](https://tuseok.kr/en/q/start/): Preparing for dialysis, Living with dialysis
 
