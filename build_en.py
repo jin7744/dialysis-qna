@@ -365,8 +365,8 @@ def hides(body):
 
 PROTECT_CLS = ("note", "notelabel", "answer", "unit", "voice", "ask", "safety", "src", "urgent", "callbar", "list", "cnow", "qh",
                "who", "srcline", "draftbar", "contact", "numnote", "tag", "qa", "wnow", "wunit", "hero", "heromain", "herogrid",
-               "searchbox", "browse", "wrap", "countline", "qpage", "back")
-PROTECT_ID = ("urgent", "contact", "numnote", "q", "count", "warn", "empty")
+               "searchbox", "browse", "wrap", "countline", "qpage", "back", "symnote")
+PROTECT_ID = ("urgent", "contact", "numnote", "q", "count", "warn", "empty", "symnote")
 DESKTOP = "@media (min-width:1000px)"       # the only place the phone call bar may be hidden (desktop shows the panel instead)
 for name, text in [("index", out)] + [("question page " + k, v) for k, v in qpages.items()]:
     for css in re.findall(r"<style\b[^>]*>(.*?)</style>", text, re.S | re.I):
@@ -395,7 +395,7 @@ for name, text in [("index", out)] + [("question page " + k, v) for k, v in qpag
         attrs = m.group(2)
         if re.search(r"(?i)(^|\s)(hidden|inert)(\s*=|\s|$)|aria-hidden\s*=\s*[\"']?true", attrs):
             ident = re.search(r'\sid="([^"]+)"', attrs)
-            if not (ident and ident.group(1) in ("urgent", "contact", "numnote", "empty", "clearall")):
+            if not (ident and ident.group(1) in ("urgent", "contact", "numnote", "empty", "clearall", "symnote")):
                 fails.append(f"{name}: <{m.group(1)}> carries hidden/inert/aria-hidden")
     visible = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<(script|style)\b.*?</\1>", "", text, flags=re.S | re.I)))
     if re.search(r"(?<!\d)119(?!\d)", visible) or re.search(r"(?<!\d)119(?!\d)", html.unescape(text)):
@@ -412,11 +412,12 @@ for name, text in [("index", out)] + [("question page " + k, v) for k, v in qpag
     if len(idl) != len(set(idl)):
         fails.append(f"{name}: an id is used twice: {sorted({i for i in idl if idl.count(i) > 1})}")
     if name == "index":
-        for must in ("q", "urgent", "contact", "numnote", "count", "empty", "clearall", "warn"):
+        for must in ("q", "urgent", "contact", "numnote", "count", "empty", "clearall", "warn", "symnote"):
             if idl.count(must) != 1:
                 fails.append(f"index: element #{must} missing")
         if not re.search(r'<input id="q" type="search"', text) or not re.search(r'<p class="urgent" id="urgent" role="alert" hidden>', text) \
-                or not re.search(r'<p class="urgent contact" id="contact" role="alert" hidden>', text):
+                or not re.search(r'<p class="urgent contact" id="contact" role="alert" hidden>', text) \
+                or not re.search(r'<p class="symnote" id="symnote" role="status" hidden>', text):
             fails.append("index: search box or alert boxes changed (id, type or role)")
     rb = re.findall(r'<meta name="robots" content="([^"]+)">', text)
     if rb != [ROBOTS]:

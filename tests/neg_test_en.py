@@ -8,6 +8,9 @@ FILES = ["build_en.py", "cards_en.py", "template.html", "template_en.html", "tem
 HOOK = "# ── check 1"
 
 CASES = [  # (name, file, old, new[, text the failure message must contain])
+    ("safety-list note hidden by CSS", "template.html", ".symnote{margin:", ".symnote{display:none;margin:", "symnote"),
+    ("safety-list note removed", "template_en.html", '<p class="symnote" id="symnote" role="status" hidden>', '<p class="symnotex" id="symnotex" role="status" hidden>'),
+    ("safety-list note switched off", "template_en.html", "symnote.hidden=!(terms.length&&", "symnote.hidden=true||!(terms.length&&"),
     ("section containing a table", "cards_en.py", '("hd", "sec", "Take care of your access")',
      '("hd", "sec", "Dialysis center and home hemodialysis comparison")'),
     ("heading text not exact", "cards_en.py", '("pd", "sec", "Infection")', '("pd", "sec", "Infect")'),

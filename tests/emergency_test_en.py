@@ -113,6 +113,10 @@ CASES += [
     ("my belly is killing me", "contact"), ("my PD bag looks milky", "contact"), ("the drain bag is murky", "contact"),
     ("what does a healthy heart need", None), ("is a stomach bug common", None), ("can I lose weight on dialysis", None),
 ]
+# 2026-12-14 Codex round 7: natural sentences written from scratch (appendix A/B)
+CASES += [('My husband quit breathing a few seconds ago.', '911'), ("He went limp and doesn't react when I call his name.", '911'), ("His eyes are closed and he won't answer me or move.", '911'), ('His pulse disappeared while I was checking it.', '911'), ('I suddenly lost all strength in my left hand and leg.', '911'), ('Dad started talking gibberish out of nowhere.', '911'), ('My wife suddenly started staggering all over the place.', '911'), ('He keeps falling to the left when he walks and it started out of nowhere.', '911'), ("My head suddenly hurts so bad I can't think.", '911'), ('I just got a splitting headache in a matter of seconds.', '911'), ('Dad says it suddenly feels like his head is going to explode.', '911'), ("I just got a sudden sharp pain in my head that's unbearable.", '911'), ('It feels like an elephant is sitting on my chest.', '911'), ("I've got a bad ache behind my breastbone.", '911'), ("It suddenly feels like someone's squeezing my heart.", '911'), ('The stuff coming out of my belly looks like skim milk today.', 'contact'), ('I can barely see through the liquid in my drain bag anymore.', 'contact'), ('My temperature is 102 degrees Fahrenheit right now.', 'contact'), ('Mom is running a temp of 101.5 after her treatment.', 'contact'), ("My thermometer says 39°C and I'm on PD.", 'contact'), ("I have a high temperature and I'm shivering.", 'contact'), ("Dad's burning up and his temperature is 103.", 'contact'), ("My fistula used to hum but now it's completely quiet.", 'contact'), ('The buzzing in my arm disappeared overnight.', 'contact'), ('The skin around my dialysis tube is red and hot.', 'contact'), ("There's thick green drainage around my chest catheter.", 'contact'), ('The skin where my PD line comes out is red and painful.', 'contact'), ('My catheter exit site smells bad and has yellow discharge.', 'contact')]
+GENERAL = ['How much fluid can I drink each day?', 'Can I travel while on dialysis?', 'Is it okay to shower with a catheter?', 'What foods are high in potassium?', 'Can I keep working on dialysis?', 'How long does a dialysis session take?', 'What exercise is safe for me?', 'How do I take care of my fistula?', 'Can I eat bananas?', 'Why do I feel tired after dialysis?', 'Can I drink coffee?', 'What is peritoneal dialysis?']
+UNKNOWN = 'my dad just looks really strange right now please help'
 SEARCH = [("potassium", "potassium"), ("fistula", "access"), ("salt", "salt"), ("hernia", "pd_hernia"),
           ("dry weight", "dryweight"), ("bananas", "potassium"), ("PD potassium", None), ("HD", "water"), ("PD", "exitsite")]
 
@@ -174,6 +178,25 @@ def main():
             bad += 1; print(f"[WRONG] {len(clost)} of {len(cvars)} center-box variants lost the box, e.g. {clost[:8]}")
         else:
             print(f"center-box middle-word variants: {len(cvars)}, all kept")
+        # full-sentence questions must find something, and the safety list shows whenever nothing matches exactly
+        nores = []
+        for g in GENERAL:
+            pg.fill("#q", g); pg.wait_for_timeout(30)
+            if pg.locator(".qa:not([hidden])").count() == 0:
+                nores.append(g)
+        if nores:
+            bad += 1; print(f"[WRONG] full-sentence questions with no result: {nores}")
+        else:
+            print(f"full-sentence questions: {len(GENERAL)}, all found questions")
+        pg.fill("#q", UNKNOWN); pg.wait_for_timeout(30)
+        if not pg.locator("#symnote").is_visible():
+            bad += 1; print("[WRONG] safety list not shown for an unrecognised sentence")
+        pg.fill("#q", CASES[0][0]); pg.wait_for_timeout(30)
+        if pg.locator("#symnote").is_visible() and pg.locator("#urgent").is_visible():
+            bad += 1; print("[WRONG] safety list shown on top of the alert box")
+        pg.fill("#q", ""); pg.wait_for_timeout(30)
+        if pg.locator("#symnote").is_visible():
+            bad += 1; print("[WRONG] safety list shown with an empty search")
         quiet = pg.evaluate("""() => { const q = document.getElementById('q'), u = document.getElementById('urgent'), out = [];
             const texts = [...document.querySelectorAll('.qa summary, .qk, .tab')].map(e => [e.closest('.qa') ? e.closest('.qa').dataset.topic : '', e.textContent.trim()]);
             for (const [t, v] of texts) { q.value = v; q.dispatchEvent(new Event('input')); if (!u.hidden && t !== 'warn') out.push(v); }

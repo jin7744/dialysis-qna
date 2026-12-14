@@ -105,6 +105,8 @@ html{scroll-padding-bottom:6rem}
 .callbar small{display:block;font-size:.72rem;font-weight:500;opacity:.9}
 .urgent{margin:.8rem 0 0;padding:.9rem 1rem .9rem 1.1rem;background:var(--red);color:var(--on-dark);border-radius:10px;font-weight:700;border-left:8px solid var(--red-dark)}
 .urgent.contact{background:var(--amber);color:var(--amber-ink);border-left-color:var(--amber-dark)}
+.symnote{margin:.8rem 0 0;padding:.6rem .9rem .6rem 1rem;border-left:6px solid var(--red-dark);background:var(--card,#fff);border-radius:8px;font-weight:600;line-height:1.55}
+.symnote a{font-weight:700}
 .numnote{margin:.8rem 0 0;padding:.75rem 1rem;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;font-size:1rem}
 
 /* 주제 + 목록 */
@@ -229,7 +231,8 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
   <label class="searchlabel" for="q">궁금한 낱말을 적어 보세요</label>
   <div class="searchbox"><input id="q" type="search" autocomplete="off" placeholder="예: 칼륨, 복막염, 여행" aria-describedby="count"></div>
   <p class="urgent" id="urgent" role="alert" hidden>지금 이런 증상이 있으면 이 사이트를 보지 말고 바로 119에 전화하세요: 숨이 차거나 숨을 쉬지 않을 때, 가슴이 아플 때, 정신이 흐리거나 깨워도 일어나지 않을 때, 경련할 때, 갑자기 말이 어눌하거나 한쪽 팔다리에 힘이 빠지거나 앞이 안 보이거나 걷기 힘들거나 머리가 심하게 아플 때, 맥박이 너무 빠르거나 불규칙할 때, 피가 많이 나거나 멈추지 않을 때.</p>
-  <p class="urgent contact" id="contact" role="alert" hidden>혈관 떨림이나 소리가 없어졌거나, 빼낸 투석액이 뿌옇거나, 배가 아프거나 열이 나면 다음 진료를 기다리지 말고 바로 다니는 투석실(복막투석실)에 연락하세요. 연락이 닿지 않으면 응급실로 가세요.</p>
+  <p class="urgent contact" id="contact" role="alert" hidden>혈관 떨림이나 소리가 없어졌거나, 빼낸 투석액이 뿌옇거나, 배가 아프거나 열이 나거나, 관이 나온 자리나 혈관 자리가 빨갛게 붓거나 고름이 나면 다음 진료를 기다리지 말고 바로 다니는 투석실(복막투석실)에 연락하세요. 연락이 닿지 않으면 응급실로 가세요.</p>
+  <p class="symnote" id="symnote" role="status" hidden>몸이 이상해서 찾으셨다면 이 사이트보다 119나 다니는 투석실 연락이 먼저입니다. <a href="#warn">바로 연락해야 하는 증상 보기</a></p>
   <p class="numnote" id="numnote" hidden>검사 수치가 괜찮은지는 이 사이트에서 판단하지 않습니다. 그 수치를 담당 의사에게 보여 주고 물어보세요.</p>
   <p class="countline"><span class="count" id="count" role="status"></span> <button type="button" class="clearq" id="clearall" hidden>검색어 지우고 주제별로 보기</button></p>
   <p class="quick"><span>자주 찾는 말</span> <button type="button" class="qk">칼륨</button> <button type="button" class="qk">물</button> <button type="button" class="qk">복막염</button> <button type="button" class="qk">혈관</button> <button type="button" class="qk">여행</button></p>
@@ -237,7 +240,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
   <aside class="waitnot" id="warn" aria-label="기다리지 말아야 할 때" tabindex="-1">
     <h2>이럴 땐 기다리지 마세요</h2>
     <p class="wnow"><b>바로 119 (한국 응급전화)</b>숨이 차거나 숨을 쉬지 않을 때, 가슴이 아플 때, 정신이 흐리거나 깨워도 일어나지 않을 때, 경련할 때, 갑자기 말이 어눌하거나 한쪽 팔다리에 힘이 빠지거나 앞이 안 보이거나 걷기 힘들거나 머리가 심하게 아플 때, 맥박이 너무 빠르거나 불규칙할 때, 피가 많이 나거나 멈추지 않을 때</p>
-    <p class="wunit"><b>바로 다니는 투석실</b>혈관 떨림이나 소리가 없어졌을 때, 빼낸 투석액이 뿌옇거나 배가 아프거나 열이 날 때</p>
+    <p class="wunit"><b>바로 다니는 투석실</b>혈관 떨림이나 소리가 없어졌을 때, 빼낸 투석액이 뿌옇거나 배가 아프거나 열이 날 때, 관이 나온 자리가 빨갛게 붓거나 고름이 날 때</p>
     <p class="wlinks">관련 질문</p>
     <ul class="wlist"><li><a href="/ko/q/peritonitis/">복막염 의심</a></li><li><a href="/ko/q/exitsite/">관 나오는 자리</a></li><li><a href="/ko/q/access/">투석 혈관</a></li><li><a href="/ko/q/hyperk/">고칼륨</a></li></ul>
   </aside>
@@ -881,12 +884,13 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
   setSize(saved&&names[saved]?saved:1);
   btn.addEventListener('click',function(){setSize(root.dataset.size%3+1)});
 
+  var symnote=document.getElementById('symnote');
   var cards=[].slice.call(document.querySelectorAll('.qa')), tabs=[].slice.call(document.querySelectorAll('.tab'));
   var q=document.getElementById('q'), count=document.getElementById('count'), empty=document.getElementById('empty'), numnote=document.getElementById('numnote'), urgent=document.getElementById('urgent'), contact=document.getElementById('contact'), topic='all';
   // 낱말 앞부분으로만 본다 (커피·닭가슴살·숨기다·119kg 에 걸리지 않게)
   var U_START=['응급','심정지','심장정지','심장마비','심근경색','뇌졸중','중풍','뇌경색','뇌출혈','어눌','혼수','흉통','호흡곤란','숨이','숨을','숨쉬','숨차','숨막','의식','쓰러','기절','실신','출혈','대량출혈','경련','발작','마비','피가','피를','지혈','반응이','반응없','가슴이','가슴통증','가슴 '];
   var U_PHRASE=['정신이 흐','정신을 잃','정신 잃','가슴 통증','숨 차','숨 막'];
-  var C_START=['떨림','진동','스릴','뿌옇','뿌연','탁해','탁한','탁하','혼탁','복막염','복통','발열','고열','열이','열나','오한'];
+  var C_START=['떨림','진동','스릴','복막염','복통','발열','고열','열이','열나','오한'];
   var C_PHRASE=['배가 아','배 아파','배아파','소리가 안','소리가 없','소리 안','혈관 소리'];
   function starts(list,text){var toks=text.split(/\s+/);for(var i=0;i<toks.length;i++){for(var j=0;j<list.length;j++){if(toks[i].indexOf(list[j].trim())===0&&!(list[j]==='가슴 '&&toks[i]!=='가슴'))return true}}return false}
   // 2026-12-14 코덱스 4차: 글자 수 거리 제한을 없앴다. 규칙의 낱말 묶음이 문장 어디에든 모두 있으면 119 안내를 띄운다.
@@ -897,11 +901,14 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
   var U_RULES=[
     [/(^| )숨(?!기|겨|김|길)|호흡/, /(쉬|해|하|들이|내|돌아)/, NK],
     [/(심장|맥박|심박|맥이)/, /(뛰|뛸|잡히|잡혀|잡|느껴|느끼|만져)/, NK],
+    [/(심장|맥박|심박|(^| )맥이)/, /(사라|끊|없어졌|멎)/],
+    [/(수건|옷|이불|바닥|휴지)/, /(피|출혈)/, /(젖|흥건|흠뻑|범벅|물들)/],
+    [/심장/, /(아[프파픈팠픕]|움켜|쥐어|조이|조여|짓눌)/],
     [/(한쪽|한 쪽|반쪽|왼쪽|오른쪽|팔|다리|얼굴)/, /힘/, NK],
     [/((^| )눈|시야|시력|앞이)/, /(보이|보여|보입|뵈|봐|볼)/, NK],
     [/((^| )말|발음|대답|목소리)/, /(나오|나와|하|되|돼|할)/, NK],
     [/(걷|걸을|걸어|걸음|서 ?있|일어서)/, NK],
-    [/(반응|대답|의식)/, NK],
+    [/(반응|대답|의식|대꾸|움직임)/, NK],
     [/(^| )숨(?!기|겨|김|길)|호흡/, /(안|못|멎|멈|막|가쁘|가빠|가뻐|힘들|힘드|답답|차|찹|헐떡|컥|정지|없)/],
     [/정신/, /(흐|잃|없|이상|혼미|오락가락|놓|나가|나갔)/],
     [/(깨워|깨우|깨어나|일어나|눈을 ?뜨|정신을 ?차리)/, NK],
@@ -909,27 +916,32 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
     [/반응/, /(없|안 ?해|안 ?하|못|않)/],
     [/(심장|맥박|심박)/, /(^| )(안|못)( |$)/, /뛰/],
     [/(맥박|심장|심박)/, /(멈|멎|정지|안 ?뛰|뛰지|불규칙|빨리 ?뛰|빠르게 ?뛰|두근|너무 ?빨|너무 ?느|건너뛰|쿵쾅)/],
-    [/가슴(?!살)/, /(아프|아파|아픈|아팠|통증|쥐어짜|조이|조여|조인|답답|압박|뻐근|찌르|찌릿|터질|눌리|무거)/],
-    [/(^| )(피(?![곤부로자검해임])|출혈|지혈|코피)/, /(멈|멎|그쳐|그치|계속|많이|쏟|철철|콸콸|뿜|솟|흥건|흠뻑|줄줄|펑펑|안 ?돼|안 ?되)/],
-    [/((^| )말(이|을|도|은|는)?( |$)|발음|혀가)/, /(어눌|꼬여|꼬이|꼬였|안 ?나와|안 ?나오|못 ?하|못해|안 ?돼|이상|헛|없|수가 ?없)/],
+    [/가슴(?!살)/, /(아[프파픈팠픕]|통증|쥐어짜|조이|조여|조인|답답|압박|뻐근|찌르|찌릿|터질|눌리|무거)/],
+    [/(^| )(피(?![곤부로자검해임])|출혈|지혈|코피)/, /(멈|멎|그쳐|그치|계속|많이|젖|수건|순식간|쏟|철철|콸콸|뿜|솟|흥건|흠뻑|줄줄|펑펑|안 ?돼|안 ?되)/],
+    [/((^| )말(이|을|도|은|는)?( |$)|발음|혀가)/, /(어눌|꼬여|꼬이|꼬였|꼬인|안 ?나와|안 ?나오|못 ?하|못해|안 ?돼|이상|헛|없|수가 ?없)/],
     [/(한쪽|한 쪽|반쪽|왼쪽|오른쪽|팔|다리|얼굴)/, /힘/, /(빠|없|안 ?들|안 ?줘|못 ?줘)/],
-    [/(한쪽|한 쪽|반쪽|왼쪽|오른쪽|팔|다리|얼굴)/, /(마비|처져|처지|비뚤|돌아갔|안 ?움직|못 ?움직|움직이지|늘어져|감각이 ?없|감각 ?없)/],
+    [/(한쪽|한 쪽|반쪽|왼쪽|오른쪽|팔|다리|얼굴)/, /(마비|처져|처지|처졌|쳐졌|비뚤|돌아갔|안 ?움직|못 ?움직|움직이지|늘어져|감각이 ?없|감각 ?없)/],
     [/(한쪽|한 쪽|반쪽|갑자기)/, /(저리|저려|저림|감각)/],
-    [/두통|머리/, /(갑자기|심한|심하게|극심|깨질|터질|최악|벼락)/],
+    [/두통|머리/, /(갑자기|심한|심하게|극심|깨질|터질|쪼개|빠개|최악|벼락)/],
     [/(걷|걸을|걸어|걸음|서 ?있|중심|균형|비틀)/, /(갑자기|못|안 ?돼|어렵|힘들|잡기)/],
     [/((^| )눈|시야|시력|앞이)/, /(안 ?보|보이지|캄캄|깜깜|까매|가려|흐려|좁아|잃|겹쳐|두 ?개로)/],
     [/((^| )눈|시야|시력|앞이)/, /(^| )(안|못)( |$)/, /(보여|보이|보입|봐|뵈)/],
     [/(^| )(말|발음)/, /(^| )(안|못)( |$)/, /(나와|나오|돼|되|해|하)/],
-    [/(팔|다리|손|발|얼굴)/, /(^| )(안|못)( |$)/, /(움직|들려|들어|올라)/]
+    [/(팔|다리|손|발|얼굴)/, /(움직|들려|들어|올라|올릴|들 ?수)/, NK],
+    [/(단어|말을|말이|문장)/, /(뒤죽박죽|엉망|섞여|횡설수설|제대로 ?못|못 ?만들)/],
+    [/((^| )눈|시야|시력|앞이|물건)/, /갑자기/, /(뿌옇|뿌예|흐릿|흐려|흐리|두 ?개|겹|커튼|가려|가린|절반|반쪽|반이|사라|캄캄|깜깜)/]
   ];
   // 투석실 연락 규칙도 낱말 묶음 방식 (2026-12-14 코덱스 5차: "배가 너무 아파요"가 빠졌다)
   var C_RULES=[
-    [/((^| )배(가|도|는|를|에|쪽)?( |$)|복부|아랫배|윗배|배꼽)/, /(아[프파픈팠픕플]|통증|쑤|뒤틀|땡기|당기|찌르|결려|뭉쳐|쥐어)/],
-    [/(투석액|배액|빼낸 ?물|복막액|투석 ?물)/, /(뿌[옇연예얘여]|희뿌|탁|흐[려린립릿리렸]|혼탁|우윳빛|우유|안 ?맑|맑지)/],
-    [/(혈관|동정맥루|떨림|진동|스릴|소리|맥박)/, /(없|안 ?나|안 ?느껴|약해|멈|사라|줄었|안 ?들려)/],
-    [/((^| )관(이|에|을|주변|자리)?( |$)|카테터|출구|바늘 ?자리|혈관|동정맥루)/, /(빨갛|빨개|붉|부었|붓|부어|고름|진물|열감|뜨거|진액)/],
-    [/((^| )(열|미열|고열)(이|도|은|가)?( |$)|오한|발열|한기)/, /(나|있|났|올라|높|심)/]
+    [/((^| )배(가|도|는|를|에|쪽)?( |$)|복부|아랫배|윗배|배꼽)/, /(아[프파픈팠픕플]|통증|쑤|뒤틀|땡기|당기|찌르|결려|뭉쳐|쥐어|욱신|쓰려|쓰리)/],
+    [/(투석액|배액|빼낸 ?물|나온 ?물|뺀 ?물|복막액|투석 ?물)/, /(뿌[옇연예얘여]|희뿌|탁|흐[려린립릿리렸]|혼탁|우윳빛|우유|안 ?맑|맑지|쌀뜨물|안개|불투명|하얗|안 ?보여|안 ?보이)/],
+    [/(혈관|동정맥루|떨림|진동|스릴|소리|맥박|투석하는 ?팔|부르르|윙윙)/, /(없|안 ?나|안 ?느껴|약해|멈|사라|줄었|안 ?들려|안 ?떨|끊)/],
+    [/((^| )관(이|에|을|주변|자리)?( |$)|투석관|도관|카테터|출구|바늘 ?자리|혈관|동정맥루|줄이 ?나오|나오는 ?데|나온 ?자리)/, /(빨갛|빨개|벌겋|벌개|붉|부었|붓|부어|고름|진물|분비물|냄새|열감|뜨거|따가|진액|감염)/],
+    [/((^| )(열|미열|고열)(이|도|은|가)?( |$)|오한|발열|한기)/, /(나|있|났|올라|높|심)/],
+    [/(체온|체온계|불덩이|열감)/]
   ];
+  C_RULES.push([/((^| )팔|동정맥루|혈관)/, /(떨려|떨리|떨림|진동|윙윙|부르르)/, NK]);
+  C_RULES.push([/(빼낸|뺀|나온|배에서)/, /((^| )물|액)/, /(쌀뜨물|흐[려린립릿리렸]|뿌[옇연예얘여]|탁|안개|하얗|우유|불투명|안 ?보)/]);
   function kn(v){return ' '+v.replace(/[\s,.!?~…·"'“”‘’()\/;:]+/g,' ').trim()+' '}
   function isUrgent(raw){var v=kn(raw);if(/(^|\s)119(?![0-9a-z])/i.test(v))return true;if(starts(U_START,v.trim()))return true;for(var i=0;i<U_PHRASE.length;i++)if(v.indexOf(U_PHRASE[i])>-1)return true;for(var k=0;k<U_RULES.length;k++){if(U_RULES[k].every(function(r){return r.test(v)}))return true}return false}
   function isNum(t){return /\d/.test(t)}
@@ -946,16 +958,30 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
     var pool=cards;
     var match=function(attr){return pool.filter(function(c){var h=c.dataset[attr].toLowerCase();if(attr==='key')h=' '+h.replace(/[,.?()]/g,' ');return terms.every(function(t){return hit(h,attr==='key'?' '+t:t)})})};
     var shown=match('key'); if(!shown.length) shown=match('search');
+    // 문장으로 물으면 낱말이 전부 맞는 질문이 거의 없다. 그럴 때는 드문 낱말이 많이 겹치는 질문을 보여 준다 (2026-12-14)
+    var loose=false;
+    if(!shown.length&&terms.length>1){
+      var hs=pool.map(function(c){return c.dataset.search.toLowerCase()});
+      var lh=function(h,t){return hit(h,t)||(t.length>=3&&h.indexOf(t.slice(0,2))>-1)};
+      var wt=terms.map(function(t){var n=hs.filter(function(h){return lh(h,t)}).length;return n>0?1/n:0});  // rarer words count more
+      var ks=pool.map(function(c){return c.dataset.key.toLowerCase()});
+      // a word in the question title or its keywords counts three times
+      var sc=hs.map(function(h,j){var x=0;terms.forEach(function(t,i){if(wt[i]&&lh(h,t))x+=wt[i];if(wt[i]&&lh(ks[j],t))x+=2*wt[i]});return x});
+      var top=Math.max.apply(null,sc.concat([0]));
+      if(top>0){shown=pool.filter(function(c,i){return sc[i]>=top-1e-9});loose=true}
+    }
     // Search all topics first, then keep only the chosen topic, so a topic only ever narrows the results.
     shown=shown.filter(function(c){return topic==='all'||c.dataset.topic===topic});
     cards.forEach(function(c){c.hidden=shown.indexOf(c)<0});
     empty.hidden=shown.length>0||!urgent.hidden||!contact.hidden;
+    // 규칙이 못 알아본 증상 문장도 안전 안내는 보게 한다: 정확히 맞는 질문이 없으면 늘 띄운다
+    symnote.hidden=!(terms.length&&urgent.hidden&&contact.hidden&&(loose||!shown.length));
     var typed=q.value.trim().length>0;
     document.getElementById('clearall').hidden=!typed;
     if(typed)closeWarn();
     document.body.classList.toggle('searching',typed);
     var tn=tabs.filter(function(x){return x.dataset.topic===topic})[0];
-    count.textContent=terms.length?'‘'+q.value.trim()+'’ 검색 결과 '+(topic==='all'?'':'(‘'+tn.textContent+'’ 안에서) ')+shown.length+'개':(topic==='all'?'':'‘'+tn.textContent+'’ 질문 '+shown.length+'개');
+    count.textContent=loose?'‘'+q.value.trim()+'’와 똑같이 맞는 질문이 없어 낱말이 겹치는 질문 '+shown.length+'개를 보여 드립니다':terms.length?'‘'+q.value.trim()+'’ 검색 결과 '+(topic==='all'?'':'(‘'+tn.textContent+'’ 안에서) ')+shown.length+'개':(topic==='all'?'':'‘'+tn.textContent+'’ 질문 '+shown.length+'개');
   }
   q.addEventListener('input',function(){topic='all';tabs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.topic==='all')});apply()});
   function closeWarn(){var w=document.getElementById('warn');if(w)w.classList.remove('open');if(location.hash==='#warn'&&history.replaceState)history.replaceState(null,'',location.pathname+location.search)}

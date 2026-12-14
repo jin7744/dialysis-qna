@@ -100,6 +100,8 @@ html{scroll-padding-bottom:6rem}
 .callbar small{display:block;font-size:.72rem;font-weight:500;opacity:.9}
 .urgent{margin:.8rem 0 0;padding:.9rem 1rem .9rem 1.1rem;background:var(--red);color:var(--on-dark);border-radius:10px;font-weight:700;border-left:8px solid var(--red-dark)}
 .urgent.contact{background:var(--amber);color:var(--amber-ink);border-left-color:var(--amber-dark)}
+.symnote{margin:.8rem 0 0;padding:.6rem .9rem .6rem 1rem;border-left:6px solid var(--red-dark);background:var(--card,#fff);border-radius:8px;font-weight:600;line-height:1.55}
+.symnote a{font-weight:700}
 .numnote{margin:.8rem 0 0;padding:.75rem 1rem;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;font-size:1rem}
 
 .browse{padding-top:1.2rem;padding-bottom:3rem}
@@ -221,6 +223,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
   <div class="searchbox"><input id="q" type="search" autocomplete="off" placeholder="e.g. potassium, fistula" aria-describedby="count"></div>
   <p class="urgent" id="urgent" role="alert" hidden>If you have any of these now, stop reading and call 911: chest pain or tightness, trouble breathing or not breathing, a seizure, someone who will not wake up, sudden confusion, signs of a stroke (face drooping, arm or leg weakness or numbness, trouble speaking, sudden loss of vision, sudden trouble walking, a sudden severe headache), fainting, a racing or irregular heartbeat, heavy bleeding or bleeding that will not stop, or a bulge with severe pain or vomiting.</p>
   <p class="urgent contact" id="contact" role="alert" hidden>If your fistula or graft has lost its buzz, your access or exit site looks infected, your used peritoneal dialysis fluid is cloudy, your belly hurts, you have a fever, or you notice a new bulge, do not wait for your next visit. Call your dialysis center now. If you cannot reach them, call your on-call kidney care team. In an emergency, call 911.</p>
+  <p class="symnote" id="symnote" role="status" hidden>If you are searching because something feels wrong, call 911 or your dialysis center first. <a href="#warn">See when to call now</a></p>
   <p class="numnote" id="numnote" hidden>This site does not judge whether a lab number is OK. Show the number to your care team and ask them.</p>
   <p class="countline"><span class="count" id="count" role="status"></span> <button type="button" class="clearq" id="clearall" hidden>Clear search and browse topics</button></p>
   <p class="quick"><span>Common searches</span> <button type="button" class="qk">potassium</button> <button type="button" class="qk">fluid</button> <button type="button" class="qk">fistula</button> <button type="button" class="qk">peritonitis</button> <button type="button" class="qk">salt</button></p>
@@ -722,6 +725,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
   setSize(saved&&names[saved]?saved:1);
   btn.addEventListener('click',function(){setSize(root.dataset.size%3+1)});
 
+  var symnote=document.getElementById('symnote');
   var cards=[].slice.call(document.querySelectorAll('.qa')), tabs=[].slice.call(document.querySelectorAll('.tab'));
   var q=document.getElementById('q'), count=document.getElementById('count'), empty=document.getElementById('empty'), numnote=document.getElementById('numnote'), urgent=document.getElementById('urgent'), contact=document.getElementById('contact'), topic='all';
   // Emergency detection (2026-12-14, Codex round 4): nothing is removed from the text, and there are no
@@ -730,27 +734,32 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
   // emergency is worse than showing the conditional 911 box ("if you have any of these now") to a harmless question.
   function W(s){return new RegExp("(^| )("+s+")(?= |$)")}
   // any "...n't" word counts as a negation (hasn't, haven't, hadn't, weren't, don't ...), with or without the apostrophe
-  var NEG="not|no|never|nothing|\\w+n't|isnt|wasnt|arent|werent|hasnt|havent|hadnt|wont|cant|cannot|couldnt|didnt|doesnt|dont|wouldnt|unable|stopped|stop|stops|stopping|lost|lose|losing";
+  var NEG="not|no|never|nothing|\\w+n't|isnt|wasnt|arent|werent|hasnt|havent|hadnt|wont|cant|cannot|couldnt|didnt|doesnt|dont|wouldnt|unable|stopped|stop|stops|stopping|quit|quits|quitting|lost|lose|losing";
   var U_RULES=[
     [W("911|emergency|unconscious|unresponsive|seizures?|convuls\\w*|collapsed?|collapsing|strokes?|confused|confusion|disoriented|choking|choked|gasp\\w*|breathless|slurr\\w*|slurs?|garbled|droop\\w*|paraly\\w*|spurt\\w*|gush\\w*|hemorrhag\\w*|fainted|fainting|heart attack|cardiac arrest|short of breath|shortness of breath|out of breath|palpitations?|nonstop bleeding")],
     [W("passed|pass|passes|passing|blacked|black|blacking"), W("out")],
-    [W("respond|responds|responding|responded|responsive|response|conscious|consciousness"), W(NEG+"|barely|lost|lose|losing|hardly")],
-    [W("pulse|heartbeat|heart beat"), W(NEG+"|barely|undetectable|detectable|none|without|gone")],
+    [W("respond|responds|responding|responded|responsive|response|conscious|consciousness|react|reacts|reacting|reaction|answer|answers|answering"), W(NEG+"|barely|lost|lose|losing|hardly")],
+    [W("pulse|heartbeat|heart beat"), W(NEG+"|barely|undetectable|detectable|none|without|gone|disappear\\w*|vanish\\w*")],
     [W("heart|hearts"), W("beat|beats|beating|pumping|pump"), W(NEG+"|barely")],
     [W("heart"), W("stopped|stop|stops|arrest")],
     [W("fistula|graft|access|vein|artery"), W("burst|bursts|bursting|ruptur\\w*|exploded|blew|split")],
     [W("walk|walking|stand|standing|balance|coordination"), W("sudden\\w*|can't|cant|cannot|unable|trouble|lost|loss|losing")],
-    [W("headache|headaches"), W("sudden\\w*|severe|severely|worst|thunderclap|explod\\w*|terrible")],
+    [W("stagger\\w*|stumbl\\w*|falling|falls|fell|veer\\w*|lean\\w*|reeling"), W("sudden\\w*|nowhere|keeps|keep|all over")],
+    [W("strength|power"), W("arm|arms|leg|legs|hand|hands|side|face|foot"), W(NEG)],
+    [W("headache|headaches"), W("sudden\\w*|severe|severely|worst|thunderclap|explod\\w*|terrible|splitting|unbearable|excruciating|blinding|seconds")],
+    [W("head"), W("hurt\\w*|pain|pains|ache\\w*|pound\\w*|explod\\w*|explode|splitting"), W("sudden\\w*|severe|worst|unbearable|excruciating|explod\\w*|explode|splitting|seconds|nowhere|so bad")],
     [W("breath|breaths|breathe|breathes|breathing|breathed"), W(NEG+"|hard|harder|trouble|difficult|difficulty|struggl\\w*|fight\\w*|short|shallow|labou?red|catch|wheez\\w*|rapid|barely|hardly")],
     [W("air"), W("can't|cant|cannot|unable|not|no|enough|hunger|hungry|catch|gasp\\w*|struggl\\w*|fight\\w*|barely|hard|trouble")],
     [W("wake|wakes|waking|woke|awake|wake up"), W(NEG+"|hard|trouble")],
     [W("faint|fainty"), W("feel|feels|feeling|felt|going to|about to|nearly|almost")],
-    [W("chest"), W("pain|pains|painful|hurt|hurts|hurting|tight|tightness|pressure|squeez\\w*|ache|aches|aching|heavy|heaviness|crush\\w*|burn\\w*|sore|stabbing|sharp")],
+    [W("chest|breastbone|sternum"), W("pain|pains|painful|hurt|hurts|hurting|tight|tightness|pressure|squeez\\w*|ache|aches|aching|heavy|heaviness|crush\\w*|burn\\w*|sore|stabbing|sharp|sitting|elephant|weight")],
+    [W("heart"), W("squeez\\w*|crush\\w*|grip\\w*|clench\\w*|pain|hurts|aches?|aching")],
     [W("bleed|bleeds|bleeding|bled|blood(?! (pressure|tests?|sugars?|work|flow|counts?|levels?|thinners?|vessels?|cells?|results?|draws?|type))"),
      W(NEG+"|nonstop|non stop|control|controlled|uncontroll\\w*|heav\\w*|severe|severely|lot|lots|ton|tons|huge|massive|profuse\\w*|pool\\w*|puddle|burst|so much|too much|spray\\w*|spurt\\w*|pour\\w*|gush\\w*|squirt\\w*|stream\\w*|soak\\w*|through|towels?|everywhere|badly|keeps?|kept|still")],
     [W("arm|arms|leg|legs|hand|hands|face|foot|feet|one side|left side|right side"), W("numb|numbness|weak|weakness|limp|dead|paraly\\w*|droop\\w*|tingl\\w*|crooked")],
     [W("arm|arms|leg|legs|hand|hands|face|foot|feet|fingers?"), W("move|moving|lift|raise|grip|hold|feel"), W(NEG)],
     [W("speak|speaking|talk|talking|speech|words?|say|understand|understanding|sentences?"), W("can't|cant|cannot|unable|couldn't|trouble|hard|difficult|difficulty|struggl\\w*|garbled|strange|weird|slow|slurr\\w*|mumbl\\w*|wrong|jumbled|nonsense|lost")],
+    [W("gibberish|nonsense|jumbled|garbled")],
     [W("vision|see|seeing|sight|eye|eyes|blind|blindness"), W("lost|lose|losing|loss|sudden\\w*|blur\\w*|blurry|double|can't|cant|cannot|unable|went|gone|black|dark|dim|curtain")],
     [W("heart|heartbeat|heartbeats|pulse|rhythm"), W("irregular|racing|races|race|pounding|skipping|skips|skipped|flutter\\w*|fast|slow|stopped|weird|strange")],
     [W("bulge|bulges|bulging|hernia|lump"), W("severe|severely|sudden\\w*|vomit\\w*|throwing up|threw up|thrown up|throw up")]
@@ -758,12 +767,15 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
   function isU(t){for(var i=0;i<U_RULES.length;i++){if(U_RULES[i].every(function(r){return r.test(t)}))return true}return false}
   // Call-your-center rules: same word-group method as the 911 rules (2026-12-14, Codex round 5), no distance windows.
   var C_RULES=[
-    [W("fever|fevers|feverish|chills|peritonitis|pus")],
-    [W("cloud\\w*|murky|milky|turbid|hazy|haze|foggy|opaque|unclear|dirty"), W("fluid|bag|bags|solution|drain\\w*|dialysate|effluent|pd|peritoneal")],
+    [W("fever|fevers|feverish|chills|peritonitis|pus|temperature|temp|thermometer|fahrenheit|celsius|burning up|shivering|shivers|discharge|drainage")],
+    [W("cloud\\w*|murky|milky|milk|turbid|hazy|haze|foggy|opaque|unclear|dirty"), W("fluid|liquid|bag|bags|solution|drain\\w*|dialysate|effluent|pd|peritoneal|coming out|comes out|came out")],
+    [W("see"), W("through|thru"), W(NEG+"|barely|hardly"), W("fluid|liquid|bag|bags|drain\\w*|dialysate|effluent")],
+    [W("milk|skim|cloud\\w*|murky|milky"), W("coming|comes|came|drain\\w*|draining"), W("out")],
     [W("stomachaches?|bellyaches?|tummyaches?|abdominal pain")],
     [W("belly|stomach|abdomen|abdominal|tummy"), W("pain|pains|painful|ache|aches|aching|hurt\\w*|sore|cramp\\w*|tender|killing")],
-    [W("buzz\\w*|thrill|vibrat\\w*|pulse|whoosh\\w*"), W("lost|lose|losing|no|stopped|stop|weak\\w*|faint\\w*|gone|can't|cant|cannot|not|isn't|isnt|went away|longer")],
-    [W("exit site|catheter|fistula|graft|access"), W("red|redness|swollen|swell\\w*|pus|hot|warm|leak\\w*|ooz\\w*|infect\\w*")],
+    [W("buzz\\w*|thrill|vibrat\\w*|pulse|whoosh\\w*|hum|hums|humming"), W("lost|lose|losing|no|stopped|stop|weak\\w*|faint\\w*|gone|can't|cant|cannot|not|isn't|isnt|went away|longer|quiet|silent|disappear\\w*|vanish\\w*")],
+    [W("fistula|graft"), W("quiet|silent")],
+    [W("exit site|catheter|fistula|graft|access|tube|line"), W("red|redness|swollen|swell\\w*|pus|hot|warm|leak\\w*|ooz\\w*|infect\\w*|smell\\w*|stink\\w*|green|yellow")],
     [W("catheter|tube|needle"), W("came|fell|come|coming|pulled|slipped|falling"), W("out")],
     [W("dressing"), W("wet|soaked|soaking")],
     [W("bulge|bulges|lump|hernia"), W("new|growing|grows|grew|bigger|appeared|larger")]
@@ -782,16 +794,30 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
     var stem=function(t){return t.length>4&&t.slice(-1)==='s'?t.slice(0,-1):t};
     var match=function(attr){return pool.filter(function(c){var h=' '+c.dataset[attr].toLowerCase().replace(/[^a-z0-9' ]+/g,' ');return terms.every(function(t){return h.indexOf(' '+stem(t))>-1})})};
     var shown=match('key'); if(!shown.length) shown=match('search');
+    // A typed sentence rarely matches every word. Then show the questions sharing the most uncommon words (2026-12-14).
+    var loose=false;
+    if(!shown.length&&terms.length>1){
+      var hs=pool.map(function(c){return ' '+c.dataset.search.toLowerCase().replace(/[^a-z0-9' ]+/g,' ')});
+      var lh=function(h,t){return t.length>2&&h.indexOf(' '+stem(t))>-1};
+      var wt=terms.map(function(t){var n=hs.filter(function(h){return lh(h,t)}).length;return n>0?1/n:0});  // rarer words count more
+      var ks=pool.map(function(c){return ' '+c.dataset.key.toLowerCase().replace(/[^a-z0-9' ]+/g,' ')});
+      // a word in the question title or its keywords counts three times
+      var sc=hs.map(function(h,j){var x=0;terms.forEach(function(t,i){if(wt[i]&&lh(h,t))x+=wt[i];if(wt[i]&&lh(ks[j],t))x+=2*wt[i]});return x});
+      var top=Math.max.apply(null,sc.concat([0]));
+      if(top>0){shown=pool.filter(function(c,i){return sc[i]>=top-1e-9});loose=true}
+    }
     // Search all topics first, then keep only the chosen topic, so a topic only ever narrows the results.
     shown=shown.filter(function(c){return topic==='all'||c.dataset.topic===topic});
     cards.forEach(function(c){c.hidden=shown.indexOf(c)<0});
     empty.hidden=shown.length>0||!urgent.hidden||!contact.hidden;
+    // A symptom sentence the rules did not recognise still gets the safety list whenever nothing matches exactly.
+    symnote.hidden=!(terms.length&&urgent.hidden&&contact.hidden&&(loose||!shown.length));
     var typed=q.value.trim().length>0;
     document.getElementById('clearall').hidden=!typed;
     if(typed)closeWarn();
     document.body.classList.toggle('searching',typed);
     var tn=tabs.filter(function(x){return x.dataset.topic===topic})[0];
-    count.textContent=terms.length?shown.length+(shown.length===1?' result':' results')+' for \u201c'+q.value.trim()+'\u201d'+(topic==='all'?'':' in \u201c'+tn.textContent+'\u201d'):(topic==='all'?'':shown.length+(shown.length===1?' question':' questions')+' in \u201c'+tn.textContent+'\u201d');
+    count.textContent=loose?'No exact match for \u201c'+q.value.trim()+'\u201d. Showing '+shown.length+(shown.length===1?' question':' questions')+' that share words with it.':terms.length?shown.length+(shown.length===1?' result':' results')+' for \u201c'+q.value.trim()+'\u201d'+(topic==='all'?'':' in \u201c'+tn.textContent+'\u201d'):(topic==='all'?'':shown.length+(shown.length===1?' question':' questions')+' in \u201c'+tn.textContent+'\u201d');
   }
   q.addEventListener('input',function(){topic='all';tabs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.topic==='all')});apply()});
   function closeWarn(){var w=document.getElementById('warn');if(w)w.classList.remove('open');if(location.hash==='#warn'&&history.replaceState)history.replaceState(null,'',location.pathname+location.search)}

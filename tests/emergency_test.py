@@ -62,6 +62,11 @@ CASES += [
     ("배가 쑤셔요", "contact"), ("물을 얼마나 마셔도 되나요", None), ("말씀 좀 여쭤볼게요", None), ("걷기 운동 해도 되나요", None),
 ]
 
+# 2026-12-14 Codex round 7: natural sentences written from scratch (appendix A/B)
+CASES += [('눈을 감은 채로 흔들어도 대꾸도 움직임도 없어요.', '119'), ('아까까지 뛰던 맥박이 지금은 사라졌어요.', '119'), ('아빠 맥이 끊겼어요.', '119'), ('팔에서 나는 피로 순식간에 수건 세 장이 다 젖었어요.', '119'), ('갑자기 왼팔을 들어 올릴 수가 없어요.', '119'), ('엄마 얼굴 한쪽이 갑자기 축 처졌어요.', '119'), ('갑자기 단어가 뒤죽박죽 섞여서 나와요.', '119'), ('엄마가 갑자기 혀가 꼬인 것처럼 말해요.', '119'), ('아내가 갑자기 문장을 제대로 못 만들어요.', '119'), ('양쪽 눈이 갑자기 뿌옇게 보여요.', '119'), ('갑자기 물건이 두 개씩 보여요.', '119'), ('한쪽 눈에 갑자기 커튼이 내려온 것 같아요.', '119'), ('눈앞에서 갑자기 시야의 절반이 사라졌어요.', '119'), ('몇 초 만에 머리가 쪼개질 것 같은 두통이 생겼어요.', '119'), ('가슴뼈 안쪽이 몹시 아픕니다.', '119'), ('갑자기 심장을 누가 꽉 움켜쥔 것처럼 아파요.', '119'), ('배에서 빼낸 물이 쌀뜨물 같아요.', 'contact'), ('복막투석 관에서 나온 물이 흐려서 속이 안 보여요.', 'contact'), ('빼낸 투석액에 하얗게 안개가 낀 것 같아요.', 'contact'), ('복막투석 하고부터 배꼽 주변이 욱신거려요.', 'contact'), ('지금 체온이 38.6도예요.', 'contact'), ('복막투석 중인데 체온계에 38도 5부라고 떠요.', 'contact'), ('아빠 몸이 불덩이 같아서 재 보니 39도예요.', 'contact'), ('아침부터 투석하는 팔이 안 떨려요.', 'contact'), ('동정맥루에서 나던 윙윙 소리가 뚝 끊겼어요.', 'contact'), ('밤사이에 투석하는 팔에서 부르르하던 게 없어졌어요.', 'contact'), ('투석관 주변 피부가 빨갛고 뜨거워요.', 'contact'), ('출구 부위가 감염된 것처럼 벌겋고 아파요.', 'contact'), ('가슴에 넣은 투석관 옆으로 초록색 진물이 흘러요.', 'contact'), ('복막투석 줄이 나오는 데가 빨개지고 따가워요.', 'contact'), ('도관 출구에서 냄새가 나고 누런 분비물이 묻어요.', 'contact')]
+GENERAL = ['하루에 물을 얼마나 마셔도 되나요?', '투석하면서 여행 가도 되나요?', '카테터 있으면 샤워해도 되나요?', '칼륨 많은 음식이 뭐예요?', '투석하면서 직장 다닐 수 있나요?', '운동은 어떤 게 좋아요?', '혈관 관리는 어떻게 하나요?', '바나나 먹어도 되나요?', '투석 후에 왜 피곤해요?', '커피 마셔도 되나요?', '복막투석이 뭐예요?', '인 많은 음식 알려 주세요']
+UNKNOWN = '아빠 상태가 좀 이상한데 어떻게 해야 하나요'
+
 
 def main():
     url = sys.argv[1] if len(sys.argv) > 1 else None
@@ -93,6 +98,8 @@ def main():
                 continue
             w = q.split()
             for i in range(1, len(w)):
+                if (w[i - 1], w[i][:1]) == ("두", "개"):
+                    continue   # "두 개" is one unit
                 for f in ("갑자기", "완전히", "전혀", "많이", "너무"):
                     variants.append(" ".join(w[:i] + [f] + w[i:]))
             variants += ["열이 나요," + q, q + ",열이 나요", q.replace(" ", ",", 1)]
@@ -114,6 +121,25 @@ def main():
             bad += 1; print(f"[WRONG] {len(clost)} of {len(cvars)} center-box variants lost the box, e.g. {clost[:8]}")
         else:
             print(f"center-box middle-word variants: {len(cvars)}, all kept")
+        # full-sentence questions must find something, and the safety list shows whenever nothing matches exactly
+        nores = []
+        for g in GENERAL:
+            pg.fill("#q", g); pg.wait_for_timeout(30)
+            if pg.locator(".qa:not([hidden])").count() == 0:
+                nores.append(g)
+        if nores:
+            bad += 1; print(f"[WRONG] full-sentence questions with no result: {nores}")
+        else:
+            print(f"full-sentence questions: {len(GENERAL)}, all found questions")
+        pg.fill("#q", UNKNOWN); pg.wait_for_timeout(30)
+        if not pg.locator("#symnote").is_visible():
+            bad += 1; print("[WRONG] safety list not shown for an unrecognised sentence")
+        pg.fill("#q", CASES[0][0]); pg.wait_for_timeout(30)
+        if pg.locator("#symnote").is_visible() and pg.locator("#urgent").is_visible():
+            bad += 1; print("[WRONG] safety list shown on top of the alert box")
+        pg.fill("#q", ""); pg.wait_for_timeout(30)
+        if pg.locator("#symnote").is_visible():
+            bad += 1; print("[WRONG] safety list shown with an empty search")
         quiet = pg.evaluate("""() => { const q = document.getElementById('q'), u = document.getElementById('urgent'), out = [];
             const texts = [...document.querySelectorAll('.qa summary, .qk, .tab')].map(e => [e.closest('.qa') ? e.closest('.qa').dataset.topic : '', e.textContent.trim()]);
             for (const [t, v] of texts) { q.value = v; q.dispatchEvent(new Event('input')); if (!u.hidden && t !== 'warn') out.push(v); }
