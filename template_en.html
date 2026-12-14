@@ -37,7 +37,7 @@
   <h1>Find a dialysis question</h1>
   <label class="searchlabel" for="q">Type a word you want to know about</label>
   <div class="searchbox"><input id="q" type="search" autocomplete="off" placeholder="e.g. potassium, fistula" aria-describedby="count"></div>
-  <p class="urgent" id="urgent" role="alert" hidden>If you have any of these now, stop reading and call 911: chest pain or tightness, trouble breathing or not breathing, a seizure, someone who will not wake up, sudden confusion, signs of a stroke (face drooping, arm or leg weakness or numbness, trouble speaking, sudden loss of vision), fainting, a racing or irregular heartbeat, heavy bleeding or bleeding that will not stop, or a bulge with severe pain or vomiting.</p>
+  <p class="urgent" id="urgent" role="alert" hidden>If you have any of these now, stop reading and call 911: chest pain or tightness, trouble breathing or not breathing, a seizure, someone who will not wake up, sudden confusion, signs of a stroke (face drooping, arm or leg weakness or numbness, trouble speaking, sudden loss of vision, sudden trouble walking, a sudden severe headache), fainting, a racing or irregular heartbeat, heavy bleeding or bleeding that will not stop, or a bulge with severe pain or vomiting.</p>
   <p class="urgent contact" id="contact" role="alert" hidden>If your fistula or graft has lost its buzz, your access or exit site looks infected, your used peritoneal dialysis fluid is cloudy, your belly hurts, you have a fever, or you notice a new bulge, do not wait for your next visit. Call your dialysis center now. If you cannot reach them, call your on-call kidney care team. In an emergency, call 911.</p>
   <p class="numnote" id="numnote" hidden>This site does not judge whether a lab number is OK. Show the number to your care team and ask them.</p>
   <p class="countline"><span class="count" id="count" role="status"></span> <button type="button" class="clearq" id="clearall" hidden>Clear search and browse topics</button></p>
@@ -45,7 +45,7 @@
   </div>
   <aside class="waitnot" id="warn" aria-label="When not to wait" tabindex="-1">
     <h2>Do not wait if</h2>
-    <p class="wnow"><b>Call 911 now (U.S. emergency number)</b>You have chest pain or tightness, trouble breathing or are not breathing, a seizure, sudden confusion, signs of a stroke (face drooping, arm or leg weakness, trouble speaking, sudden loss of vision), fainting, a racing or irregular heartbeat, heavy bleeding or bleeding that will not stop, or a bulge with severe pain or vomiting. Also call if someone will not wake up.</p>
+    <p class="wnow"><b>Call 911 now (U.S. emergency number)</b>You have chest pain or tightness, trouble breathing or are not breathing, a seizure, sudden confusion, signs of a stroke (face drooping, arm or leg weakness, trouble speaking, sudden loss of vision, sudden trouble walking, a sudden severe headache), fainting, a racing or irregular heartbeat, heavy bleeding or bleeding that will not stop, or a bulge with severe pain or vomiting. Also call if someone will not wake up.</p>
     <p class="wunit"><b>Call your dialysis center now</b>Your fistula or graft has lost its buzz, your access or exit site looks infected, your used peritoneal dialysis fluid is cloudy, your belly hurts, you have a fever, or you notice a new bulge.</p>
     <p class="wlinks">Related</p>
     <ul class="wlist"><li><a href="/en/q/peritonitis/">Peritonitis signs</a></li><li><a href="/en/q/access_care/">Fistula or graft care</a></li><li><a href="/en/q/pd_hernia/">A new bulge</a></li><li><a href="/en/q/potassium/">Potassium</a></li></ul>
@@ -94,14 +94,19 @@
   function W(s){return new RegExp("(^| )("+s+")(?= |$)")}
   var NEG="not|no|never|isn't|isnt|wasn't|aren't|won't|wont|can't|cant|cannot|couldn't|didn't|doesn't|unable|stopped|stop|stops|stopping";
   var U_RULES=[
-    [W("911|emergency|unconscious|unresponsive|seizures?|convuls\\w*|collapsed?|collapsing|strokes?|confused|confusion|disoriented|choking|choked|gasp\\w*|breathless|slurr\\w*|slurs?|garbled|droop\\w*|paraly\\w*|spurt\\w*|gush\\w*|hemorrhag\\w*|fainted|fainting|blacked out|black out|passed out|pass out|passing out|heart attack|cardiac arrest|lost consciousness|not responding|short of breath|shortness of breath|out of breath|no pulse|palpitations?|nonstop bleeding")],
-    [W("breath|breaths|breathe|breathes|breathing|breathed"), W(NEG+"|hard|harder|trouble|difficult|difficulty|struggl\\w*|fight\\w*|short|shallow|labou?red|catch|wheez\\w*|rapid")],
-    [W("air"), W("can't|cant|cannot|unable|not|no|enough|hunger|hungry|catch|gasp\\w*")],
+    [W("911|emergency|unconscious|unresponsive|seizures?|convuls\\w*|collapsed?|collapsing|strokes?|confused|confusion|disoriented|choking|choked|gasp\\w*|breathless|slurr\\w*|slurs?|garbled|droop\\w*|paraly\\w*|spurt\\w*|gush\\w*|hemorrhag\\w*|fainted|fainting|heart attack|cardiac arrest|short of breath|shortness of breath|out of breath|palpitations?|nonstop bleeding")],
+    [W("passed|pass|passes|passing|blacked|black|blacking"), W("out")],
+    [W("respond|responds|responding|responded|responsive|response|conscious|consciousness"), W(NEG+"|barely|lost|lose|losing|hardly")],
+    [W("pulse|heartbeat|heart beat"), W(NEG+"|barely|undetectable|detectable|none|without")],
+    [W("walk|walking|stand|standing|balance|coordination"), W("sudden\\w*|can't|cant|cannot|unable|trouble|lost|loss|losing")],
+    [W("headache|headaches"), W("sudden\\w*|severe|severely|worst|thunderclap|explod\\w*|terrible")],
+    [W("breath|breaths|breathe|breathes|breathing|breathed"), W(NEG+"|hard|harder|trouble|difficult|difficulty|struggl\\w*|fight\\w*|short|shallow|labou?red|catch|wheez\\w*|rapid|barely|hardly")],
+    [W("air"), W("can't|cant|cannot|unable|not|no|enough|hunger|hungry|catch|gasp\\w*|struggl\\w*|fight\\w*|barely|hard|trouble")],
     [W("wake|wakes|waking|woke|awake|wake up"), W(NEG+"|hard|trouble")],
     [W("faint|fainty"), W("feel|feels|feeling|felt|going to|about to|nearly|almost")],
     [W("chest"), W("pain|pains|painful|hurt|hurts|hurting|tight|tightness|pressure|squeez\\w*|ache|aches|aching|heavy|heaviness|crush\\w*|burn\\w*|sore|stabbing|sharp")],
     [W("bleed|bleeds|bleeding|bled|blood(?! (pressure|tests?|sugars?|work|flow|counts?|levels?|thinners?|vessels?|cells?|results?|draws?|type))"),
-     W(NEG+"|nonstop|non stop|control|controlled|uncontroll\\w*|heav\\w*|severe|severely|lots|a lot|so much|too much|spray\\w*|spurt\\w*|pour\\w*|gush\\w*|squirt\\w*|stream\\w*|soak\\w*|through|towels?|everywhere|badly|keeps?|kept|still")],
+     W(NEG+"|nonstop|non stop|control|controlled|uncontroll\\w*|heav\\w*|severe|severely|lot|lots|so much|too much|spray\\w*|spurt\\w*|pour\\w*|gush\\w*|squirt\\w*|stream\\w*|soak\\w*|through|towels?|everywhere|badly|keeps?|kept|still")],
     [W("arm|arms|leg|legs|hand|hands|face|foot|feet|one side|left side|right side"), W("numb|numbness|weak|weakness|limp|dead|paraly\\w*|droop\\w*|tingl\\w*|crooked")],
     [W("arm|arms|leg|legs|hand|hands|face|foot|feet|fingers?"), W("move|moving|lift|raise|grip|hold|feel"), W(NEG)],
     [W("speak|speaking|talk|talking|speech|words?|say|understand|understanding|sentences?"), W("can't|cant|cannot|unable|couldn't|trouble|hard|difficult|difficulty|struggl\\w*|garbled|strange|weird|slow|slurr\\w*|mumbl\\w*|wrong|jumbled|nonsense|lost")],
@@ -110,26 +115,26 @@
     [W("bulge|bulges|bulging|hernia|lump"), W("severe|severely|sudden\\w*|vomit\\w*|throwing up|threw up|thrown up|throw up")]
   ];
   function isU(t){for(var i=0;i<U_RULES.length;i++){if(U_RULES[i].every(function(r){return r.test(t)}))return true}return false}
-  var C_RE=[
-    /\bfever\b/, /\bfeverish\b/, /\bchills\b/, /\bperitonitis\b/,
-    /\bcloud(y|iness)\b.{0,25}\b(fluid|bag|solution|drain\w*|dialysate|effluent)\b/, /\b(fluid|bag|solution|drain\w*|dialysate|effluent)\b.{0,15}\bcloud(y|iness)\b/,
-    /\b(belly|stomach|abdomen|abdominal|tummy)\b.{0,10}\b(pain|pains|ache|aches|hurts|hurting|sore)\b/, /\bpain in (my |the )?(belly|stomach|abdomen)\b/,
-    /\b(lost|no|stopped|weaker|weak|faint|fainter|can'?t feel|cannot feel|no longer feel|not feel)\b.{0,20}\b(buzz|thrill|vibration|pulse|whoosh)/,
-    /\b(buzz|buzzing|thrill|vibration|vibrating)\b.{0,15}\b(stopped|is gone|gone|weaker|went away)\b/, /\b(stopped|not|isn'?t|is not)\s+(buzzing|vibrating)\b/,
-    /\b(exit site|catheter|fistula|graft|access)\b.{0,25}\b(red|redness|swollen|swelling|pus|hot|warm|leaking|oozing)\b/,
-    /\b(red|redness|swollen|swelling|pus|hot|warm)\b.{0,25}\b(exit site|catheter|fistula|graft|access)\b/, /\bpus\b/,
-    /\b(catheter|tube|needle)\b.{0,10}\b(came|fell|has come|is coming|pulled)\s+out\b/, /\bdressing\b.{0,10}\b(wet|soaked)\b/,
-    /\b(new|growing|bigger|getting bigger)\b.{0,15}\b(bulge|lump|hernia)\b/, /\b(bulge|lump|hernia)\b.{0,25}\b(new|growing|bigger|appeared)\b/
+  // Call-your-center rules: same word-group method as the 911 rules (2026-12-14, Codex round 5), no distance windows.
+  var C_RULES=[
+    [W("fever|fevers|feverish|chills|peritonitis|pus")],
+    [W("cloud\\w*|murky|milky|turbid"), W("fluid|bag|bags|solution|drain\\w*|dialysate|effluent|pd|peritoneal")],
+    [W("belly|stomach|abdomen|abdominal|tummy"), W("pain|pains|painful|ache|aches|aching|hurt\\w*|sore|cramp\\w*|tender")],
+    [W("buzz\\w*|thrill|vibrat\\w*|pulse|whoosh\\w*"), W("lost|lose|losing|no|stopped|stop|weak\\w*|faint\\w*|gone|can't|cant|cannot|not|isn't|isnt|went away|longer")],
+    [W("exit site|catheter|fistula|graft|access"), W("red|redness|swollen|swell\\w*|pus|hot|warm|leak\\w*|ooz\\w*|infect\\w*")],
+    [W("catheter|tube|needle"), W("came|fell|come|coming|pulled|slipped|falling"), W("out")],
+    [W("dressing"), W("wet|soaked|soaking")],
+    [W("bulge|bulges|lump|hernia"), W("new|growing|grows|grew|bigger|appeared|larger")]
   ];
+  function isC(t){for(var i=0;i<C_RULES.length;i++){if(C_RULES[i].every(function(r){return r.test(t)}))return true}return false}
   function norm(v){return ' '+v.toLowerCase().replace(/[‘’ʼ`´]/g,"'").replace(/\b9\s*-?\s*1\s*-?\s*1\b/g,'911').replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim()+' '}
   function words(v){return norm(v).trim().split(' ').filter(Boolean)}
-  function any(res,v){var t=norm(v);for(var i=0;i<res.length;i++){if(res[i].source.charAt(0)==='^'?res[i].test(t.trim()):res[i].test(t))return true}return false}
   var LAB=/\b(potassium|phosph\w*|k|albumin|hemoglobin|hgb|kt ?v|pth|calcium|sodium|creatinine|bun|gfr|lab|labs|level|result|results|blood test)\b/;
   function apply(){
     var terms=words(q.value).map(function(t){return t.replace(/^[\d.,]+[a-z%/]*$/,'')}).filter(Boolean);
     // The 911 box and the call-your-center box are decided separately: a 911 word must never hide the center box.
     urgent.hidden=!isU(norm(q.value).trim());
-    contact.hidden=!any(C_RE,q.value);
+    contact.hidden=!isC(norm(q.value).trim());
     numnote.hidden=!urgent.hidden||!/\d/.test(norm(q.value).replace(/ 911 /g,' '))||!LAB.test(norm(q.value));
     var pool=cards;
     var stem=function(t){return t.length>4&&t.slice(-1)==='s'?t.slice(0,-1):t};

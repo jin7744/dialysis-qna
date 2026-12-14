@@ -85,6 +85,20 @@ CASES += [
     ("blood test results", None), ("side effects of dialysis", None), ("can I use numbing cream", None),
     ("breathing exercise", None), ("is a lump normal", None),
 ]
+# 2026-12-14 (Codex round 5)
+CASES += [
+    ("he is not responding", "911"), ("he is not even responding", "911"), ("my dad is not even responding and has a fever", "911+c"),
+    ("no pulse", "911"), ("no detectable pulse", "911"), ("he passed out", "911"), ("he passed right out", "911"),
+    ("my access is bleeding a lot", "911"), ("my access is bleeding a whole lot", "911"), ("he isn't responding", "911"),
+    ("she has stopped responding", "911"), ("he won't respond", "911"), ("he is barely breathing", "911"),
+    ("I am struggling for air", "911"), ("sudden trouble walking", "911"), ("I have a sudden severe headache", "911"),
+    ("my dialysate is cloudy", "contact"), ("my dialysate is suddenly very cloudy", "contact"),
+    ("my used dialysis fluid is cloudy and I need an emergency contact", "911+c"),
+    ("my used dialysis fluid has become very cloudy and I need an emergency contact", "911+c"),
+    ("my belly really hurts a lot today", "contact"), ("the bulge near my catheter is getting larger", "contact"),
+    ("my catheter has slowly come out", "contact"), ("can I feel the pulse in my fistula", None), ("headache after dialysis", None),
+    ("how far can I walk after dialysis", None),
+]
 SEARCH = [("potassium", "potassium"), ("fistula", "access"), ("salt", "salt"), ("hernia", "pd_hernia"),
           ("dry weight", "dryweight"), ("bananas", "potassium"), ("PD potassium", None), ("HD", "water"), ("PD", "exitsite")]
 
@@ -113,10 +127,8 @@ def main():
             if not ok:
                 bad += 1; print(f"[WRONG] {q!r}: expected {want}, got 911={u} center={c}")
         # Words added in the middle must never hide the 911 box (Codex round 4: "not EVEN breathing").
-        fixed = {("heart", "attack"), ("passed", "out"), ("pass", "out"), ("short", "of"), ("of", "breath"), ("out", "of"),
-                 ("cardiac", "arrest"), ("no", "pulse"), ("wake", "up"), ("throw", "up"), ("threw", "up"), ("black", "out"),
-                 ("blacked", "out"), ("shortness", "of"), ("lost", "consciousness"), ("not", "responding"), ("left", "side"),
-                 ("right", "side"), ("one", "side"), ("so", "much"), ("too", "much"), ("a", "lot")}
+        fixed = {("heart", "attack"), ("cardiac", "arrest"), ("short", "of"), ("of", "breath"), ("out", "of"), ("shortness", "of"),
+                 ("one", "side"), ("left", "side"), ("right", "side"), ("threw", "up"), ("throw", "up"), ("thrown", "up"), ("exit", "site")}  # set phrases
         variants = []
         for q, want in CASES:
             if want not in ("911", "911+c"):
@@ -135,6 +147,19 @@ def main():
         else:
             print(f"middle-word variants: {len(variants)}, 911 kept in all")
         # Card titles, topic names and quick buttons stay quiet unless the card is itself about a warning sign.
+        # the call-your-center box must also survive words added in the middle (Codex round 5)
+        cvars = []
+        for q, want in CASES:
+            if want in ("contact", "911+c"):
+                w = q.split()
+                cvars += [" ".join(w[:i] + [f] + w[i:]) for i in range(1, len(w)) for f in ("even", "really", "suddenly", "very")
+                          if (w[i - 1].lower(), w[i].lower()) not in fixed]
+        clost = pg.evaluate("""vs => { const q = document.getElementById('q'), c = document.getElementById('contact'), out = [];
+            for (const v of vs) { q.value = v; q.dispatchEvent(new Event('input')); if (c.hidden) out.push(v); } return out; }""", cvars)
+        if clost:
+            bad += 1; print(f"[WRONG] {len(clost)} of {len(cvars)} center-box variants lost the box, e.g. {clost[:8]}")
+        else:
+            print(f"center-box middle-word variants: {len(cvars)}, all kept")
         quiet = pg.evaluate("""() => { const q = document.getElementById('q'), u = document.getElementById('urgent'), out = [];
             const texts = [...document.querySelectorAll('.qa summary, .qk, .tab')].map(e => [e.closest('.qa') ? e.closest('.qa').dataset.topic : '', e.textContent.trim()]);
             for (const [t, v] of texts) { q.value = v; q.dispatchEvent(new Event('input')); if (!u.hidden && t !== 'warn') out.push(v); }

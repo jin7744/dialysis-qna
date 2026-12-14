@@ -38,6 +38,17 @@ CASES += [
     ("입맛이 없어요", None), ("혈액투석 계속 해야 하나요", None), ("다리에 쥐가 나요", None),
 ]
 
+# 2026-12-14 코덱스 5차
+CASES += [
+    ("숨은 안 쉬어요", "119"), ("호흡 정지", "119"), ("호흡정지", "119"), ("호흡이 정지됐어요", "119"), ("심장이 안 뛰어요", "119"),
+    ("심장이 안 뛰어요 열이 나요", "119+c"), ("맥박이 뛰지 않아요", "119"), ("반응 없어요", "119"), ("반응 전혀 없어요", "119"),
+    ("갑자기 한쪽 눈만 안 보여요", "119"), ("갑자기 한쪽 눈으로 안 보여요", "119"), ("갑자기 말을 할 수가 없어요", "119"),
+    ("갑자기 한쪽 팔에 힘이 다 빠져요", "119"), ("갑자기 한쪽 팔에 힘이 쭉 빠져요", "119"), ("배가 너무 아파요", "contact"),
+    ("배가 너무 아파요 숨이 안 차요", "119+c"), ("갑자기 머리가 깨질 듯이 아파요", "119"), ("갑자기 걷기가 힘들어요", "119"),
+    ("투석액이 오늘 아침부터 좀 뿌옇게 나와요", "contact"), ("열량이 높은 음식", None), ("혈관 관리", None), ("눈이 침침해요", None),
+    ("배추 먹어도 되나요", None),
+]
+
 
 def main():
     url = sys.argv[1] if len(sys.argv) > 1 else None
@@ -78,6 +89,18 @@ def main():
             bad += 1; print(f"[틀림] 중간에 말을 넣은 {len(variants)}개 중 {len(lost)}개에서 119 안내가 사라짐. 예: {lost[:10]}")
         else:
             print(f"중간 삽입 변형 {len(variants)}개 모두 119 유지")
+        # the call-your-center box must also survive words added in the middle (Codex round 5)
+        cvars = []
+        for q, want in CASES:
+            if want in ("contact", "119+c"):
+                w = q.split()
+                cvars += [" ".join(w[:i] + [f] + w[i:]) for i in range(1, len(w)) for f in ("갑자기", "완전히", "전혀", "많이", "너무")]
+        clost = pg.evaluate("""vs => { const q = document.getElementById('q'), c = document.getElementById('contact'), out = [];
+            for (const v of vs) { q.value = v; q.dispatchEvent(new Event('input')); if (c.hidden) out.push(v); } return out; }""", cvars)
+        if clost:
+            bad += 1; print(f"[WRONG] {len(clost)} of {len(cvars)} center-box variants lost the box, e.g. {clost[:8]}")
+        else:
+            print(f"center-box middle-word variants: {len(cvars)}, all kept")
         quiet = pg.evaluate("""() => { const q = document.getElementById('q'), u = document.getElementById('urgent'), out = [];
             const texts = [...document.querySelectorAll('.qa summary, .qk, .tab')].map(e => [e.closest('.qa') ? e.closest('.qa').dataset.topic : '', e.textContent.trim()]);
             for (const [t, v] of texts) { q.value = v; q.dispatchEvent(new Event('input')); if (!u.hidden && t !== 'warn') out.push(v); }

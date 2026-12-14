@@ -41,17 +41,24 @@ for pmid, r in REC.items():
 
 # Topic filters on the title (2026-12-14, Codex round 4: PMID 42888640 peritoneal catheter fixation was under
 # vascular access; 42374864 colistimethate sodium and 42240452 dialysate sodium removal were under diet).
-DIET_RE = re.compile(r"(?i)\b(diet\w*|nutrition\w*|nutrient\w*|foods?|eating|potassium|hyperkal\w*|phosph\w*|hyperphosph\w*|"
-                     r"salt|malnourish\w*|malnutrition|protein|wasting|albumin|supplement\w*|vitamin)\b")
+# 2026-12-14 (Codex round 5): potassium or phosphate in the title is not enough (binder and drug trials got in).
+# A diet entry needs a food or nutrition word, and drug-treatment titles are left out.
+DIET_RE = re.compile(r"(?i)\b(diet\w*|nutrition\w*|nutrient\w*|foods?|eating|meals?|salt|malnourish\w*|malnutrition|"
+                     r"protein|wasting|supplement\w*|vitamin|intake|dietitian\w*)\b")
+DRUG_RE = re.compile(r"(?i)\b(pharmacokinetic\w*|binder\w*|zirconium|cyclosilicate|patiromer|ferric|sevelamer|lanthanum|"
+                     r"tenapanor|sucroferric|calcimimetic\w*|cinacalcet|etelcalcetide|tablets?|dose|doses|dosing|titration|inhibit\w*|medicine)\b")
 KEEP = {"vascular_access": lambda r: not re.search(r"(?i)peritoneal", r["title"]),
-        "diet_potassium_phosphorus": lambda r: bool(DIET_RE.search(r["title"])) and not re.search(r"(?i)pharmacokinetic", r["title"])}
+        # "nutritional status" as an outcome of a dialysis setting or rehab programme does not make it a diet study
+        "diet_potassium_phosphorus": lambda r: bool(DIET_RE.search(re.sub(r"(?i)nutritional status", "", r["title"])))
+                                               and not DRUG_RE.search(r["title"])}
 dropped = {}
 for k, v in TOPICS.items():
     keep = [p_ for p_ in v["pmids"] if KEEP.get(k, lambda r: True)(REC[p_])]
     dropped[k] = sorted(set(v["pmids"]) - set(keep))
     v["pmids"] = keep
 print("dropped by topic filter:", {k: v for k, v in dropped.items() if v})
-for must_go, k in (("42888640", "vascular_access"), ("42374864", "diet_potassium_phosphorus"), ("42240452", "diet_potassium_phosphorus")):
+for must_go, k in (("42888640", "vascular_access"), ("42374864", "diet_potassium_phosphorus"), ("42240452", "diet_potassium_phosphorus"),
+                   ("42875751", "diet_potassium_phosphorus"), ("42675918", "diet_potassium_phosphorus"), ("42664364", "diet_potassium_phosphorus")):
     if must_go in TOPICS[k]["pmids"]:
         fails.append(f"{must_go} is still under {k}")
 

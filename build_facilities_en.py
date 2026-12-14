@@ -38,8 +38,8 @@ STATES = {
     "WI": "Wisconsin", "WY": "Wyoming", "PR": "Puerto Rico", "GU": "Guam", "VI": "U.S. Virgin Islands",
     "AS": "American Samoa", "MP": "Northern Mariana Islands"}
 
-# robots follows the English edition setting
-INDEX = re.search(r"^INDEX = (True|False)", (ROOT / "build_en.py").read_text(encoding="utf-8"), re.M).group(1) == "True"
+# 2026-12-14 (Codex round 5): its own switch, so turning on the English Q&A does not open these pages by itself.
+INDEX = False   # facility lists passed Codex round 5 (GO); opening them to search is the owner's call
 ROBOTS = "index, follow" if INDEX else "noindex, nofollow"
 tpl_ko = (ROOT / "template.html").read_text(encoding="utf-8")
 STYLE = re.search(r"<style>\n(.*?)</style>", tpl_ko, re.S).group(1)
