@@ -729,12 +729,16 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
   // words ("he is not EVEN breathing", "bleeding VERY heavily") cannot hide an emergency. Missing a real
   // emergency is worse than showing the conditional 911 box ("if you have any of these now") to a harmless question.
   function W(s){return new RegExp("(^| )("+s+")(?= |$)")}
-  var NEG="not|no|never|isn't|isnt|wasn't|aren't|won't|wont|can't|cant|cannot|couldn't|didn't|doesn't|unable|stopped|stop|stops|stopping";
+  // any "...n't" word counts as a negation (hasn't, haven't, hadn't, weren't, don't ...), with or without the apostrophe
+  var NEG="not|no|never|nothing|\\w+n't|isnt|wasnt|arent|werent|hasnt|havent|hadnt|wont|cant|cannot|couldnt|didnt|doesnt|dont|wouldnt|unable|stopped|stop|stops|stopping|lost|lose|losing";
   var U_RULES=[
     [W("911|emergency|unconscious|unresponsive|seizures?|convuls\\w*|collapsed?|collapsing|strokes?|confused|confusion|disoriented|choking|choked|gasp\\w*|breathless|slurr\\w*|slurs?|garbled|droop\\w*|paraly\\w*|spurt\\w*|gush\\w*|hemorrhag\\w*|fainted|fainting|heart attack|cardiac arrest|short of breath|shortness of breath|out of breath|palpitations?|nonstop bleeding")],
     [W("passed|pass|passes|passing|blacked|black|blacking"), W("out")],
     [W("respond|responds|responding|responded|responsive|response|conscious|consciousness"), W(NEG+"|barely|lost|lose|losing|hardly")],
-    [W("pulse|heartbeat|heart beat"), W(NEG+"|barely|undetectable|detectable|none|without")],
+    [W("pulse|heartbeat|heart beat"), W(NEG+"|barely|undetectable|detectable|none|without|gone")],
+    [W("heart|hearts"), W("beat|beats|beating|pumping|pump"), W(NEG+"|barely")],
+    [W("heart"), W("stopped|stop|stops|arrest")],
+    [W("fistula|graft|access|vein|artery"), W("burst|bursts|bursting|ruptur\\w*|exploded|blew|split")],
     [W("walk|walking|stand|standing|balance|coordination"), W("sudden\\w*|can't|cant|cannot|unable|trouble|lost|loss|losing")],
     [W("headache|headaches"), W("sudden\\w*|severe|severely|worst|thunderclap|explod\\w*|terrible")],
     [W("breath|breaths|breathe|breathes|breathing|breathed"), W(NEG+"|hard|harder|trouble|difficult|difficulty|struggl\\w*|fight\\w*|short|shallow|labou?red|catch|wheez\\w*|rapid|barely|hardly")],
@@ -743,7 +747,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
     [W("faint|fainty"), W("feel|feels|feeling|felt|going to|about to|nearly|almost")],
     [W("chest"), W("pain|pains|painful|hurt|hurts|hurting|tight|tightness|pressure|squeez\\w*|ache|aches|aching|heavy|heaviness|crush\\w*|burn\\w*|sore|stabbing|sharp")],
     [W("bleed|bleeds|bleeding|bled|blood(?! (pressure|tests?|sugars?|work|flow|counts?|levels?|thinners?|vessels?|cells?|results?|draws?|type))"),
-     W(NEG+"|nonstop|non stop|control|controlled|uncontroll\\w*|heav\\w*|severe|severely|lot|lots|so much|too much|spray\\w*|spurt\\w*|pour\\w*|gush\\w*|squirt\\w*|stream\\w*|soak\\w*|through|towels?|everywhere|badly|keeps?|kept|still")],
+     W(NEG+"|nonstop|non stop|control|controlled|uncontroll\\w*|heav\\w*|severe|severely|lot|lots|ton|tons|huge|massive|profuse\\w*|pool\\w*|puddle|burst|so much|too much|spray\\w*|spurt\\w*|pour\\w*|gush\\w*|squirt\\w*|stream\\w*|soak\\w*|through|towels?|everywhere|badly|keeps?|kept|still")],
     [W("arm|arms|leg|legs|hand|hands|face|foot|feet|one side|left side|right side"), W("numb|numbness|weak|weakness|limp|dead|paraly\\w*|droop\\w*|tingl\\w*|crooked")],
     [W("arm|arms|leg|legs|hand|hands|face|foot|feet|fingers?"), W("move|moving|lift|raise|grip|hold|feel"), W(NEG)],
     [W("speak|speaking|talk|talking|speech|words?|say|understand|understanding|sentences?"), W("can't|cant|cannot|unable|couldn't|trouble|hard|difficult|difficulty|struggl\\w*|garbled|strange|weird|slow|slurr\\w*|mumbl\\w*|wrong|jumbled|nonsense|lost")],
@@ -755,8 +759,9 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
   // Call-your-center rules: same word-group method as the 911 rules (2026-12-14, Codex round 5), no distance windows.
   var C_RULES=[
     [W("fever|fevers|feverish|chills|peritonitis|pus")],
-    [W("cloud\\w*|murky|milky|turbid"), W("fluid|bag|bags|solution|drain\\w*|dialysate|effluent|pd|peritoneal")],
-    [W("belly|stomach|abdomen|abdominal|tummy"), W("pain|pains|painful|ache|aches|aching|hurt\\w*|sore|cramp\\w*|tender")],
+    [W("cloud\\w*|murky|milky|turbid|hazy|haze|foggy|opaque|unclear|dirty"), W("fluid|bag|bags|solution|drain\\w*|dialysate|effluent|pd|peritoneal")],
+    [W("stomachaches?|bellyaches?|tummyaches?|abdominal pain")],
+    [W("belly|stomach|abdomen|abdominal|tummy"), W("pain|pains|painful|ache|aches|aching|hurt\\w*|sore|cramp\\w*|tender|killing")],
     [W("buzz\\w*|thrill|vibrat\\w*|pulse|whoosh\\w*"), W("lost|lose|losing|no|stopped|stop|weak\\w*|faint\\w*|gone|can't|cant|cannot|not|isn't|isnt|went away|longer")],
     [W("exit site|catheter|fistula|graft|access"), W("red|redness|swollen|swell\\w*|pus|hot|warm|leak\\w*|ooz\\w*|infect\\w*")],
     [W("catheter|tube|needle"), W("came|fell|come|coming|pulled|slipped|falling"), W("out")],
@@ -764,7 +769,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
     [W("bulge|bulges|lump|hernia"), W("new|growing|grows|grew|bigger|appeared|larger")]
   ];
   function isC(t){for(var i=0;i<C_RULES.length;i++){if(C_RULES[i].every(function(r){return r.test(t)}))return true}return false}
-  function norm(v){return ' '+v.toLowerCase().replace(/[‘’ʼ`´]/g,"'").replace(/\b9\s*-?\s*1\s*-?\s*1\b/g,'911').replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim()+' '}
+  function norm(v){return ' '+v.toLowerCase().replace(/[‘’ʼ`´]/g,"'").replace(/\b9\s*-?\s*1\s*-?\s*1\b/g,'911').replace(/[^a-z0-9' ]+/g,' ').replace(/([a-z])'(s|re|ve|ll|d|m)\b/g,"$1 '$2").replace(/\s+/g,' ').trim()+' '}
   function words(v){return norm(v).trim().split(' ').filter(Boolean)}
   var LAB=/\b(potassium|phosph\w*|k|albumin|hemoglobin|hgb|kt ?v|pth|calcium|sodium|creatinine|bun|gfr|lab|labs|level|result|results|blood test)\b/;
   function apply(){

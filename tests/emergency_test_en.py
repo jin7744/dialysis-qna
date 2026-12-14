@@ -99,6 +99,20 @@ CASES += [
     ("my catheter has slowly come out", "contact"), ("can I feel the pulse in my fistula", None), ("headache after dialysis", None),
     ("how far can I walk after dialysis", None),
 ]
+# 2026-12-14 (Codex round 6) plus our own variants of the same symptoms
+CASES += [
+    ("My dad hasn't been breathing for a minute.", "911"), ("My father hasn't taken a breath in a minute.", "911"),
+    ("My dad hasn't responded in two minutes.", "911"), ("He hasn't responded for a minute and has a fever.", "911+c"),
+    ("His heart isn't beating.", "911"), ("My dad has lost his pulse.", "911"), ("My fistula is bleeding profusely.", "911"),
+    ("There's a ton of blood coming out of my fistula.", "911"), ("I'm on PD and I have a bad stomachache.", "contact"),
+    ("I have a stomachache and chest pain.", "911+c"), ("My dialysate's cloudy.", "contact"), ("My used dialysis fluid looks hazy.", "contact"),
+    ("My used dialysis fluid looks hazy and I have chest pain.", "911+c"),
+    ("she's not breathing", "911"), ("he stopped breathing", "911"), ("I can't feel a pulse", "911"), ("his heart stopped", "911"),
+    ("there's blood everywhere", "911"), ("my fistula burst", "911"), ("he doesn't respond when I shake him", "911"),
+    ("she won't wake up and her lips are blue", "911"), ("he's barely breathing and very pale", "911"),
+    ("my belly is killing me", "contact"), ("my PD bag looks milky", "contact"), ("the drain bag is murky", "contact"),
+    ("what does a healthy heart need", None), ("is a stomach bug common", None), ("can I lose weight on dialysis", None),
+]
 SEARCH = [("potassium", "potassium"), ("fistula", "access"), ("salt", "salt"), ("hernia", "pd_hernia"),
           ("dry weight", "dryweight"), ("bananas", "potassium"), ("PD potassium", None), ("HD", "water"), ("PD", "exitsite")]
 
