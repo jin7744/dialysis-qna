@@ -66,6 +66,25 @@ CASES += [
     ("can I drink a Slurpee on dialysis", None), ("is it OK to slurp soup on dialysis", None), ("the diet is confusing", None),
     ("a small bulge near my catheter", None), ("faint buzz", "contact"), ("chestnut stuffing", None), ("is a lump normal", None),
 ]
+# 2026-12-14 (Codex round 4): real emergencies that were missed, words added in the middle, and the
+# call-your-center box that a 911 word used to hide. "911+c" = both boxes; "911" = 911 box (center box either way);
+# "contact" = center box only; None = neither box.
+CASES += [
+    ("my father isn't breathing", "911"), ("my father isn't breathing and has a fever", "911+c"), ("he is not even breathing", "911"),
+    ("he is not even breathing and has a fever", "911+c"), ("I can't get him to wake up", "911"), ("I suddenly lost vision in one eye", "911"),
+    ("I cannot say a word and my right arm won't move", "911"), ("my left arm suddenly won't move", "911"),
+    ("blood is spraying out of my fistula", "911"), ("bleeding nonstop from my fistula", "911"), ("I can't get the bleeding under control", "911"),
+    ("my access is bleeding very heavily and I have chills", "911+c"), ("my access is bleeding very heavily", "911"),
+    ("chest feels like it's being crushed", "911"), ("I have a racing heartbeat and potassium 6.2", "911"), ("I feel very faint", "911"),
+    ("chest on the left side suddenly hurts", "911"),
+    ("my fistula is bleeding through the towels I keep wrapping around my arm and won't stop", "911"),
+    ("I have cloudy dialysate", "contact"), ("I have cloudy dialysate and need an emergency contact", "911+c"),
+    ("my fistula has lost its buzz", "contact"), ("my fistula has lost its buzz emergency contact", "911+c"),
+    ("fever", "contact"), ("fever after stroke prevention class", "911+c"), ("he had a seizure", "911"), ("no pulse", "911"),
+    ("how much blood is removed during dialysis", None), ("blood pressure medicine", None), ("my blood pressure is high", None),
+    ("blood test results", None), ("side effects of dialysis", None), ("can I use numbing cream", None),
+    ("breathing exercise", None), ("is a lump normal", None),
+]
 SEARCH = [("potassium", "potassium"), ("fistula", "access"), ("salt", "salt"), ("hernia", "pd_hernia"),
           ("dry weight", "dryweight"), ("bananas", "potassium"), ("PD potassium", None), ("HD", "water"), ("PD", "exitsite")]
 
@@ -88,10 +107,41 @@ def main():
         if "119" in pg.content():
             print("[WRONG] page contains 119"); bad += 1
         for q, want in CASES:
-            pg.fill("#q", q); pg.wait_for_timeout(60); total += 1
-            got = "911" if pg.locator("#urgent").is_visible() else "contact" if pg.locator("#contact").is_visible() else None
-            if got != want:
-                bad += 1; print(f"[WRONG] {q!r}: expected {want}, got {got}")
+            pg.fill("#q", q); pg.wait_for_timeout(40); total += 1
+            u, c = pg.locator("#urgent").is_visible(), pg.locator("#contact").is_visible()
+            ok = {"911": u, "911+c": u and c, "contact": c and not u, None: not u and not c}[want]
+            if not ok:
+                bad += 1; print(f"[WRONG] {q!r}: expected {want}, got 911={u} center={c}")
+        # Words added in the middle must never hide the 911 box (Codex round 4: "not EVEN breathing").
+        fixed = {("heart", "attack"), ("passed", "out"), ("pass", "out"), ("short", "of"), ("of", "breath"), ("out", "of"),
+                 ("cardiac", "arrest"), ("no", "pulse"), ("wake", "up"), ("throw", "up"), ("threw", "up"), ("black", "out"),
+                 ("blacked", "out"), ("shortness", "of"), ("lost", "consciousness"), ("not", "responding"), ("left", "side"),
+                 ("right", "side"), ("one", "side"), ("so", "much"), ("too", "much"), ("a", "lot")}
+        variants = []
+        for q, want in CASES:
+            if want not in ("911", "911+c"):
+                continue
+            w = q.split()
+            for i in range(1, len(w)):
+                if (w[i - 1].lower().strip(".,"), w[i].lower().strip(".,")) in fixed:
+                    continue
+                for f in ("even", "really", "suddenly", "very"):
+                    variants.append(" ".join(w[:i] + [f] + w[i:]))
+        lost = pg.evaluate("""vs => { const q = document.getElementById('q'), u = document.getElementById('urgent'), out = [];
+            for (const v of vs) { q.value = v; q.dispatchEvent(new Event('input')); if (u.hidden) out.push(v); } return out; }""", variants)
+        total += 1
+        if lost:
+            bad += 1; print(f"[WRONG] {len(lost)} of {len(variants)} middle-word variants lost the 911 box, e.g. {lost[:8]}")
+        else:
+            print(f"middle-word variants: {len(variants)}, 911 kept in all")
+        # Card titles, topic names and quick buttons stay quiet unless the card is itself about a warning sign.
+        quiet = pg.evaluate("""() => { const q = document.getElementById('q'), u = document.getElementById('urgent'), out = [];
+            const texts = [...document.querySelectorAll('.qa summary, .qk, .tab')].map(e => [e.closest('.qa') ? e.closest('.qa').dataset.topic : '', e.textContent.trim()]);
+            for (const [t, v] of texts) { q.value = v; q.dispatchEvent(new Event('input')); if (!u.hidden && t !== 'warn') out.push(v); }
+            q.value = ''; q.dispatchEvent(new Event('input')); return out; }""")
+        total += 1
+        if quiet:
+            bad += 1; print(f"[WRONG] ordinary titles/buttons raise the 911 box: {quiet}")
         for q, cid in SEARCH:
             pg.fill("#q", q); pg.wait_for_timeout(60); total += 1
             if cid is None:
@@ -105,8 +155,11 @@ def main():
             if pg.locator("#numnote").is_visible() != want:
                 bad += 1; print(f"[WRONG] number note for {q!r}: expected {want}")
         # 2026-12-13: a topic tab keeps the search words and narrows the results to that topic
-        pg.set_viewport_size({"width": 1280, "height": 900})  # on phones the topic list is hidden while searching
-        pg.fill("#q", "potassium"); pg.click("button.tab[data-topic='warn']"); pg.wait_for_timeout(60); total += 1
+        # 2026-12-14: tested on a phone width; topics stay usable while searching
+        pg.fill("#q", "potassium"); pg.wait_for_timeout(40); total += 1
+        if not pg.locator("button.tab[data-topic='warn']").is_visible():
+            bad += 1; print("[WRONG] topic buttons are hidden while searching on a phone")
+        pg.click("button.tab[data-topic='warn']"); pg.wait_for_timeout(60); total += 1
         if pg.input_value("#q") != "potassium" or pg.locator("#potassium").is_visible() or "Call" not in (pg.text_content("#count") or ""):
             bad += 1; print("[WRONG] topic tab should keep the search and narrow it:", pg.text_content("#count"))
         pg.fill("#q", "salt"); pg.wait_for_timeout(60); total += 1
@@ -121,6 +174,23 @@ def main():
         pg.fill("#q", "potassium"); pg.wait_for_timeout(60); total += 1
         if pg.locator("#warn").is_visible():
             bad += 1; print("[WRONG] the warning panel stays open during a new search on a phone")
+        for word in ("solution", "dialysis", "fluid", "fistula"):
+            total += 1
+            pg.fill("#q", word); pg.wait_for_timeout(40)
+            base = set(pg.eval_on_selector_all(".qa:not([hidden])", "es => es.map(e => e.id)"))
+            for t in pg.eval_on_selector_all("button.tab", "es => es.map(e => e.dataset.topic)"):
+                pg.click(f"button.tab[data-topic='{t}']"); pg.wait_for_timeout(30)
+                got = set(pg.eval_on_selector_all(".qa:not([hidden])", "es => es.map(e => e.id)"))
+                if not got <= base:
+                    bad += 1; print(f"[WRONG] topic {t} widened the search {word!r}: {sorted(got - base)}"); break
+        total += 1
+        pg.fill("#q", ""); pg.click("button.tab[data-topic='warn']"); pg.click(".qk >> nth=0"); pg.wait_for_timeout(40)
+        if pg.locator(".qa:not([hidden])").count() == 0 or pg.get_attribute("button.tab[data-topic='all']", "aria-pressed") != "true":
+            bad += 1; print("[WRONG] a common-search button should search every topic")
+        total += 1
+        pg.fill("#q", ""); pg.click("a.cwarn"); pg.wait_for_timeout(60); pg.go_back(); pg.wait_for_timeout(120)
+        if pg.evaluate("document.getElementById('warn').classList.contains('open')"):
+            bad += 1; print("[WRONG] the back button leaves the warning panel open")
         b.close()
     print(f"English checks: {total - bad} of {total} right" + (f", page errors {errs}" if errs else ""))
     sys.exit(1 if bad or errs else 0)

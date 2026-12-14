@@ -336,17 +336,26 @@ def css_rules(css, at=""):
 
 
 def hides(body):
-    """True if one declaration can make text invisible. Values are normalised first (spaces, case, !important)."""
+    """True if the declarations can make text invisible. The last declaration of a property wins (as in the browser);
+    values are normalised first (spaces, case, !important, calc())."""
+    final = {}
     for decl in body.split(";"):
-        if ":" not in decl:
-            continue
-        prop, val = (x.strip().lower() for x in decl.split(":", 1))
-        val = re.sub(r"\s*!\s*important", "", val).strip()
+        if ":" in decl:
+            prop, val = (x.strip().lower() for x in decl.split(":", 1))
+            final[prop] = re.sub(r"\s+", "", re.sub(r"\s*!\s*important", "", val))
+    for prop, val in final.items():
+        val = re.sub(r"^calc\((.*)\)$", r"\1", val)
         num = re.fullmatch(r"(-?[\d.]+)(px|rem|em|%|vh|vw|pt)?", val)
         zero = bool(num) and float(num.group(1) or 0) == 0
+        if prop == "color" and re.fullmatch(r"(rgba|hsla)\(.*,0(\.0*)?\)|#[0-9a-f]{6}00|#[0-9a-f]{3}0", val):
+            return True
+        if prop == "transform" and re.search(r"translate[xy3d]*\(\s*-?(\d{3,}|[1-9]\d*vw|[1-9]\d*vh)", val):
+            return True
+        if prop == "clip-path" and val in ("none", "inset(0)", "inset(0px)", "inset(0%)"):
+            continue
         if (prop == "display" and val == "none") or (prop == "visibility" and val in ("hidden", "collapse")) \
                 or (prop in ("opacity", "font-size", "height", "max-height", "width", "max-width") and zero) \
-                or (prop == "color" and val in ("transparent", "rgba(0,0,0,0)")) or (prop == "clip-path" and val != "none") \
+                or (prop == "color" and val == "transparent") or (prop == "clip-path") \
                 or (prop == "clip" and val != "auto") or (prop == "content-visibility" and val == "hidden") \
                 or (prop in ("left", "top", "text-indent", "margin-left", "margin-top") and num and float(num.group(1)) <= -100) \
                 or (prop == "transform" and re.search(r"scale\w*\(\s*0(\.0*)?\s*[,)]", val)):
@@ -355,8 +364,9 @@ def hides(body):
 
 
 PROTECT_CLS = ("note", "notelabel", "answer", "unit", "voice", "ask", "safety", "src", "urgent", "callbar", "list", "cnow", "qh",
-               "who", "srcline", "draftbar", "contact", "numnote", "tag", "qa", "wnow", "wunit")
-PROTECT_ID = ("urgent", "contact", "numnote", "q", "count")
+               "who", "srcline", "draftbar", "contact", "numnote", "tag", "qa", "wnow", "wunit", "hero", "heromain", "herogrid",
+               "searchbox", "browse", "wrap", "countline", "qpage", "back")
+PROTECT_ID = ("urgent", "contact", "numnote", "q", "count", "warn", "empty")
 DESKTOP = "@media (min-width:1000px)"       # the only place the phone call bar may be hidden (desktop shows the panel instead)
 for name, text in [("index", out)] + [("question page " + k, v) for k, v in qpages.items()]:
     for css in re.findall(r"<style\b[^>]*>(.*?)</style>", text, re.S | re.I):
@@ -365,14 +375,19 @@ for name, text in [("index", out)] + [("question page " + k, v) for k, v in qpag
                 continue
             if all(re.search(r"::(-webkit-details-marker|marker|before|after)\s*$", x) for x in sel.split(",")):
                 continue   # decorations only (disclosure triangle, drawn arrows), never text
-            for cls in PROTECT_CLS:
-                if re.search(r"\." + cls + r"(?![\w-])", sel) and not (cls in ("callbar", "cnow") and at == DESKTOP):
-                    fails.append(f"{name}: CSS hides .{cls} ({at or 'all screens'}): {sel[:60]}")
-            for id_ in PROTECT_ID:
-                if re.search(r"#" + id_ + r"(?![\w-])", sel):
-                    fails.append(f"{name}: CSS hides #{id_} ({at or 'all screens'}): {sel[:60]}")
-            if re.fullmatch(r"\s*(html|body|main|\*)\s*", sel):
-                fails.append(f"{name}: CSS hides the whole page: {sel}")
+            for part in sel.split(","):
+                part = part.strip()
+                if re.search(r"::(-webkit-details-marker|marker|before|after)\s*$", part):
+                    continue
+                last = re.split(r"\s*[\s>+~]\s*", part)[-1]
+                for cls in PROTECT_CLS:
+                    if re.search(r"\." + cls + r"(?![\w-])", last) and not (cls in ("callbar", "cnow") and at == DESKTOP):
+                        fails.append(f"{name}: CSS hides .{cls} ({at or 'all screens'}): {part[:60]}")
+                for id_ in PROTECT_ID:
+                    if re.search(r"#" + id_ + r"(?![\w-])", last):
+                        fails.append(f"{name}: CSS hides #{id_} ({at or 'all screens'}): {part[:60]}")
+                if not re.search(r"[.#]", last) and last != "[hidden]":
+                    fails.append(f"{name}: CSS hides a bare element or attribute selector ({at or 'all screens'}): {part[:60]}")
     # attributes in any spelling
     if re.search(r"<[a-zA-Z][^>]*\sstyle\s*=", text, re.I):
         fails.append(f"{name}: inline style attribute (could hide safety text)")
@@ -385,12 +400,24 @@ for name, text in [("index", out)] + [("question page " + k, v) for k, v in qpag
     visible = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<(script|style)\b.*?</\1>", "", text, flags=re.S | re.I)))
     if re.search(r"(?<!\d)119(?!\d)", visible) or re.search(r"(?<!\d)119(?!\d)", html.unescape(text)):
         fails.append(f"{name}: contains 119")
-    if re.search(r"&#x?[0-9a-fA-F]+;", re.sub(r"&#x27;|&#39;", "", text)):
-        fails.append(f"{name}: numeric character reference (hidden 119)")
-    if set(re.findall(r'href\s*=\s*["\']?tel:([^"\'\s>]+)', text, re.I)) != {EMERGENCY}:
-        fails.append(f"{name}: a phone link other than tel:{EMERGENCY}")
-    if text.count(f'<a class="cnow" href="tel:{EMERGENCY}">Emergency: call {EMERGENCY}<small>U.S. emergency number</small></a>') != 1:
+    if any(html.unescape(r_).isdigit() for r_ in re.findall(r"&#[xX]?[0-9a-fA-F]+;", text)):
+        fails.append(f"{name}: numeric character reference that spells a digit (hidden 119)")
+    hrefs = [html.unescape(v).strip().lower() for v in re.findall(r'(?i)\shref\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))', text) for v in v if v]
+    if {h_.replace(" ", "") for h_ in hrefs if "tel:" in h_.replace(" ", "")} != {f"tel:{EMERGENCY}"} or any(h_.startswith(("javascript:", "data:")) and h_ != "data:," for h_ in hrefs):
+        fails.append(f"{name}: a phone link other than tel:{EMERGENCY}, or a script link")
+    cb = re.findall(r'<a\b[^>]*class="cnow"[^>]*>(.*?)</a>', text, re.S)
+    if len(cb) != 1 or re.sub(r"<[^>]+>", " ", cb[0]).split() != f"Emergency: call {EMERGENCY} U.S. emergency number".split():
         fails.append(f"{name}: 911 call button text differs")
+    idl = re.findall(r'\sid\s*=\s*["\']?([^"\'\s>]+)', text)
+    if len(idl) != len(set(idl)):
+        fails.append(f"{name}: an id is used twice: {sorted({i for i in idl if idl.count(i) > 1})}")
+    if name == "index":
+        for must in ("q", "urgent", "contact", "numnote", "count", "empty", "clearall", "warn"):
+            if idl.count(must) != 1:
+                fails.append(f"index: element #{must} missing")
+        if not re.search(r'<input id="q" type="search"', text) or not re.search(r'<p class="urgent" id="urgent" role="alert" hidden>', text) \
+                or not re.search(r'<p class="urgent contact" id="contact" role="alert" hidden>', text):
+            fails.append("index: search box or alert boxes changed (id, type or role)")
     rb = re.findall(r'<meta name="robots" content="([^"]+)">', text)
     if rb != [ROBOTS]:
         fails.append(f"{name}: robots meta is {rb}, expected [{ROBOTS!r}]")
@@ -430,18 +457,31 @@ def fingerprint(c):
 current = {c["id"]: fingerprint(c) for c in CARDS}
 # Safety logic and page frame: any change needs review (run tests/emergency_test_en.py) and --approve.
 H16 = lambda t: hashlib.sha256(t.encode()).hexdigest()[:16]
-SCRIPT_RE = re.compile(r"<script\b(?![^>]*application/ld\+json)[^>]*>.*?</script>", re.S | re.I)
+SCRIPT_RE = re.compile(r"""<script\b(?![^>]*(?<![\w-])type\s*=\s*["']application/ld\+json["'])[^>]*>.*?</script>""", re.S | re.I)
+for page_ in [out] + list(qpages.values()):
+    for js_ in re.findall(r"""<script\b[^>]*(?<![\w-])type\s*=\s*["']application/ld\+json["'][^>]*>(.*?)</script>""", page_, re.S | re.I):
+        try:
+            json.loads(js_)
+        except ValueError:
+            fails.append("a JSON-LD block is not plain JSON")
 SAFE_RE = [r'<div class="safety">.*?</div></div>', r'<nav class="callbar".*?</nav>', r'<p class="urgent"[^>]*>.*?</p>',
            r'<p class="urgent contact"[^>]*>.*?</p>', r'<p class="numnote"[^>]*>.*?</p>', r'<aside class="waitnot".*?</aside>']
-for name, text in [("index", out), ("question", next(iter(qpages.values())))]:
+for name, text in [("index", out)] + [("question_" + k, v) for k, v in sorted(qpages.items())]:
     current["_script_" + name] = H16("\n".join(SCRIPT_RE.findall(text)))
     current["_safety_" + name] = H16("\n".join(m for r_ in SAFE_RE for m in re.findall(r_, text, re.S)))
 if len({H16("\n".join(SCRIPT_RE.findall(v))) for v in qpages.values()}) != 1:
     fails.append("question pages do not all carry the same script")
-for t_ in ("template.html", "template_en.html", "template_q_en.html"):
+# The Korean template only lends its CSS to this edition: lock the CSS, not the Korean text.
+current["_css_template.html"] = H16("".join(re.findall(r"<style\b[^>]*>.*?</style>", (ROOT / "template.html").read_text(encoding="utf-8"), re.S)))
+for t_ in ("template_en.html", "template_q_en.html", "build_en.py"):
     current["_file_" + t_] = H16((ROOT / t_).read_text(encoding="utf-8"))
-import inspect
-current["_code_render"] = H16("".join(inspect.getsource(f) for f in (answer_html, fig_html, summary_html, srcline, q_desc, q_jsonld)))
+# Publishing switches are approval items of their own (Codex round 4).
+current["_publish"] = f"INDEX={INDEX} DRAFT={DRAFT}"
+# Every finished page, byte for byte: nothing added at build time can slip past a human check.
+current["_page_index"] = H16(out)
+current["_page_llms.txt"] = H16(LLMS)
+for k_, v_ in sorted(qpages.items()):
+    current["_page_q_" + k_] = H16(v_)
 ap = ROOT / "approved_en.json"
 approved = json.loads(ap.read_text(encoding="utf-8")) if ap.exists() else {}
 diff = sorted(set(current) ^ set(approved)) + sorted(k for k in set(current) & set(approved) if current[k] != approved[k])

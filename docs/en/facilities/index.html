@@ -49,7 +49,7 @@ a:hover{color:var(--brand-dark);text-decoration-thickness:2px}
 .size{font:600 .85rem var(--sans);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:.45rem .8rem;cursor:pointer;min-height:44px}
 .size:hover{border-color:var(--brand)}
 
-.safety{background:var(--ink);color:var(--on-dark);font-size:.92rem;margin:0}
+.safety{background:var(--ink);color:var(--on-dark);font-size:1rem;margin:0}
 .safety p{margin:0;padding:.65rem 0}
 .safety strong{color:var(--red-soft)}
 .safety .draftbar{padding:0 0 .65rem;color:var(--line);font-weight:500;font-size:1rem}
@@ -68,7 +68,7 @@ h1{text-wrap:balance;font-weight:800;font-size:1.75rem;line-height:1.3;margin:0 
 .trust li::before{content:"";position:absolute;left:0;top:.42em;width:.55rem;height:.3rem;border-left:2px solid var(--brand);border-bottom:2px solid var(--brand);transform:rotate(-45deg)}
 
 body.searching .quick,body.searching .hero .lede{display:none}
-@media (max-width:999px){body.searching .tabs,body.searching .tabhead{display:none}}
+@media (max-width:999px){body.searching .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.4rem;-webkit-overflow-scrolling:touch}body.searching .tabhead{display:block;flex:none;align-self:center;margin:0 .2rem 0 0;font-size:1rem;font-weight:700;color:var(--muted)}}
 .countline{margin:.5rem 0 0;display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:center}
 .lede.after{margin:2rem 0 0;font-size:.92rem;color:var(--muted)}
 html{scroll-padding-bottom:6rem}
@@ -97,7 +97,7 @@ html{scroll-padding-bottom:6rem}
 .callbar small{display:block;font-size:.72rem;font-weight:500;opacity:.9}
 .urgent{margin:.8rem 0 0;padding:.9rem 1rem .9rem 1.1rem;background:var(--red);color:var(--on-dark);border-radius:10px;font-weight:700;border-left:8px solid var(--red-dark)}
 .urgent.contact{background:var(--amber);color:var(--amber-ink);border-left-color:var(--amber-dark)}
-.numnote{margin:.8rem 0 0;padding:.75rem 1rem;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;font-size:.95rem}
+.numnote{margin:.8rem 0 0;padding:.75rem 1rem;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;font-size:1rem}
 
 .browse{padding-top:1.2rem;padding-bottom:3rem}
 .tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .8rem;padding:.2rem 0 0}
@@ -153,7 +153,7 @@ h1.qh{font-size:1.65rem;line-height:1.35;margin:.5rem 0 .6rem}
 .back{margin:1.6rem 0 2.4rem;font-weight:700}
 
 .callbar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;padding-bottom:env(safe-area-inset-bottom);background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -2px 10px var(--shadow)}
-.callbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:3.3rem;font-weight:700;text-decoration:none;font-size:.95rem;padding:.4rem .5rem;text-align:center;line-height:1.3}
+.callbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:3.3rem;font-weight:700;text-decoration:none;font-size:1rem;padding:.4rem .5rem;text-align:center;line-height:1.3}
 .callbar .cnow{background:var(--red);color:var(--on-dark)}
 .callbar .cwarn{color:var(--ink)}
 .callbar small{font-size:.85rem;font-weight:600}
@@ -218,6 +218,10 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 .fac p{margin:.1rem 0}
 .fac .svc{color:var(--muted)}
 .fac a.tel{font-weight:700}
+.cityjump{margin:1rem 0;border:1.5px solid var(--line);border-radius:10px;padding:.6rem .9rem;background:var(--paper)}
+.cityjump summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.cityjump p{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin:.5rem 0 0}
+.cityjump a{display:inline-block;padding:.35rem 0;min-height:44px}
 </style>
 </head>
 <body class="hasbar">
@@ -230,7 +234,7 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
   <nav class="crumb" aria-label="Breadcrumb"><a href="/en/">Dialysis Questions</a> › Facilities</nav>
   <h1 class="qh">Find a dialysis facility in the U.S.</h1>
   <p class="fhead">Pick a state to see every Medicare-certified dialysis facility there: address, phone, and the kinds of dialysis offered. 7,471 facilities in all.</p>
-  <div class="fnote"><p><strong>Call before you visit.</strong> This list can be up to three months old. A facility may have closed, moved, or stopped taking new patients.</p></div>
+  <div class="fnote"><p><strong>Call before you visit.</strong> This list is from CMS data last updated 2026-10-22 and downloaded 2026-12-12. Details may have changed since then: a facility may have closed, moved, or stopped taking new patients.</p></div>
   <ul class="states"><li><a href="/en/facilities/al/">Alabama<small>172</small></a></li><li><a href="/en/facilities/ak/">Alaska<small>7</small></a></li><li><a href="/en/facilities/as/">American Samoa<small>2</small></a></li><li><a href="/en/facilities/az/">Arizona<small>123</small></a></li><li><a href="/en/facilities/ar/">Arkansas<small>65</small></a></li><li><a href="/en/facilities/ca/">California<small>734</small></a></li><li><a href="/en/facilities/co/">Colorado<small>83</small></a></li><li><a href="/en/facilities/ct/">Connecticut<small>49</small></a></li><li><a href="/en/facilities/de/">Delaware<small>34</small></a></li><li><a href="/en/facilities/dc/">District of Columbia<small>17</small></a></li><li><a href="/en/facilities/fl/">Florida<small>535</small></a></li><li><a href="/en/facilities/ga/">Georgia<small>356</small></a></li><li><a href="/en/facilities/gu/">Guam<small>5</small></a></li><li><a href="/en/facilities/hi/">Hawaii<small>41</small></a></li><li><a href="/en/facilities/id/">Idaho<small>28</small></a></li><li><a href="/en/facilities/il/">Illinois<small>334</small></a></li><li><a href="/en/facilities/in/">Indiana<small>153</small></a></li><li><a href="/en/facilities/ia/">Iowa<small>61</small></a></li><li><a href="/en/facilities/ks/">Kansas<small>59</small></a></li><li><a href="/en/facilities/ky/">Kentucky<small>121</small></a></li><li><a href="/en/facilities/la/">Louisiana<small>168</small></a></li><li><a href="/en/facilities/me/">Maine<small>20</small></a></li><li><a href="/en/facilities/md/">Maryland<small>170</small></a></li><li><a href="/en/facilities/ma/">Massachusetts<small>83</small></a></li><li><a href="/en/facilities/mi/">Michigan<small>219</small></a></li><li><a href="/en/facilities/mn/">Minnesota<small>113</small></a></li><li><a href="/en/facilities/ms/">Mississippi<small>98</small></a></li><li><a href="/en/facilities/mo/">Missouri<small>148</small></a></li><li><a href="/en/facilities/mt/">Montana<small>19</small></a></li><li><a href="/en/facilities/ne/">Nebraska<small>36</small></a></li><li><a href="/en/facilities/nv/">Nevada<small>52</small></a></li><li><a href="/en/facilities/nh/">New Hampshire<small>20</small></a></li><li><a href="/en/facilities/nj/">New Jersey<small>192</small></a></li><li><a href="/en/facilities/nm/">New Mexico<small>60</small></a></li><li><a href="/en/facilities/ny/">New York<small>338</small></a></li><li><a href="/en/facilities/nc/">North Carolina<small>252</small></a></li><li><a href="/en/facilities/nd/">North Dakota<small>16</small></a></li><li><a href="/en/facilities/mp/">Northern Mariana Islands<small>2</small></a></li><li><a href="/en/facilities/oh/">Ohio<small>310</small></a></li><li><a href="/en/facilities/ok/">Oklahoma<small>82</small></a></li><li><a href="/en/facilities/or/">Oregon<small>69</small></a></li><li><a href="/en/facilities/pa/">Pennsylvania<small>298</small></a></li><li><a href="/en/facilities/pr/">Puerto Rico<small>50</small></a></li><li><a href="/en/facilities/ri/">Rhode Island<small>16</small></a></li><li><a href="/en/facilities/sc/">South Carolina<small>148</small></a></li><li><a href="/en/facilities/sd/">South Dakota<small>26</small></a></li><li><a href="/en/facilities/tn/">Tennessee<small>189</small></a></li><li><a href="/en/facilities/tx/">Texas<small>744</small></a></li><li><a href="/en/facilities/vi/">U.S. Virgin Islands<small>3</small></a></li><li><a href="/en/facilities/ut/">Utah<small>51</small></a></li><li><a href="/en/facilities/vt/">Vermont<small>8</small></a></li><li><a href="/en/facilities/va/">Virginia<small>206</small></a></li><li><a href="/en/facilities/wa/">Washington<small>113</small></a></li><li><a href="/en/facilities/wv/">West Virginia<small>40</small></a></li><li><a href="/en/facilities/wi/">Wisconsin<small>122</small></a></li><li><a href="/en/facilities/wy/">Wyoming<small>11</small></a></li></ul>
   <p class="back"><a href="/en/">See and search all dialysis questions</a></p>
 </main>
@@ -252,12 +256,15 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
   btn.addEventListener('click',function(){setSize(root.dataset.size%3+1)});
   var f=document.getElementById('ffind'); if(!f)return;
   var items=[].slice.call(document.querySelectorAll('.fac li')), heads=[].slice.call(document.querySelectorAll('.city')), out=document.getElementById('fcount');
-  f.addEventListener('input',function(){
+  var jump=document.querySelector('.cityjump'), timer=0;
+  function run(){
     var v=f.value.toLowerCase().replace(/\s+/g,' ').trim(), n=0;
     items.forEach(function(li){var ok=!v||li.dataset.k.indexOf(v)>-1;li.hidden=!ok;if(ok)n++});
     heads.forEach(function(h){var ul=h.nextElementSibling;h.hidden=ul.hidden=!ul.querySelector('li:not([hidden])')});
-    out.textContent=v?n+(n===1?' facility':' facilities')+' match “'+f.value.trim()+'”':'';
-  });
+    if(jump)jump.hidden=!!v;
+    out.textContent=!v?'':n?n+(n===1?' facility matches':' facilities match')+' “'+f.value.trim()+'” (city, county, ZIP code, or name)':'No facility matches “'+f.value.trim()+'”. Check the spelling, or try a ZIP code or a nearby city.';
+  }
+  f.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(run,120)});
 })();
 </script>
 </body>

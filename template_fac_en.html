@@ -37,6 +37,10 @@
 .fac p{margin:.1rem 0}
 .fac .svc{color:var(--muted)}
 .fac a.tel{font-weight:700}
+.cityjump{margin:1rem 0;border:1.5px solid var(--line);border-radius:10px;padding:.6rem .9rem;background:var(--paper)}
+.cityjump summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.cityjump p{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin:.5rem 0 0}
+.cityjump a{display:inline-block;padding:.35rem 0;min-height:44px}
 </style>
 </head>
 <body class="hasbar">
@@ -69,12 +73,15 @@
   btn.addEventListener('click',function(){setSize(root.dataset.size%3+1)});
   var f=document.getElementById('ffind'); if(!f)return;
   var items=[].slice.call(document.querySelectorAll('.fac li')), heads=[].slice.call(document.querySelectorAll('.city')), out=document.getElementById('fcount');
-  f.addEventListener('input',function(){
+  var jump=document.querySelector('.cityjump'), timer=0;
+  function run(){
     var v=f.value.toLowerCase().replace(/\s+/g,' ').trim(), n=0;
     items.forEach(function(li){var ok=!v||li.dataset.k.indexOf(v)>-1;li.hidden=!ok;if(ok)n++});
     heads.forEach(function(h){var ul=h.nextElementSibling;h.hidden=ul.hidden=!ul.querySelector('li:not([hidden])')});
-    out.textContent=v?n+(n===1?' facility':' facilities')+' match “'+f.value.trim()+'”':'';
-  });
+    if(jump)jump.hidden=!!v;
+    out.textContent=!v?'':n?n+(n===1?' facility matches':' facilities match')+' “'+f.value.trim()+'” (city, county, ZIP code, or name)':'No facility matches “'+f.value.trim()+'”. Check the spelling, or try a ZIP code or a nearby city.';
+  }
+  f.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(run,120)});
 })();
 </script>
 </body>

@@ -48,12 +48,13 @@ QUERIES = {
     "vascular_access": (f'({DIAL}) AND (fistula[ti] OR fistulas[ti] OR fistulae[ti] OR graft[ti] OR '
                         'grafts[ti] OR "vascular access"[ti] OR "arteriovenous access"[ti] OR catheter[ti] OR '
                         'catheters[ti] OR cannulation[ti] OR "Arteriovenous Shunt, Surgical"[majr] OR '
-                        '"Vascular Access Devices"[majr])'),
+                        '"Vascular Access Devices"[majr]) NOT peritoneal[ti]'),   # 2026-12-14: PD catheters are not vascular access
     "diet_potassium_phosphorus": (f'({DIAL}) AND (diet[ti] OR diets[ti] OR dietary[ti] OR nutrition[ti] OR '
                                   'nutritional[ti] OR potassium[ti] OR hyperkalemia[ti] OR hyperkalaemia[ti] OR '
                                   'phosphorus[ti] OR phosphate[ti] OR hyperphosphatemia[ti] OR '
-                                  'hyperphosphataemia[ti] OR sodium[ti] OR salt[ti] OR fluid[ti] OR protein[ti] OR '
-                                  '"Diet"[majr] OR "Nutritional Status"[majr])'),
+                                  'hyperphosphataemia[ti] OR "dietary sodium"[ti] OR "sodium intake"[ti] OR salt[ti] OR '
+                                  '"fluid intake"[ti] OR "fluid restriction"[ti] OR protein[ti] OR '
+                                  '"Diet"[majr] OR "Nutritional Status"[majr]) NOT pharmacokinetic*[ti]'),   # 2026-12-14: drug names with "sodium", dialysate sodium
     "home_dialysis": ('("Hemodialysis, Home"[mh] OR "home dialysis"[tiab] OR "home hemodialysis"[tiab] OR '
                       '"home haemodialysis"[tiab] OR (("Peritoneal Dialysis"[mh] OR '
                       '"peritoneal dialysis"[ti]) AND home[tiab]))'),
@@ -64,11 +65,11 @@ BAD_TYPES = {"Retracted Publication", "Retraction of Publication",
 
 DISCLAIMER = {
     "ko": ("이 목록은 PubMed에 새로 실린 연구의 제목과 서지 정보일 뿐이며 치료 지침이나 의학적 조언이 "
-           "아닙니다. 논문 유형은 미국 국립의학도서관(NLM)이 붙인 분류이고 연구의 질이나 나에게 맞는지를 "
+           "아닙니다. 논문 유형은 PubMed 기록에 실린 분류(출판사가 넣거나 색인 과정에서 붙임)이고 연구의 질이나 나에게 맞는지를 "
            "뜻하지 않습니다. 치료·식이 변경은 반드시 담당 의료진과 상의하세요."),
     "en": ("This is a list of recently published research titles from PubMed, not medical advice or "
-           "treatment guidance. Article types are assigned by the U.S. National Library of Medicine and "
-           "do not indicate quality or whether a study applies to you. Talk to your care team before "
+           "treatment guidance. Article types are taken from PubMed records (supplied by publishers or added "
+           "during indexing) and do not indicate quality or whether a study applies to you. Talk to your care team before "
            "changing any treatment or diet."),
     "source": "Courtesy of the U.S. National Library of Medicine (PubMed).",
     "ncbi_disclaimer_url": "https://www.ncbi.nlm.nih.gov/About/disclaimer.html",

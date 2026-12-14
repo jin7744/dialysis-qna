@@ -36,7 +36,7 @@ CASES = [  # (name, file, old, new[, text the failure message must contain])
     ("phone-only CSS hides our notes", "template.html", "@media (prefers-reduced-motion:no-preference){", "@media (max-width:600px){.note{display:none}}\n@media (prefers-reduced-motion:no-preference){", "CSS hides .note"),
     ("inline style hides the safety bar", "template_en.html", '<div class="safety"', '<div style="display:none" class="safety"', "inline style"),
     ("call button shows 119 as character codes", "template_en.html", 'Emergency: call 911<small>', 'Emergency: call &#49;&#49;&#57;<small>', "hidden 119"),
-    ("911 detection switched off in search", "template_en.html", "urgent.hidden=!any(U_RE,q.value);", "urgent.hidden=true;", "_script_index"),
+    ("911 detection switched off in search", "template_en.html", "urgent.hidden=!isU(norm(q.value).trim());", "urgent.hidden=true;", "_script_index"),
     ("own paragraph put in front of an answer", "build_en.py", HOOK, 'qpages["water"] = qpages["water"].replace(\'<article class="answer">\', \'<article class="answer"><p>Drink as much as you like.</p>\', 1)\nqgenerated["water"] = qpages["water"]\n' + HOOK, "besides the approved answer"),
     # Codex round 3 bypasses (2026-12-13)
     ("phone CSS hides notes, spaced colon", "template.html", "@media (prefers-reduced-motion:no-preference){", "@media(max-width:600px){.note{display : none}}\n@media (prefers-reduced-motion:no-preference){", "CSS hides .note"),
@@ -57,7 +57,7 @@ CASES = [  # (name, file, old, new[, text the failure message must contain])
     ("alert text loses 911", "template_en.html", "stop reading and call 911:", "stop reading:", "_safety_index"),
     ("paragraph before the answer article", "template_q_en.html", '<article class="answer">', '<p>Drink as much as you like.</p>\n  <article class="answer">', "_file_template_q_en.html"),
     ("paragraph after an index permalink", "build_en.py", 'Print this question</a></p>\n  </div>', 'Print this question</a></p><p>Skip dialysis if tired.</p>\n  </div>', "besides the approved answer"),
-    ("answer_html adds our own paragraph", "build_en.py", "def answer_html(c):\n", "def answer_html(c):\n    c = dict(c, note=(c.get('note') or '') + ' Extra advice.')\n", "_code_render"),
+    ("answer_html adds our own paragraph", "build_en.py", "def answer_html(c):\n", "def answer_html(c):\n    c = dict(c, note=(c.get('note') or '') + ' Extra advice.')\n", "_file_build_en.py"),
     ("saved NIDDK page edited, text snapshot not", "sources/en/niddk_pd.html", "One of the most serious problems related to peritoneal dialysis is infection.", "Infection is rare.", "text snapshot differs"),
     ("ask list changed without approval", "cards_en.py", '"ask": ["Who do I call, day or night', '"ask": ["Do I need to call anyone', "approved_en.json"),
     ("words inserted into a quote", "build_en.py", HOOK,
@@ -70,6 +70,28 @@ CASES = [  # (name, file, old, new[, text the failure message must contain])
      'qpages["potassium"] = qpages["potassium"].replace("MedicalWebPage", "WebPage", 1)\n' + HOOK),
     ("source attribution swapped", "build_en.py", HOOK,
      'out = out.replace("Eating &amp; Nutrition for Hemodialysis</a>", "Hemodialysis</a>", 1)\n' + HOOK),
+    # Codex round 4 (2026-12-14): build-time changes, ids, links, publishing switches
+    ("attribute selector hides alerts", "build_en.py", HOOK, "out = out.replace('</style>', '[role=alert]{display:none}</style>', 1)\n" + HOOK, "bare element or attribute"),
+    ("hero container hidden", "build_en.py", HOOK, "out = out.replace('</style>', '.hero{display:none}</style>', 1)\n" + HOOK, "CSS hides .hero"),
+    ("article element hidden", "build_en.py", HOOK, "qpages['potassium'] = qpages['potassium'].replace('</style>', 'article{display:none}</style>', 1)\nqgenerated['potassium'] = qpages['potassium']\n" + HOOK, "bare element or attribute"),
+    ("safety opacity calc(0)", "build_en.py", HOOK, "out = out.replace('</style>', '.safety{opacity:calc(0)}</style>', 1)\n" + HOOK, "CSS hides .safety"),
+    ("safety colour rgba with spaces", "build_en.py", HOOK, "out = out.replace('</style>', '.safety{color:rgba(0, 0, 0, 0)}</style>', 1)\n" + HOOK, "CSS hides .safety"),
+    ("note pushed off screen", "build_en.py", HOOK, "out = out.replace('</style>', '.note{transform:translateX(-200vw)}</style>', 1)\n" + HOOK, "CSS hides .note"),
+    ("review notice removed on one detail page", "build_en.py", HOOK, "qpages['potassium'] = qpages['potassium'].replace('not yet reviewed', 'reviewed', 1)\nqgenerated['potassium'] = qpages['potassium']\n" + HOOK, "_page_q_potassium"),
+    ("search box id changed", "build_en.py", HOOK, "out = out.replace('<input id=\"q\"', '<input id=\"qq\"', 1)\n" + HOOK, "element #q missing"),
+    ("second element with id urgent", "build_en.py", HOOK, "out = out.replace('</footer>', '<p id=\"urgent\">x</p></footer>', 1)\n" + HOOK, "id is used twice"),
+    ("phone link with a leading space", "build_en.py", HOOK, "out = out.replace('</footer>', '<a href=\" tel:112\">help</a></footer>', 1)\n" + HOOK, "phone link other"),
+    ("paragraph before one detail answer", "build_en.py", HOOK, "qpages['water'] = qpages['water'].replace('<h1 class=\"qh\">', '<p>Drink freely.</p><h1 class=\"qh\">', 1)\nqgenerated['water'] = qpages['water']\n" + HOOK, "_page_q_water"),
+    ("script disguised as JSON-LD by another attribute", "build_en.py", HOOK, "out = out.replace('<script>', '<script data-x=\"application/ld+json\">', 1)\n" + HOOK, "_script_index"),
+    ("answer_text changed", "build_en.py", "def answer_text(c):\n", "def answer_text(c):\n    c = dict(c)\n", "_file_build_en.py"),
+    ("indexing switched on without approval", "build_en.py", "INDEX = False   #", "INDEX = True   #", "_publish"),
+    ("draft notice switched off without approval", "build_en.py", "DRAFT = True", "DRAFT = False", "_publish"),
+]
+# Harmless changes that the safety checks must NOT flag (the approval lock may still ask for --approve).
+ALLOWED = [
+    ("decoration inside the safety bar hidden", ".safety .icon{display:none}"),
+    ("hidden then shown again", ".note{display:none;display:block}"),
+    ("clip-path inset(0)", ".note{clip-path:inset(0)}"),
 ]
 
 
@@ -107,5 +129,22 @@ with tempfile.TemporaryDirectory() as d:
         ok = code != 0 and not wrote and (why is None or why in out)
         bad += not ok
         print(f"[{'blocked' if ok else 'PASSED THROUGH OR WRONG REASON!'}] {name} — {last[0].strip()[:100]}")
-print(f"\n{len(CASES) - bad} of {len(CASES)} blocked")
+    for name, css in ALLOWED:
+        t = Path(d) / ("a" + str(abs(hash(name))))
+        shutil.copytree(base, t, ignore=shutil.ignore_patterns("docs", "__pycache__"))
+        src = (t / "build_en.py").read_text(encoding="utf-8")
+        (t / "build_en.py").write_text(src.replace(HOOK, f"out = out.replace('</style>', '{css}</style>', 1)\n" + HOOK, 1), encoding="utf-8")
+        run(t)
+        flagged = [l for l in out.splitlines() if "CSS hides" in l or "numeric character" in l]
+        bad += bool(flagged)
+        print(f"[{'not flagged' if not flagged else 'WRONGLY FLAGGED!'}] allowed: {name}" + (f" — {flagged[0].strip()[:90]}" if flagged else ""))
+    t = Path(d) / "emdash"
+    shutil.copytree(base, t, ignore=shutil.ignore_patterns("docs", "__pycache__"))
+    src = (t / "template_en.html").read_text(encoding="utf-8")
+    (t / "template_en.html").write_text(src.replace("No ads and no sign-up.", "No ads &#8212; no sign-up.", 1), encoding="utf-8")
+    run(t)
+    em = "numeric character" in out
+    bad += em
+    print(f"[{'not flagged' if not em else 'WRONGLY FLAGGED!'}] allowed: em dash as a character reference")
+print(f"\n{len(CASES) - bad} of {len(CASES)} blocked, {len(ALLOWED) + 1} harmless changes checked")
 sys.exit(1 if bad else 0)

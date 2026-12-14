@@ -49,7 +49,7 @@ a:hover{color:var(--brand-dark);text-decoration-thickness:2px}
 .size{font:600 .85rem var(--sans);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:.45rem .8rem;cursor:pointer;min-height:44px}
 .size:hover{border-color:var(--brand)}
 
-.safety{background:var(--ink);color:var(--on-dark);font-size:.92rem;margin:0}
+.safety{background:var(--ink);color:var(--on-dark);font-size:1rem;margin:0}
 .safety p{margin:0;padding:.65rem 0}
 .safety strong{color:var(--red-soft)}
 .safety .draftbar{padding:0 0 .65rem;color:var(--line);font-weight:500;font-size:1rem}
@@ -68,7 +68,7 @@ h1{text-wrap:balance;font-weight:800;font-size:1.75rem;line-height:1.3;margin:0 
 .trust li::before{content:"";position:absolute;left:0;top:.42em;width:.55rem;height:.3rem;border-left:2px solid var(--brand);border-bottom:2px solid var(--brand);transform:rotate(-45deg)}
 
 body.searching .quick,body.searching .hero .lede{display:none}
-@media (max-width:999px){body.searching .tabs,body.searching .tabhead{display:none}}
+@media (max-width:999px){body.searching .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.4rem;-webkit-overflow-scrolling:touch}body.searching .tabhead{display:block;flex:none;align-self:center;margin:0 .2rem 0 0;font-size:1rem;font-weight:700;color:var(--muted)}}
 .countline{margin:.5rem 0 0;display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:center}
 .lede.after{margin:2rem 0 0;font-size:.92rem;color:var(--muted)}
 html{scroll-padding-bottom:6rem}
@@ -97,7 +97,7 @@ html{scroll-padding-bottom:6rem}
 .callbar small{display:block;font-size:.72rem;font-weight:500;opacity:.9}
 .urgent{margin:.8rem 0 0;padding:.9rem 1rem .9rem 1.1rem;background:var(--red);color:var(--on-dark);border-radius:10px;font-weight:700;border-left:8px solid var(--red-dark)}
 .urgent.contact{background:var(--amber);color:var(--amber-ink);border-left-color:var(--amber-dark)}
-.numnote{margin:.8rem 0 0;padding:.75rem 1rem;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;font-size:.95rem}
+.numnote{margin:.8rem 0 0;padding:.75rem 1rem;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;font-size:1rem}
 
 .browse{padding-top:1.2rem;padding-bottom:3rem}
 .tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .8rem;padding:.2rem 0 0}
@@ -153,7 +153,7 @@ h1.qh{font-size:1.65rem;line-height:1.35;margin:.5rem 0 .6rem}
 .back{margin:1.6rem 0 2.4rem;font-weight:700}
 
 .callbar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;padding-bottom:env(safe-area-inset-bottom);background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -2px 10px var(--shadow)}
-.callbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:3.3rem;font-weight:700;text-decoration:none;font-size:.95rem;padding:.4rem .5rem;text-align:center;line-height:1.3}
+.callbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:3.3rem;font-weight:700;text-decoration:none;font-size:1rem;padding:.4rem .5rem;text-align:center;line-height:1.3}
 .callbar .cnow{background:var(--red);color:var(--on-dark)}
 .callbar .cwarn{color:var(--ink)}
 .callbar small{font-size:.85rem;font-weight:600}
@@ -218,6 +218,10 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
 .fac p{margin:.1rem 0}
 .fac .svc{color:var(--muted)}
 .fac a.tel{font-weight:700}
+.cityjump{margin:1rem 0;border:1.5px solid var(--line);border-radius:10px;padding:.6rem .9rem;background:var(--paper)}
+.cityjump summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.cityjump p{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin:.5rem 0 0}
+.cityjump a{display:inline-block;padding:.35rem 0;min-height:44px}
 </style>
 </head>
 <body class="hasbar">
@@ -230,11 +234,12 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
   <nav class="crumb" aria-label="Breadcrumb"><a href="/en/">Dialysis Questions</a> › <a href="/en/facilities/">Facilities</a> › Northern Mariana Islands</nav>
   <h1 class="qh">Dialysis facilities in Northern Mariana Islands</h1>
   <p class="fhead">2 Medicare-certified facilities, listed by city.</p>
-  <div class="fnote"><p><strong>Call before you visit.</strong> This list can be up to three months old. A facility may have closed, moved, or stopped taking new patients.</p></div>
-  <div class="ffind"><label for="ffind">Find by city, ZIP code, or name</label><input id="ffind" type="search" autocomplete="off" enterkeyhint="search"></div>
+  <div class="fnote"><p><strong>Call before you visit.</strong> This list is from CMS data last updated 2026-10-22 and downloaded 2026-12-12. Details may have changed since then: a facility may have closed, moved, or stopped taking new patients.</p></div>
+  <div class="ffind"><label for="ffind">Find by city, county, ZIP code, or facility name</label><input id="ffind" type="search" autocomplete="off" enterkeyhint="search"></div>
   <p class="fcount" id="fcount" role="status"></p>
-  <h2 class="city">Saipan</h2>
-  <ul class="fac"><li data-k="commonwealth health center po box 500409 ck hemo unit saipan 96950 saipan"><h3>COMMONWEALTH HEALTH CENTER</h3><p>PO BOX 500409 CK HEMO UNIT<br>SAIPAN, MP 96950</p><p><a class="tel" href="tel:+16702348950">(670) 234-8950</a></p><p class="svc">In-center hemodialysis; Peritoneal dialysis; Shifts starting after 5 p.m.; 27 hemodialysis stations</p><p><a href="https://www.medicare.gov/care-compare/details/dialysis-facility/662300" rel="noopener" target="_blank">Medicare.gov page for this facility (also shows ratings)</a></p></li><li data-k="saipan renal care 7014 ilamefisch place chalan laulau beach road saipan 96950 saipan"><h3>Saipan Renal Care</h3><p>7014 Ilamefisch Place, Chalan Laulau Beach Road<br>Saipan, MP 96950</p><p><a class="tel" href="tel:+16702344747">(670) 234-4747</a></p><p class="svc">In-center hemodialysis; 13 hemodialysis stations</p><p><a href="https://www.medicare.gov/care-compare/details/dialysis-facility/662502" rel="noopener" target="_blank">Medicare.gov page for this facility (also shows ratings)</a></p></li></ul>
+  <details class="cityjump"><summary>Jump to a city (1)</summary><p><a href="#city-saipan">Saipan</a></p></details>
+  <h2 class="city" id="city-saipan">Saipan</h2>
+  <ul class="fac"><li data-k="commonwealth health center po box 500409 ck hemo unit saipan 96950 saipan"><h3>COMMONWEALTH HEALTH CENTER</h3><p>PO BOX 500409 CK HEMO UNIT<br>SAIPAN, MP 96950</p><p><a class="tel" href="tel:+16702348950">(670) 234-8950</a></p><p class="svc">In-center hemodialysis; Peritoneal dialysis; Shifts starting at 5 p.m. or later; 27 hemodialysis stations</p><p><a href="https://www.medicare.gov/care-compare/details/dialysis-facility/662300" rel="noopener" target="_blank" aria-label="Medicare.gov page for COMMONWEALTH HEALTH CENTER (also shows ratings)">Medicare.gov page for this facility (also shows ratings)</a></p></li><li data-k="saipan renal care 7014 ilamefisch place chalan laulau beach road saipan 96950 saipan"><h3>Saipan Renal Care</h3><p>7014 Ilamefisch Place, Chalan Laulau Beach Road<br>Saipan, MP 96950</p><p><a class="tel" href="tel:+16702344747">(670) 234-4747</a></p><p class="svc">In-center hemodialysis; 13 hemodialysis stations</p><p><a href="https://www.medicare.gov/care-compare/details/dialysis-facility/662502" rel="noopener" target="_blank" aria-label="Medicare.gov page for Saipan Renal Care (also shows ratings)">Medicare.gov page for this facility (also shows ratings)</a></p></li></ul>
   <p class="back"><a href="/en/">See and search all dialysis questions</a></p>
 </main>
 <nav class="callbar" aria-label="Emergency contact"><a class="cnow" href="tel:911">Emergency: call 911<small>U.S. emergency number</small></a><a class="cwarn" href="/en/#warn">When to call now</a></nav>
@@ -255,12 +260,15 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
   btn.addEventListener('click',function(){setSize(root.dataset.size%3+1)});
   var f=document.getElementById('ffind'); if(!f)return;
   var items=[].slice.call(document.querySelectorAll('.fac li')), heads=[].slice.call(document.querySelectorAll('.city')), out=document.getElementById('fcount');
-  f.addEventListener('input',function(){
+  var jump=document.querySelector('.cityjump'), timer=0;
+  function run(){
     var v=f.value.toLowerCase().replace(/\s+/g,' ').trim(), n=0;
     items.forEach(function(li){var ok=!v||li.dataset.k.indexOf(v)>-1;li.hidden=!ok;if(ok)n++});
     heads.forEach(function(h){var ul=h.nextElementSibling;h.hidden=ul.hidden=!ul.querySelector('li:not([hidden])')});
-    out.textContent=v?n+(n===1?' facility':' facilities')+' match “'+f.value.trim()+'”':'';
-  });
+    if(jump)jump.hidden=!!v;
+    out.textContent=!v?'':n?n+(n===1?' facility matches':' facilities match')+' “'+f.value.trim()+'” (city, county, ZIP code, or name)':'No facility matches “'+f.value.trim()+'”. Check the spelling, or try a ZIP code or a nearby city.';
+  }
+  f.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(run,120)});
 })();
 </script>
 </body>

@@ -7,7 +7,9 @@ No star ratings or quality measures: they are never read, never written.
 
 Rules (2026-12-12):
   - plain list, sorted by city then name; no ranking, no recommendation, no ratings
-  - "Shifts starting after 5 p.m." (never "nocturnal"); stations blank when 0
+  - "Shifts starting at 5 p.m. or later" (CMS Late Shift definition; never "nocturnal"); stations blank when 0
+  - 2026-12-14 (Codex round 4): one case-insensitive key for city sort and grouping; every facility phone link must
+    match its own 10-digit CMS number; the CMS date and source address are checked
   - "call before visiting", "not endorsed by CMS or Medicare", no logos
   - every page passes the same safety checks as the question pages (911 line and button, robots,
     no inline style, no Korean, no numeric character references, no 119 outside facility data)
@@ -52,9 +54,11 @@ src = idx["source"]
 if src.get("dataset_id") != "23ew-n7w9":
     sys.exit("[FAIL] unexpected dataset")
 MOD = src["modified"]
+if not re.fullmatch(r"20\d\d-\d\d-\d\d", str(MOD)) or src.get("landing_page") != "https://data.cms.gov/provider-data/dataset/23ew-n7w9":
+    sys.exit("[FAIL] CMS modified date or source address is not what we expect")
 SOURCE = (f'Centers for Medicare &amp; Medicaid Services (CMS), '
           f'<a href="{e(src["landing_page"])}" rel="noopener" target="_blank">Dialysis Facility - Listing by Facility</a> '
-          f'(dataset {e(src["dataset_id"])}). CMS last updated it {MOD}; we downloaded it {CHECKED}. '
+          f'(dataset {e(src["dataset_id"])}). CMS last updated it {e(MOD)}; we downloaded it {CHECKED}. '
           f'CMS updates this list about every three months. Medicare-certified facilities only.')
 
 data = {}
@@ -71,6 +75,9 @@ for st in sorted(idx["states"]):
             fails.append(f"{st} {f['ccn']}: bad state or CCN")
         if f["care_compare_url"] != f"https://www.medicare.gov/care-compare/details/dialysis-facility/{f['ccn']}":
             fails.append(f"{st} {f['ccn']}: unexpected Medicare link")
+        digits = re.sub(r"\D", "", f["phone"] or "")
+        if f["phone"] and not (re.fullmatch(r"[2-9]\d{2}[2-9]\d{6}", digits) and f["phone_e164"] == "+1" + digits):
+            fails.append(f"{st} {f['ccn']}: phone {f['phone']!r} and link {f['phone_e164']!r} do not match a 10-digit U.S. number")
     data[st] = d["facilities"]
 total = sum(len(v) for v in data.values())
 ccns = [f["ccn"] for v in data.values() for f in v]
@@ -93,7 +100,7 @@ def services(f):
     s = [n for k, n in (("in_center_hd", "In-center hemodialysis"), ("pd", "Peritoneal dialysis"),
                         ("home_hd_training", "Home hemodialysis training")) if f[k]]
     if f["shift_after_5pm"]:
-        s.append("Shifts starting after 5 p.m.")
+        s.append("Shifts starting at 5 p.m. or later")
     return s
 
 
@@ -110,13 +117,13 @@ def fac_html(f):
         sv.append(f'{f["stations"]} hemodialysis stations')
     if sv:
         parts.append(f'<p class="svc">{e("; ".join(sv))}</p>')
-    parts.append(f'<p><a href="{e(f["care_compare_url"])}" rel="noopener" target="_blank">Medicare.gov page for this facility (also shows ratings)</a></p></li>')
+    parts.append(f'<p><a href="{e(f["care_compare_url"])}" rel="noopener" target="_blank" aria-label="Medicare.gov page for {e(f["name"])} (also shows ratings)">Medicare.gov page for this facility (also shows ratings)</a></p></li>')
     return "".join(parts)
 
 
-NOTE = ('<div class="fnote"><p><strong>Call before you visit.</strong> This list can be up to three months old. '
-        'A facility may have closed, moved, or stopped taking new patients.</p>'
-        '</div>')
+NOTE = ('<div class="fnote"><p><strong>Call before you visit.</strong> This list is from CMS data last updated '
+        f'{e(MOD)} and downloaded {CHECKED}. Details may have changed since then: a facility may have closed, moved, '
+        'or stopped taking new patients.</p></div>')
 
 
 def page(url, title, h1, crumb, body, desc):
@@ -136,18 +143,33 @@ pages[""] = page(SITE + BASE, "Dialysis facilities by state", "Find a dialysis f
                  f'{total:,} facilities in all.</p>\n  {NOTE}\n  <ul class="states">{lis}</ul>',
                  "Medicare-certified dialysis facilities in every U.S. state, from CMS data. A plain list, not a ranking.")
 for st, facs in data.items():
-    facs = sorted(facs, key=lambda f: (f["city"].lower(), f["name"].lower(), f["ccn"]))
+    ckey = lambda c: re.sub(r"\s+", " ", c).strip().casefold()
+    facs = sorted(facs, key=lambda f: (ckey(f["city"]), f["name"].casefold(), f["ccn"]))
     groups, body = {}, []
     for f in facs:
-        groups.setdefault(f["city"].title() if f["city"].isupper() else f["city"], []).append(f)
-    for city, fs in groups.items():
-        body.append(f'  <h2 class="city">{e(city)}</h2>\n  <ul class="fac">{"".join(fac_html(f) for f in fs)}</ul>')
+        groups.setdefault(ckey(f["city"]), []).append(f)
+    def shown_city(fs):
+        # among CMS spellings: no ALL CAPS and no typo like "MIddletown"; then the most capitals
+        # (McAllen, LaGrange, SeaTac are the towns' own spellings); then the most used
+        spell = [re.sub(r"\s+", " ", f["city"]).strip() for f in fs]
+        best = max(set(spell), key=lambda c: (not re.search(r"[A-Z]{2}", c), not c.isupper() and not c.islower(),
+                                              sum(ch.isupper() for ch in c), spell.count(c), c))
+        return best.title() if best.isupper() or best.islower() or re.search(r"[A-Z]{2}", best) else best
+    jump = []
+    for i, (ck, fs) in enumerate(groups.items()):
+        city = shown_city(fs)
+        cid = "city-" + re.sub(r"[^a-z0-9]+", "-", ck).strip("-")
+        jump.append(f'<a href="#{cid}">{e(city)}</a>')
+        body.append(f'  <h2 class="city" id="{cid}">{e(city)}</h2>\n  <ul class="fac">{"".join(fac_html(f) for f in fs)}</ul>')
+    if len(groups) != len({ckey(f["city"]) for f in facs}) or len({re.sub(r"<[^>]+>", "", b.split("</h2>")[0]).casefold() for b in body}) != len(body):
+        fails.append(f"{st}: a city is listed under two headings")
+    body.insert(0, f'  <details class="cityjump"><summary>Jump to a city ({len(groups)})</summary><p>{" ".join(jump)}</p></details>')
     name = STATES[st]
     pages[slug(st)] = page(
         f"{SITE}{BASE}{slug(st)}/", f"Dialysis facilities in {name}", f"Dialysis facilities in {name}",
         f'<a href="/en/">Dialysis Questions</a> › <a href="{BASE}">Facilities</a> › {e(name)}',
         f'  <p class="fhead">{len(facs)} Medicare-certified {"facility" if len(facs) == 1 else "facilities"}, listed by city.</p>\n  {NOTE}\n'
-        f'  <div class="ffind"><label for="ffind">Find by city, ZIP code, or name</label>'
+        f'  <div class="ffind"><label for="ffind">Find by city, county, ZIP code, or facility name</label>'
         f'<input id="ffind" type="search" autocomplete="off" enterkeyhint="search"></div>\n'
         f'  <p class="fcount" id="fcount" role="status"></p>\n' + "\n".join(body),
         f"{len(facs)} Medicare-certified dialysis facilities in {name}, from CMS data. A plain list, not a ranking.")
@@ -162,6 +184,13 @@ for name, text in pages.items():
         fails.append(f"{w}: no 'call {EMERGENCY}' line")
     if text.count(f'<a class="cnow" href="tel:{EMERGENCY}">Emergency: call {EMERGENCY}<small>U.S. emergency number</small></a>') != 1:
         fails.append(f"{w}: 911 call button text differs")
+    # every phone link: the 911 button once, otherwise a facility's own 10-digit number shown right next to it
+    tels = re.findall(r'(?i)href\s*=\s*["\']?\s*tel:([^"\'\s>]*)', text)
+    if tels.count(EMERGENCY) != 1 or any(t != EMERGENCY and not re.fullmatch(r"\+1[2-9]\d{2}[2-9]\d{6}", t) for t in tels):
+        fails.append(f"{w}: a phone link that is neither 911 nor a 10-digit U.S. number")
+    for t, shown in re.findall(r'<a class="tel" href="tel:([^"]+)">([^<]+)</a>', text):
+        if "+1" + re.sub(r"\D", "", html.unescape(shown)) != t:
+            fails.append(f"{w}: phone link {t} does not match the number shown ({shown})")
     if re.search(r"[가-힣]", text):
         fails.append(f"{w}: Korean text")
     if re.search(r'\sstyle="', text):
@@ -180,7 +209,7 @@ for st, facs in data.items():
     pg = pages[slug(st)]
     if pg.count('<li data-k="') != len(facs) or pg.count("care-compare/details/dialysis-facility/") != len(facs):
         fails.append(f"{st}: page does not show every facility")
-    if re.search(r"(?i)nocturnal|overnight", re.sub(r"<h3>.*?</h3>|data-k=\"[^\"]*\"", "", pg)):   # facility names may contain the word
+    if re.search(r"(?i)nocturnal|overnight", re.sub(r"<h3>.*?</h3>|data-k=\"[^\"]*\"|aria-label=\"[^\"]*\"", "", pg)):   # facility names may contain the word
         fails.append(f"{st}: 'nocturnal' wording")
 
 print(f"facilities {total}, states {len(data)}, pages {len(pages)}, failures {len(fails)}")

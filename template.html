@@ -55,7 +55,7 @@ a:hover{color:var(--brand-dark);text-decoration-thickness:2px}
 .size:hover{border-color:var(--brand)}
 
 /* 안전 안내 줄 */
-.safety{background:var(--ink);color:var(--on-dark);font-size:.92rem;margin:0}
+.safety{background:var(--ink);color:var(--on-dark);font-size:1rem;margin:0}
 .safety p{margin:0;padding:.65rem 0}
 .safety strong{color:var(--red-soft)}
 .safety .draftbar{padding:0 0 .65rem;color:var(--line);font-weight:500;font-size:1rem}
@@ -76,7 +76,7 @@ h1{text-wrap:balance;font-weight:800;font-size:1.75rem;line-height:1.3;margin:0 
 
 /* 위급 안내 상자 (검색어로 뜸) */
 body.searching .quick,body.searching .hero .lede{display:none}
-@media (max-width:999px){body.searching .tabs,body.searching .tabhead{display:none}}
+@media (max-width:999px){body.searching .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.4rem;-webkit-overflow-scrolling:touch}body.searching .tabhead{display:block;flex:none;align-self:center;margin:0 .2rem 0 0;font-size:1rem;font-weight:700;color:var(--muted)}}
 .countline{margin:.5rem 0 0;display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:center}
 .lede.after{margin:2rem 0 0;font-size:.92rem;color:var(--muted)}
 html{scroll-padding-bottom:6rem}
@@ -105,7 +105,7 @@ html{scroll-padding-bottom:6rem}
 .callbar small{display:block;font-size:.72rem;font-weight:500;opacity:.9}
 .urgent{margin:.8rem 0 0;padding:.9rem 1rem .9rem 1.1rem;background:var(--red);color:var(--on-dark);border-radius:10px;font-weight:700;border-left:8px solid var(--red-dark)}
 .urgent.contact{background:var(--amber);color:var(--amber-ink);border-left-color:var(--amber-dark)}
-.numnote{margin:.8rem 0 0;padding:.75rem 1rem;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;font-size:.95rem}
+.numnote{margin:.8rem 0 0;padding:.75rem 1rem;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;font-size:1rem}
 
 /* 주제 + 목록 */
 .browse{padding-top:1.2rem;padding-bottom:3rem}
@@ -166,7 +166,7 @@ h1.qh{font-size:1.65rem;line-height:1.35;margin:.5rem 0 .6rem}
 
 /* 아래 고정 응급 띠 (휴대폰) */
 .callbar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;padding-bottom:env(safe-area-inset-bottom);background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -2px 10px var(--shadow)}
-.callbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:3.3rem;font-weight:700;text-decoration:none;font-size:.95rem;padding:.4rem .5rem;text-align:center;line-height:1.3}
+.callbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:3.3rem;font-weight:700;text-decoration:none;font-size:1rem;padding:.4rem .5rem;text-align:center;line-height:1.3}
 .callbar .cnow{background:var(--red);color:var(--on-dark)}
 .callbar .cwarn{color:var(--ink)}
 .callbar small{font-size:.85rem;font-weight:600}
@@ -228,15 +228,15 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
   <h1>투석 질문 찾기</h1>
   <label class="searchlabel" for="q">궁금한 낱말을 적어 보세요</label>
   <div class="searchbox"><input id="q" type="search" autocomplete="off" placeholder="예: 칼륨, 복막염, 여행" aria-describedby="count"></div>
-  <p class="countline"><span class="count" id="count" role="status"></span> <button type="button" class="clearq" id="clearall" hidden>검색어 지우고 주제별로 보기</button></p>
-  <p class="urgent" id="urgent" role="alert" hidden>숨이 차거나, 가슴이 아프거나, 정신이 흐리거나, 피가 멈추지 않으면 이 사이트를 보지 말고 바로 119에 전화하세요.</p>
+  <p class="urgent" id="urgent" role="alert" hidden>지금 이런 증상이 있으면 이 사이트를 보지 말고 바로 119에 전화하세요: 숨이 차거나 숨을 쉬지 않을 때, 가슴이 아플 때, 정신이 흐리거나 깨워도 일어나지 않을 때, 경련할 때, 갑자기 말이 어눌하거나 한쪽 팔다리에 힘이 빠지거나 앞이 안 보일 때, 맥박이 너무 빠르거나 불규칙할 때, 피가 많이 나거나 멈추지 않을 때.</p>
   <p class="urgent contact" id="contact" role="alert" hidden>혈관 떨림이나 소리가 없어졌거나, 빼낸 투석액이 뿌옇거나, 배가 아프거나 열이 나면 다음 진료를 기다리지 말고 바로 다니는 투석실(복막투석실)에 연락하세요. 연락이 닿지 않으면 응급실로 가세요.</p>
   <p class="numnote" id="numnote" hidden>검사 수치가 괜찮은지는 이 사이트에서 판단하지 않습니다. 그 수치를 담당 의사에게 보여 주고 물어보세요.</p>
+  <p class="countline"><span class="count" id="count" role="status"></span> <button type="button" class="clearq" id="clearall" hidden>검색어 지우고 주제별로 보기</button></p>
   <p class="quick"><span>자주 찾는 말</span> <button type="button" class="qk">칼륨</button> <button type="button" class="qk">물</button> <button type="button" class="qk">복막염</button> <button type="button" class="qk">혈관</button> <button type="button" class="qk">여행</button></p>
   </div>
   <aside class="waitnot" id="warn" aria-label="기다리지 말아야 할 때" tabindex="-1">
     <h2>이럴 땐 기다리지 마세요</h2>
-    <p class="wnow"><b>바로 119 (한국 응급전화)</b>숨이 차거나, 가슴이 아프거나, 정신이 흐리거나, 피가 멈추지 않을 때</p>
+    <p class="wnow"><b>바로 119 (한국 응급전화)</b>숨이 차거나 숨을 쉬지 않을 때, 가슴이 아플 때, 정신이 흐리거나 깨워도 일어나지 않을 때, 경련할 때, 갑자기 말이 어눌하거나 한쪽 팔다리에 힘이 빠지거나 앞이 안 보일 때, 맥박이 너무 빠르거나 불규칙할 때, 피가 많이 나거나 멈추지 않을 때</p>
     <p class="wunit"><b>바로 다니는 투석실</b>혈관 떨림이나 소리가 없어졌을 때, 빼낸 투석액이 뿌옇거나 배가 아프거나 열이 날 때</p>
     <p class="wlinks">관련 질문</p>
     <ul class="wlist"><li><a href="/ko/q/peritonitis/">복막염 의심</a></li><li><a href="/ko/q/exitsite/">관 나오는 자리</a></li><li><a href="/ko/q/access/">투석 혈관</a></li><li><a href="/ko/q/hyperk/">고칼륨</a></li></ul>
@@ -279,26 +279,48 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
   var cards=[].slice.call(document.querySelectorAll('.qa')), tabs=[].slice.call(document.querySelectorAll('.tab'));
   var q=document.getElementById('q'), count=document.getElementById('count'), empty=document.getElementById('empty'), numnote=document.getElementById('numnote'), urgent=document.getElementById('urgent'), contact=document.getElementById('contact'), topic='all';
   // 낱말 앞부분으로만 본다 (커피·닭가슴살·숨기다·119kg 에 걸리지 않게)
-  var U_START=['응급','심정지','심장정지','흉통','호흡곤란','숨이','숨을','숨쉬','숨차','숨막','의식','쓰러','기절','실신','출혈','대량출혈','경련','발작','마비','피가','피를','지혈','반응이','반응없','가슴이','가슴통증','가슴 '];
+  var U_START=['응급','심정지','심장정지','심장마비','심근경색','뇌졸중','중풍','뇌경색','뇌출혈','어눌','혼수','흉통','호흡곤란','숨이','숨을','숨쉬','숨차','숨막','의식','쓰러','기절','실신','출혈','대량출혈','경련','발작','마비','피가','피를','지혈','반응이','반응없','가슴이','가슴통증','가슴 '];
   var U_PHRASE=['정신이 흐','정신을 잃','정신 잃','가슴 통증','숨 차','숨 막'];
   var C_START=['떨림','진동','스릴','뿌옇','뿌연','탁해','탁한','탁하','혼탁','복막염','복통','발열','고열','열이','열나','오한'];
   var C_PHRASE=['배가 아','배 아파','배아파','소리가 안','소리가 없','소리 안','혈관 소리'];
   function starts(list,text){var toks=text.split(/\s+/);for(var i=0;i<toks.length;i++){for(var j=0;j<list.length;j++){if(toks[i].indexOf(list[j].trim())===0&&!(list[j]==='가슴 '&&toks[i]!=='가슴'))return true}}return false}
-  // 2026-12-13 코덱스 3차: 문장에서 아무것도 지우지 않는다. 놓치는 것보다 조건부 119 안내가 한 번 더 뜨는 편이 낫다.
-  function isUrgent(v){v=' '+v.replace(/\s+/g,' ')+' ';if(/(^|\s)(피|출혈|지혈|코피)/.test(v)&&/(안 ?멈|안 ?멎|멈추지 ?않|멈추질|멈추지를|멎지 ?않|멎질|멎지를|멈춰지지|안 ?그쳐|계속 ?나|쏟아|철철|콸콸)/.test(v))return true;if(/숨 ?(이|을|도)? ?(안 ?쉬|못 ?쉬|멎|멈|막혀|막히)/.test(v))return true;if(/(^|\s)119(?![0-9a-z])/i.test(v))return true;if(starts(U_START,v.trim()))return true;for(var i=0;i<U_PHRASE.length;i++)if(v.indexOf(U_PHRASE[i])>-1)return true;return false}
+  // 2026-12-14 코덱스 4차: 글자 수 거리 제한을 없앴다. 규칙의 낱말 묶음이 문장 어디에든 모두 있으면 119 안내를 띄운다.
+  // 그래서 "숨 완전히 멎었어요", "피 계속 많이 나요"처럼 중간에 말이 끼어도 놓치지 않는다. 쉼표·마침표는 띄어쓰기로 바꾼다.
+  // 놓치는 것보다 조건부 119 안내("지금 이런 증상이 있으면")가 한 번 더 뜨는 편이 낫다.
+  var U_RULES=[
+    [/(^| )숨(?!기|겨|김|길|은)|호흡/, /(안|못|멎|멈|막|가쁘|가빠|가뻐|힘들|힘드|답답|차|찹|헐떡|컥)/],
+    [/정신/, /(흐|잃|없|이상|혼미|오락가락|놓|나가|나갔)/],
+    [/(깨워|깨우|깨어나|일어나|눈을 ?못 ?뜨|눈을 ?안 ?뜨)/, /(안|못|않)/],
+    [/(맥박|맥이)/, /(없|안 ?뛰|안 ?잡|안 ?느껴)/],
+    [/(맥박|심장|심박)/, /(멈|멎|불규칙|빨리 ?뛰|빠르게 ?뛰|두근|너무 ?빨|너무 ?느|건너뛰|쿵쾅)/],
+    [/가슴(?!살)/, /(아프|아파|아픈|아팠|통증|쥐어짜|조이|조여|조인|답답|압박|뻐근|찌르|찌릿|터질|눌리|무거)/],
+    [/(^| )(피(?![곤부로자검해임])|출혈|지혈|코피)/, /(멈|멎|그쳐|그치|계속|많이|쏟|철철|콸콸|뿜|솟|흥건|흠뻑|줄줄|펑펑|안 ?돼|안 ?되)/],
+    [/((^| )말(이|을|도|은|는)?( |$)|발음|혀가)/, /(어눌|꼬여|꼬이|꼬였|안 ?나와|안 ?나오|못 ?하|못해|안 ?돼|이상|헛)/],
+    [/(한쪽|한 쪽|반쪽|왼쪽|오른쪽|팔|다리|얼굴)/, /(힘이 ?(빠|없)|힘 ?빠|마비|처져|처지|비뚤|돌아갔|안 ?움직|못 ?움직|움직이지|늘어져|감각이 ?없|감각 ?없)/],
+    [/(한쪽|한 쪽|반쪽|갑자기)/, /(저리|저려|저림|감각)/],
+    [/(눈이|눈 |눈앞|시야|시력|앞이)/, /(안 ?보|보이지|캄캄|깜깜|까매|가려|흐려|좁아|잃|겹쳐|두 ?개로)/],
+    [/(눈이|눈 |눈앞|시야|시력|앞이)/, /(^| )(안|못)( |$)/, /(보여|보이|보입|봐|뵈)/],
+    [/(^| )(말|발음)/, /(^| )(안|못)( |$)/, /(나와|나오|돼|되|해|하)/],
+    [/(팔|다리|손|발|얼굴)/, /(^| )(안|못)( |$)/, /(움직|들려|들어|올라)/]
+  ];
+  function kn(v){return ' '+v.replace(/[\s,.!?~…·"'“”‘’()\/;:]+/g,' ').trim()+' '}
+  function isUrgent(raw){var v=kn(raw);if(/(^|\s)119(?![0-9a-z])/i.test(v))return true;if(starts(U_START,v.trim()))return true;for(var i=0;i<U_PHRASE.length;i++)if(v.indexOf(U_PHRASE[i])>-1)return true;for(var k=0;k<U_RULES.length;k++){if(U_RULES[k].every(function(r){return r.test(v)}))return true}return false}
   function isNum(t){return /\d/.test(t)}
   var JOSA=['에서','으로','은','는','이','가','을','를','도','요','에','의','로'];
   function hit(hay,t){if(hay.indexOf(t)>-1)return true;for(var i=0;i<JOSA.length;i++){var j=JOSA[i];if(t.length>j.length&&t.slice(-j.length)===j&&hay.indexOf(t.slice(0,-j.length))>-1)return true}return false}
   function apply(){
     var terms=q.value.trim().toLowerCase().replace(/[?!~…·"'“”‘’]+/g,' ').split(/\s+/).map(function(t){return t.replace(/[\d.,]+[a-z%/]*/g,'')}).filter(Boolean);
+    // 119 안내와 투석실 연락 안내는 따로 정한다. 119 낱말이 있어도 투석실 연락 안내를 숨기지 않는다.
     urgent.hidden=!isUrgent(q.value);
-    var qv=q.value.replace(/\s+/g,' ');
-    contact.hidden=!urgent.hidden||!(starts(C_START,qv.trim())||C_PHRASE.some(function(p){return qv.indexOf(p)>-1}));
+    var qv=kn(q.value);
+    contact.hidden=!(starts(C_START,qv.trim())||C_PHRASE.some(function(p){return qv.indexOf(p)>-1}));
     numnote.hidden=!/\d/.test(q.value)||!urgent.hidden;
     // 검색할 때는 고른 주제와 상관없이 전체에서 찾는다 (응급 카드가 다른 탭에 있어도 보이게)
-    var pool=cards.filter(function(c){return topic==='all'||c.dataset.topic===topic});
+    var pool=cards;
     var match=function(attr){return pool.filter(function(c){var h=c.dataset[attr].toLowerCase();if(attr==='key')h=' '+h.replace(/[,.?()]/g,' ');return terms.every(function(t){return hit(h,attr==='key'?' '+t:t)})})};
     var shown=match('key'); if(!shown.length) shown=match('search');
+    // Search all topics first, then keep only the chosen topic, so a topic only ever narrows the results.
+    shown=shown.filter(function(c){return topic==='all'||c.dataset.topic===topic});
     cards.forEach(function(c){c.hidden=shown.indexOf(c)<0});
     empty.hidden=shown.length>0||!urgent.hidden||!contact.hidden;
     var typed=q.value.trim().length>0;
@@ -311,16 +333,16 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
   q.addEventListener('input',function(){topic='all';tabs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.topic==='all')});apply()});
   function closeWarn(){var w=document.getElementById('warn');if(w)w.classList.remove('open');if(location.hash==='#warn'&&history.replaceState)history.replaceState(null,'',location.pathname+location.search)}
   function openWarn(){var w=document.getElementById('warn');if(w){w.classList.add('open');w.focus({preventScroll:true});w.scrollIntoView({block:'start'})}}
-  window.addEventListener('hashchange',function(){if(location.hash==='#warn')openWarn()});
+  window.addEventListener('hashchange',function(){if(location.hash==='#warn')openWarn();else{var w=document.getElementById('warn');if(w)w.classList.remove('open')}});
   if(location.hash==='#warn')openWarn();
   [].forEach.call(document.querySelectorAll('a[href="#warn"]'),function(l){l.addEventListener('click',function(ev){ev.preventDefault();if(history.pushState&&location.hash!=='#warn')history.pushState(null,'','#warn');openWarn()})});
   function clearSearch(){closeWarn();q.value='';topic='all';tabs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.topic==='all')});apply();var t=document.querySelector('.tabs');if(t&&t.scrollIntoView)t.scrollIntoView({block:'start'})}
   document.getElementById('clearq').addEventListener('click',clearSearch);
   document.getElementById('clearall').addEventListener('click',clearSearch);
   tabs.forEach(function(t){t.addEventListener('click',function(){
-    topic=t.dataset.topic; tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t)}); apply();
+    topic=t.dataset.topic; tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t)}); closeWarn(); apply();
   })});
-  [].forEach.call(document.querySelectorAll('.qk'),function(b){b.addEventListener('click',function(){q.value=b.textContent;apply()})});
+  [].forEach.call(document.querySelectorAll('.qk'),function(b){b.addEventListener('click',function(){q.value=b.textContent;topic='all';tabs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.topic==='all')});apply()})});
   [].forEach.call(document.querySelectorAll('[data-topic-link]'),function(l){l.addEventListener('click',function(ev){
     var t=tabs.filter(function(x){return x.dataset.topic===l.dataset.topicLink})[0]; if(!t)return; ev.preventDefault();
     q.value=''; t.click(); document.querySelector('.browse').scrollIntoView({block:'start'})})});

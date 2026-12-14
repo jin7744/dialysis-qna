@@ -25,6 +25,19 @@ CASES = [
     ("피 안 멎어요", "119"), ("피가 멎지 않아요", "119"), ("숨이 안 차요", "119"), ("숨은 괜찮아요", None), ("숨이 차요", "119"),
 ]
 
+# 2026-12-14 코덱스 4차: 놓친 응급 표현, 중간에 말이 끼는 경우, 119 낱말이 투석실 안내를 숨기던 문제.
+# "119+c" = 두 안내 모두, "119" = 119 안내(투석실 안내는 상관없음), "contact" = 투석실 안내만, None = 둘 다 없음.
+CASES += [
+    ("숨 완전히 멎었어요", "119"), ("숨 갑자기 멎었어요 열이 나요", "119+c"), ("숨 전혀 안 쉬어요", "119"), ("호흡이 멈췄어요", "119"),
+    ("맥박이 없어요", "119"), ("깨워도 안 일어나요", "119"), ("가슴에 통증이 있어요", "119"), ("가슴을 쥐어짜는 통증", "119"),
+    ("가슴아파요", "119"), ("갑자기 말이 어눌하고 한쪽 팔에 힘이 빠져요", "119"), ("갑자기 한쪽 눈이 안 보여요", "119"),
+    ("뇌졸중", "119"), ("열이 나요,가슴이 아파요", "119+c"), ("열이 나요, 가슴이 아파요", "119+c"), ("숨 갑자기 멎음", "119"),
+    ("피 계속 많이 나요", "119"), ("열이 나요 숨이 안 차요", "119+c"), ("투석액이 뿌옇고 숨이 안 차요", "119+c"),
+    ("정신이 많이 흐려요", "119"), ("말이 안 나와요", "119"), ("팔이 안 움직여요", "119"),
+    ("피곤해요", None), ("피부가 가려워요", None), ("피검사 결과", None), ("심장에 좋은 음식", None), ("주말에 못 가요", None),
+    ("입맛이 없어요", None), ("혈액투석 계속 해야 하나요", None), ("다리에 쥐가 나요", None),
+]
+
 
 def main():
     url = sys.argv[1] if len(sys.argv) > 1 else None
@@ -43,12 +56,51 @@ def main():
         pg.goto(url)
         for q, want in CASES:
             pg.fill("#q", q)
-            pg.wait_for_timeout(60)
-            got = "119" if pg.locator("#urgent").is_visible() else "contact" if pg.locator("#contact").is_visible() else None
-            ok = got == want
+            pg.wait_for_timeout(40)
+            u, c = pg.locator("#urgent").is_visible(), pg.locator("#contact").is_visible()
+            ok = {"119": u, "119+c": u and c, "contact": c and not u, None: not u and not c}[want]
             bad += not ok
             if not ok:
-                print(f"[틀림] {q!r}: 기대 {want}, 실제 {got}")
+                print(f"[틀림] {q!r}: 기대 {want}, 실제 119={u} 투석실={c}")
+        # 문장 중간에 말을 끼워 넣어도 119 안내가 사라지면 안 된다. 쉼표 뒤 공백 없이 이어 붙여도 마찬가지.
+        variants = []
+        for q, want in CASES:
+            if want not in ("119", "119+c") or q == "119":
+                continue
+            w = q.split()
+            for i in range(1, len(w)):
+                for f in ("갑자기", "완전히", "전혀", "많이", "너무"):
+                    variants.append(" ".join(w[:i] + [f] + w[i:]))
+            variants += ["열이 나요," + q, q + ",열이 나요", q.replace(" ", ",", 1)]
+        lost = pg.evaluate("""vs => { const q = document.getElementById('q'), u = document.getElementById('urgent'), out = [];
+            for (const v of vs) { q.value = v; q.dispatchEvent(new Event('input')); if (u.hidden) out.push(v); } return out; }""", variants)
+        if lost:
+            bad += 1; print(f"[틀림] 중간에 말을 넣은 {len(variants)}개 중 {len(lost)}개에서 119 안내가 사라짐. 예: {lost[:10]}")
+        else:
+            print(f"중간 삽입 변형 {len(variants)}개 모두 119 유지")
+        quiet = pg.evaluate("""() => { const q = document.getElementById('q'), u = document.getElementById('urgent'), out = [];
+            const texts = [...document.querySelectorAll('.qa summary, .qk, .tab')].map(e => [e.closest('.qa') ? e.closest('.qa').dataset.topic : '', e.textContent.trim()]);
+            for (const [t, v] of texts) { q.value = v; q.dispatchEvent(new Event('input')); if (!u.hidden && t !== 'warn') out.push(v); }
+            q.value = ''; q.dispatchEvent(new Event('input')); return out; }""")
+        if quiet:
+            bad += 1; print(f"[틀림] 일반 질문 제목·버튼에 119 안내가 뜸: {quiet}")
+        pg.fill("#q", "칼륨"); pg.wait_for_timeout(40)
+        if not pg.locator("button.tab >> nth=1").is_visible():
+            bad += 1; print("[틀림] 휴대폰에서 검색 중 주제 버튼이 숨겨짐")
+        for word in ("투석액이", "칼륨", "물", "혈관"):
+            pg.fill("#q", word); pg.wait_for_timeout(40)
+            base = set(pg.eval_on_selector_all(".qa:not([hidden])", "es => es.map(e => e.id)"))
+            for t in pg.eval_on_selector_all("button.tab", "es => es.map(e => e.dataset.topic)"):
+                pg.click(f"button.tab[data-topic='{t}']"); pg.wait_for_timeout(30)
+                got = set(pg.eval_on_selector_all(".qa:not([hidden])", "es => es.map(e => e.id)"))
+                if not got <= base:
+                    bad += 1; print(f"[틀림] 주제 {t}가 검색 {word!r} 결과를 넓힘: {sorted(got - base)}"); break
+        pg.fill("#q", ""); pg.click("button.tab >> nth=-1"); pg.click(".qk >> nth=0"); pg.wait_for_timeout(40)
+        if pg.locator(".qa:not([hidden])").count() == 0:
+            bad += 1; print("[틀림] 자주 찾는 말 버튼이 이전 주제에 갇힘")
+        pg.fill("#q", ""); pg.click("a.cwarn"); pg.wait_for_timeout(60); pg.go_back(); pg.wait_for_timeout(120)
+        if pg.evaluate("document.getElementById('warn').classList.contains('open')"):
+            bad += 1; print("[틀림] 뒤로 가기 후에도 안내판이 열려 있음")
         for q_, cid in [("칼륨?", "potassium"), ("칼륨이 높아요!", "hyperk")]:
             pg.fill("#q", q_); pg.wait_for_timeout(60)
             if not pg.locator(f"#{cid}").is_visible():
