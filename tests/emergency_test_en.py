@@ -197,6 +197,14 @@ def main():
         pg.fill("#q", ""); pg.wait_for_timeout(30)
         if pg.locator("#symnote").is_visible():
             bad += 1; print("[WRONG] safety list shown with an empty search")
+        # invariant (Codex round 8): any typed search shows the 911/119 box or the short safety note, whatever else matched
+        allq = [q for q, _ in CASES] + GENERAL + [("열이 나요, " if "119" in str(CASES) else "Fever. ") + q for q, w in CASES if w]
+        nosafe = pg.evaluate("""vs => { const q = document.getElementById('q'), u = document.getElementById('urgent'), s = document.getElementById('symnote'), out = [];
+            for (const v of vs) { q.value = v; q.dispatchEvent(new Event('input')); if (u.hidden && s.hidden) out.push(v); } return out; }""", allq)
+        if nosafe:
+            bad += 1; print(f"[WRONG] {len(nosafe)} of {len(allq)} searches showed neither the emergency box nor the safety note: {nosafe[:6]}")
+        else:
+            print(f"every search shows the emergency box or the safety note: {len(allq)} checked")
         quiet = pg.evaluate("""() => { const q = document.getElementById('q'), u = document.getElementById('urgent'), out = [];
             const texts = [...document.querySelectorAll('.qa summary, .qk, .tab')].map(e => [e.closest('.qa') ? e.closest('.qa').dataset.topic : '', e.textContent.trim()]);
             for (const [t, v] of texts) { q.value = v; q.dispatchEvent(new Event('input')); if (!u.hidden && t !== 'warn') out.push(v); }

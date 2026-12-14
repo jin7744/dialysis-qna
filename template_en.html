@@ -159,26 +159,28 @@
     var loose=false;
     if(!shown.length&&terms.length>1){
       var hs=pool.map(function(c){return ' '+c.dataset.search.toLowerCase().replace(/[^a-z0-9' ]+/g,' ')});
-      var lh=function(h,t){return t.length>2&&h.indexOf(' '+stem(t))>-1};
+      var lh=function(h,t){var r=t.length>5?t.replace(/(ing|ed|es)$/,''):stem(t);return t.length>2&&h.indexOf(' '+r)>-1};
       var wt=terms.map(function(t){var n=hs.filter(function(h){return lh(h,t)}).length;return n>0?1/n:0});  // rarer words count more
       var ks=pool.map(function(c){return ' '+c.dataset.key.toLowerCase().replace(/[^a-z0-9' ]+/g,' ')});
       // a word in the question title or its keywords counts three times
       var sc=hs.map(function(h,j){var x=0;terms.forEach(function(t,i){if(wt[i]&&lh(h,t))x+=wt[i];if(wt[i]&&lh(ks[j],t))x+=2*wt[i]});return x});
       var top=Math.max.apply(null,sc.concat([0]));
-      if(top>0){shown=pool.filter(function(c,i){return sc[i]>=top-1e-9});loose=true}
+      var kh=function(j){return terms.some(function(t,i){return wt[i]&&lh(ks[j],t)})};
+      // only offer questions whose title or keywords share a word; otherwise say nothing matched
+      if(top>0){shown=pool.filter(function(c,i){return sc[i]>=top-1e-9&&kh(i)});loose=shown.length>0}
     }
     // Search all topics first, then keep only the chosen topic, so a topic only ever narrows the results.
     shown=shown.filter(function(c){return topic==='all'||c.dataset.topic===topic});
     cards.forEach(function(c){c.hidden=shown.indexOf(c)<0});
     empty.hidden=shown.length>0||!urgent.hidden||!contact.hidden;
-    // A symptom sentence the rules did not recognise still gets the safety list whenever nothing matches exactly.
-    symnote.hidden=!(terms.length&&urgent.hidden&&contact.hidden&&(loose||!shown.length));
+    // Whenever the 911 box is not shown, every search shows the short safety note: matched or not, center box or not (Codex round 8).
+    symnote.hidden=!(q.value.trim().length&&urgent.hidden);
     var typed=q.value.trim().length>0;
     document.getElementById('clearall').hidden=!typed;
     if(typed)closeWarn();
     document.body.classList.toggle('searching',typed);
     var tn=tabs.filter(function(x){return x.dataset.topic===topic})[0];
-    count.textContent=loose?'No exact match for \u201c'+q.value.trim()+'\u201d. Showing '+shown.length+(shown.length===1?' question':' questions')+' that share words with it.':terms.length?shown.length+(shown.length===1?' result':' results')+' for \u201c'+q.value.trim()+'\u201d'+(topic==='all'?'':' in \u201c'+tn.textContent+'\u201d'):(topic==='all'?'':shown.length+(shown.length===1?' question':' questions')+' in \u201c'+tn.textContent+'\u201d');
+    count.textContent=loose?'No exact match for \u201c'+q.value.trim()+'\u201d. Showing '+shown.length+(shown.length===1?' question that shares':' questions that share')+' words with it.':terms.length?shown.length+(shown.length===1?' result':' results')+' for \u201c'+q.value.trim()+'\u201d'+(topic==='all'?'':' in \u201c'+tn.textContent+'\u201d'):(topic==='all'?'':shown.length+(shown.length===1?' question':' questions')+' in \u201c'+tn.textContent+'\u201d');
   }
   q.addEventListener('input',function(){topic='all';tabs.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.topic==='all')});apply()});
   function closeWarn(){var w=document.getElementById('warn');if(w)w.classList.remove('open');if(location.hash==='#warn'&&history.replaceState)history.replaceState(null,'',location.pathname+location.search)}

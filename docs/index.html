@@ -968,14 +968,16 @@ footer ul{margin:.3rem 0;padding-left:1.1rem}
       // a word in the question title or its keywords counts three times
       var sc=hs.map(function(h,j){var x=0;terms.forEach(function(t,i){if(wt[i]&&lh(h,t))x+=wt[i];if(wt[i]&&lh(ks[j],t))x+=2*wt[i]});return x});
       var top=Math.max.apply(null,sc.concat([0]));
-      if(top>0){shown=pool.filter(function(c,i){return sc[i]>=top-1e-9});loose=true}
+      var kh=function(j){return terms.some(function(t,i){return wt[i]&&lh(ks[j],t)})};
+      // only offer questions whose title or keywords share a word; otherwise say nothing matched
+      if(top>0){shown=pool.filter(function(c,i){return sc[i]>=top-1e-9&&kh(i)});loose=shown.length>0}
     }
     // Search all topics first, then keep only the chosen topic, so a topic only ever narrows the results.
     shown=shown.filter(function(c){return topic==='all'||c.dataset.topic===topic});
     cards.forEach(function(c){c.hidden=shown.indexOf(c)<0});
     empty.hidden=shown.length>0||!urgent.hidden||!contact.hidden;
-    // 규칙이 못 알아본 증상 문장도 안전 안내는 보게 한다: 정확히 맞는 질문이 없으면 늘 띄운다
-    symnote.hidden=!(terms.length&&urgent.hidden&&contact.hidden&&(loose||!shown.length));
+    // 119 안내가 없으면 검색할 때마다 짧은 안전 안내를 띄운다. 검색 결과가 맞든 안 맞든, 투석실 안내가 떴든 안 떴든 (2026-12-14 코덱스 8차)
+    symnote.hidden=!(q.value.trim().length&&urgent.hidden);
     var typed=q.value.trim().length>0;
     document.getElementById('clearall').hidden=!typed;
     if(typed)closeWarn();
