@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://tuseok.kr/sitemap.xml
 Sitemap: https://tuseok.kr/en/sitemap.xml
+Sitemap: https://tuseok.kr/en/facilities/sitemap.xml

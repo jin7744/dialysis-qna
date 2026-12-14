@@ -39,7 +39,7 @@ STATES = {
     "AS": "American Samoa", "MP": "Northern Mariana Islands"}
 
 # 2026-12-14 (Codex round 5): its own switch, so turning on the English Q&A does not open these pages by itself.
-INDEX = False   # facility lists passed Codex round 5 (GO); opening them to search is the owner's call
+INDEX = True    # owner decision 2026-12-14 (Telegram 13205): open to search; passed Codex rounds 5-8
 ROBOTS = "index, follow" if INDEX else "noindex, nofollow"
 tpl_ko = (ROOT / "template.html").read_text(encoding="utf-8")
 STYLE = re.search(r"<style>\n(.*?)</style>", tpl_ko, re.S).group(1)
@@ -225,4 +225,9 @@ for name, text in pages.items():
 stale = sorted(p.name for p in out.iterdir() if p.is_dir() and p.name not in pages)
 if stale:
     sys.exit(f"old state folders in docs/en/facilities: {', '.join(stale)} — move them to ~/_삭제대기/")
+# sitemap: the English Q&A pages are noindex, so search engines only find these pages through this list
+import datetime as _dt
+_day = _dt.date.today().isoformat()
+_urls = "".join(f"  <url><loc>{SITE}{BASE}{n + '/' if n else ''}</loc><lastmod>{_day}</lastmod></url>\n" for n in pages) if INDEX else ""
+(out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + _urls + "</urlset>\n", encoding="utf-8")
 print("docs/en/facilities/ written")

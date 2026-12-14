@@ -366,7 +366,7 @@ for cid, pg in qpages.items():
     d = ROOT / "docs/ko/q" / cid
     d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(pg, encoding="utf-8")
-(ROOT / "docs/robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/en/sitemap.xml\n", encoding="utf-8")
+(ROOT / "docs/robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/en/sitemap.xml\nSitemap: {SITE}/en/facilities/sitemap.xml\n", encoding="utf-8")
 (ROOT / "docs/sitemap.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{SITE}/</loc><lastmod>{CHECKED}</lastmod></url>
